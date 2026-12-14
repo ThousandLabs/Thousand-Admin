@@ -4,6 +4,8 @@
      et les range dans la feuille « Evenements » de ce Google Sheets.
    • Renvoie les chiffres à Thousand Admin, seulement avec votre clé de lecture.
    • Aucune donnée personnelle : un identifiant d'appareil tiré au hasard, l'appli et l'événement.
+   Fonctionne aussi bien créé depuis script.google.com (la feuille est alors créée toute seule)
+   que depuis Google Sheets › Extensions › Apps Script.
    Mise en place : voir Thousand Admin › Statistiques › Mise en place.
    ===================================================================== */
 
@@ -21,11 +23,25 @@ function installer() {
     p.setProperty('CLE', cle);
   }
   Logger.log('Votre clé de lecture : ' + cle);
+  Logger.log('Votre feuille : ' + classeur_().getUrl());
   return cle;
 }
 
+/** La feuille Google : celle du script (si créé depuis Sheets), sinon créée automatiquement par installer(). */
+function classeur_() {
+  var ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) {}
+  if (ss) return ss;
+  var p = PropertiesService.getScriptProperties();
+  var id = p.getProperty('FEUILLE_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  ss = SpreadsheetApp.create('Statistiques Thousand Labs');
+  p.setProperty('FEUILLE_ID', ss.getId());
+  return ss;
+}
+
 function feuille_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = classeur_();
   var f = ss.getSheetByName(FEUILLE);
   if (!f) {
     f = ss.insertSheet(FEUILLE);

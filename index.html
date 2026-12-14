@@ -64,6 +64,38 @@ body.games{--bg:#140b24;--card:#1f1238;--card2:#2a1a4a;--line:#3b2766;--muted:#b
 body.games .brand svg rect{fill:#2a1a4a;stroke:#6d4bb3}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#151834;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---- Nouvelle organisation : onglets du bas, puces d'applis, listes de réglages ---- */
+.wrap.has-nav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:600}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--text);background:var(--card2)}.nav button.on svg{color:var(--app)}
+.icobtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
+.icobtn svg{width:18px;height:18px}.icobtn.danger{color:var(--danger)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip small{font-weight:600;color:var(--muted);font-size:11px;background:var(--card2);padding:1px 7px;border-radius:99px}
+.chip.on{border-color:var(--c);background:var(--card2);box-shadow:0 0 0 1px var(--c) inset}
+.banner{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(79,140,255,.12);border:1px solid var(--pri)}
+.banner svg{width:22px;height:22px;flex:none;color:var(--pri)}.banner b{display:block}.banner small{color:var(--muted);font-size:12.5px}
+.card.warn{border-color:var(--pri)}.card.result{border-color:var(--app)}
+.btn.ghost{background:transparent}
+.group-title{margin:22px 4px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card.list{padding:4px 0}
+.item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;text-align:left;border-top:1px solid var(--line)}
+.card.list>.item:first-child{border-top:0}
+.item svg,.fold>summary svg{width:20px;height:20px;flex:none;color:var(--app)}
+.item b,.fold>summary b{display:block;font-size:14.5px}.item small,.fold>summary small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.fold>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{transform:rotate(-135deg)}
+.fold[open]>summary{margin-bottom:6px}
+details.item{display:block}details.item>form{padding:4px 0 6px 34px}
+.more{margin-top:10px}.more>summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;padding:6px 0}
+select{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit}
+#q{flex:1}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
@@ -315,6 +347,7 @@ const APPS={
 };
 /* Deux espaces : Thousand Admin (applis Thousand Labs) et Thousand Games (jeux, dépôt séparé ThousandLabs-Games) */
 const SKEY='tla_space';
+let VIEW=['codes','clients','stats','reglages'].includes(lsGet0('ta_view'))?lsGet0('ta_view'):'codes';
 let SPACE=lsGet0(SKEY)==='games'?'games':'labs';
 function lsGet0(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const inSpace=k=>(APPS[k].space||'labs')===SPACE;
@@ -479,47 +512,67 @@ function render(){
   const app=$('#app');document.documentElement.style.setProperty('--app',APPS[cur].color);document.body.classList.toggle('games',SPACE==='games');
   if(!localVault()){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Première ouverture sur cet appareil.</p><label class="btn gold block">♻️ Restaurer ma sauvegarde de clés (.json)<input type="file" data-file="vault" accept=".json,application/json" hidden></label><p class="muted small">C\'est ce qu\'il faut faire si tu changes de téléphone : sans ta sauvegarde, tes anciennes clés ne peuvent pas être retrouvées.</p><form class="card" data-form="setup"><b>🆕 Nouveau coffre vide</b><p class="muted small">Seulement pour repartir de zéro : il faudra créer de nouvelles clés et mettre à jour les applis.</p><label>Choisis ton mot de passe (10 caractères minimum)</label><input type="password" name="p1" required minlength="10" autocomplete="new-password"><label>Confirme-le</label><input type="password" name="p2" required minlength="10" autocomplete="new-password"><button class="btn block">Créer le coffre</button></form><p class="muted small">🔒 Les clés sont créées et chiffrées sur ce téléphone. Elles ne sont jamais envoyées en ligne.</p><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
   if(!KEYS){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Accès réservé</p><form class="card" data-form="login"><label style="margin-top:0">Mot de passe</label><input type="password" name="p" required autocomplete="current-password"><button class="btn gold block">Entrer</button></form><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
-  if(STATS_ON){app.innerHTML=statsView();return}
-  const A=APPS[cur],h=history_(),hs=h.filter(x=>APPS[x.app]&&inSpace(x.app)),hc=h.filter(x=>x.app===cur),m=new Date().toISOString().slice(0,7),G=SPACE==='games';
-  let html='<div class="wrap"><div class="top"><div class="brand">'+LOGO+'<div><b>'+(G?'Thousand Games':'Thousand Admin')+'</b><small>Codes d\'activation · '+(G?'Thousand Labs Games':CONTACT_NAME)+'</small></div></div><button class="btn sm" data-act="logout">🔒 Quitter</button></div>';
-  html+='<div class="tabs" style="grid-template-columns:repeat('+Math.max(2,spaceApps().length)+',1fr)">'+Object.entries(APPS).filter(([k])=>inSpace(k)).map(([k,a])=>'<button class="tab '+(k===cur?'on':'')+'" data-act="tab" data-k="'+k+'" style="'+(k===cur?'--app:'+a.color:'')+'">'+a.name+'<small>'+h.filter(x=>x.app===k).length+' code(s)</small></button>').join('')+'</div>';
-  html+='<div class="stats"><div><b>'+hc.length+'</b><small>codes '+A.short+'</small></div><div><b>'+hc.filter(x=>new Date(x.at).toISOString().slice(0,7)===m).length+'</b><small>ce mois</small></div><div><b>'+hs.length+'</b><small>'+(G?'tous les jeux':'toutes les applis')+'</small></div></div>';
-  if(needBackup())html+='<div class="card" style="border-color:var(--pri)"><b>💾 Sauvegarde tes clés maintenant</b><p class="muted small">Tes clés ont changé et ce téléphone en garde la <b>seule copie</b>. Si tu vides le navigateur ou perds le téléphone sans sauvegarde, plus aucun code ne pourra être créé.</p><button class="btn gold block" data-act="backupVault">💾 Télécharger la sauvegarde chiffrée</button></div>';
-  const ks=keyState(cur);
-  if(ks==='none'||ks==='retired'){
-    html+='<div class="card"><b>🔑 '+(ks==='none'?'Créer la clé ':'Remplacer l\'ancienne clé ')+A.name+'</b><p class="muted small">'+(ks==='retired'?'L\'ancienne clé était publiée (chiffrée) sur GitHub : elle est retirée par sécurité. ':'')+'La nouvelle clé est créée <b>sur ce téléphone</b>, chiffrée avec ton mot de passe, et n\'est jamais mise en ligne. Ensuite : envoie les clés publiques pour mettre à jour '+A.name+', puis renvoie un nouveau code aux clients déjà activés (bouton 🔄 dans l\'historique).</p><button class="btn gold block" data-act="newKey">🔑 Créer la nouvelle clé '+A.name+'</button>'+(ks==='retired'?'<p class="muted small">En attendant, l\'ancienne clé reste utilisable ci-dessous.</p>':'')+'</div>';
-  }
-  if(ks==='pending')html+='<div class="card" style="border-color:var(--pri)"><b>⏳ Nouvelle clé pas encore installée dans '+A.name+'</b><p class="muted small">Les codes créés maintenant ne marcheront qu\'une fois '+A.name+' mise à jour avec la clé publique. Envoie-la pour la mise à jour :</p><div class="btns"><button class="btn gold" data-act="copyPub">📋 Copier les clés publiques</button></div></div>';
-  if(ks==='none'){
-  }else{
-    html+='<form class="card" data-form="gen"><b>🔑 Générer un code '+A.name+'</b><label>Message WhatsApp du client ou identifiant(s)</label><textarea name="id" id="idIn" required rows="4" style="font:14px/1.45 system-ui,sans-serif" placeholder="Colle ici le message WhatsApp du client, même avec plusieurs identifiants. Ou tape l\'identifiant : '+A.idPh+'" autocomplete="off" spellcheck="false"></textarea><p id="idFound" class="small muted" style="margin:6px 0 0">Seuls les identifiants '+A.name+' sont gardés : le reste du message est ignoré.</p><button type="button" class="btn block" data-act="scanId" style="margin-top:8px">📷 Scanner l\'identifiant du client</button><div class="row" style="gap:10px"><div style="flex:1"><label>Nom du client</label><input name="client" maxlength="40" placeholder="Ex : Awa Diop"></div><div style="flex:1"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67"></div></div><label>Note (pack, prix…)</label><input name="note" maxlength="80" placeholder="Ex : pack 5, payé Wave">'+(cur==='scoreup'?'<label>Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F) : valable jusqu\'au '+ymdFr(examYmd())+'</option></select><p class="small muted" style="margin:6px 0 0">Un passage à vie (3 000 F) se fait avec la formule « À vie ».</p>':'')+'<button class="btn pri block">Générer le(s) code(s)</button></form>';
-    if(last&&last.app===cur){const n=last.items.length;
-      html+='<div class="card"><div class="row"><b>✅ '+(n>1?n+' codes générés'+(last.client?' · '+esc(last.client):''):'Code pour '+esc(last.client||showId(cur,last.items[0].id)))+'</b><span class="tag">'+A.name+(last.exp?' · Examens jusqu\'au '+ymdFr(last.exp):'')+'</span></div>'+
-        last.items.map((it,i)=>(n>1?'<p class="small" style="margin:14px 0 0"><b>'+(i+1)+'.</b> <span class="mono">'+esc(showId(cur,it.id))+'</span></p>':'')+'<div class="codebox">'+esc(it.code)+'</div>'+
-          (it.dup?'<p class="small muted">ℹ️ Cet appareil avait déjà reçu un code le '+new Date(it.dup).toLocaleDateString('fr-FR')+'.</p>':'')+
-          '<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copy" data-t="'+esc(it.code)+'">📋 Copier</button><button class="btn sm" data-act="showCodeQR" data-i="'+i+'">🔳 QR</button></div>').join('')+
-        (last.warn?'<p class="small" style="color:var(--pri);margin-top:12px">⚠️ '+esc(last.warn)+'</p>':'')+
-        '<div class="btns"><button class="btn" data-act="copyMsg">📋 Copier le message</button><button class="btn pri" data-act="sendWa">💬 WhatsApp</button></div>'+(n>1?'<p class="muted small">Le message contient tous les codes, chacun avec l\'identifiant du téléphone auquel il correspond.</p>':'')+'</div>'}
-    if(XFER_APPS.includes(cur))html+='<form class="card" data-form="xfer"><b>🔁 Transfert de licence '+A.name+'</b><p class="muted small">Le client a touché « Transférer ma licence » dans '+A.name+' : son ancien téléphone est verrouillé. Colle ici son message de transfert, avec l\'identifiant du nouveau téléphone.</p><textarea name="msg" required rows="5" style="font:14px/1.45 system-ui,sans-serif" placeholder="Bonjour, je souhaite transférer ma licence '+A.name+'…" autocomplete="off" spellcheck="false"></textarea><label>Nouvel identifiant (s\'il n\'est pas dans le message)</label><input name="nid" class="mono" placeholder="'+A.idPh+'" autocomplete="off"><button class="btn pri block">Vérifier et générer le nouveau code</button><p id="xferRes" class="small"></p></form>';
-    html+='<form class="card" data-form="check"><b>🔍 Vérifier un code '+A.name+'</b><label>Identifiant</label><input name="id" class="mono" required placeholder="'+A.idPh+'"><label>Code</label><textarea name="code" required></textarea><button class="btn block">Vérifier</button><p id="checkRes" class="small"></p></form>';
-  }
-  const list=hc.filter(x=>!q||[x.client,x.id,x.note,x.phone].join(' ').toLowerCase().includes(q.toLowerCase()));
-  html+='<div class="card"><div class="row"><b>🗂️ Historique '+A.name+'</b><button class="btn sm" data-act="csv">⬇️ CSV</button></div><input id="q" type="search" placeholder="Rechercher…" value="'+esc(q)+'" style="margin-top:10px">'+
-    (list.length?list.slice(0,200).map(x=>'<div class="li"><div class="g"><b>'+esc(x.client||'Sans nom')+'</b><small>'+esc(showId(x.app,x.id))+' · '+new Date(x.at).toLocaleDateString('fr-FR')+(x.note?' · '+esc(x.note):'')+'</small></div><button class="btn sm" data-act="edit" data-at="'+x.at+'" aria-label="Modifier les infos" title="Modifier le nom, le WhatsApp ou la note">✍️</button><button class="btn sm" data-act="copy" data-t="'+esc(x.code)+'">📋</button>'+(KEYS[x.app]?'<button class="btn sm" data-act="regen" data-at="'+x.at+'" aria-label="Nouveau code" title="Nouveau code avec la clé actuelle">🔄</button>':'')+'<button class="btn sm danger" data-act="del" data-at="'+x.at+'" aria-label="Supprimer">✕</button></div>').join(''):'<p class="muted small">Aucun code pour l\'instant.</p>')+'</div>';
-  if(!G)html+='<div class="card"><b>Statistiques des applis</b><p class="muted small">Visiteurs, essais et activations de ScoreUp, Grand Line, Budget Flow, Nexus Track et Power Log, jour par jour.</p><button class="btn block" data-act="stats">'+ICO_CHART+' Ouvrir les statistiques</button></div>';
-  html+='<div class="card"><b>'+(G?'Espace Thousand Games':'Espace Thousand Games')+'</b><p class="muted small">'+(G?'Tu es dans l\'espace des jeux (New World). Clés, codes et historique séparés de Thousand Admin.':'Les jeux Thousand Labs Games (New World) ont leur propre espace, avec des clés et un historique séparés.')+'</p><button class="btn block '+(G?'':'gold')+'" data-act="space">'+(G?'↩ Revenir à Thousand Admin':'🎮 Basculer vers Thousand Games')+'</button></div>';
-  html+='<div class="card"><b>⚙️ Sécurité</b><form data-form="chpass"><label>Nouveau mot de passe</label><input type="password" name="p" minlength="10" required autocomplete="new-password"><button class="btn block">Changer le mot de passe</button></form><button class="btn block" data-act="copyPub">📋 Copier les clés publiques (pour mettre à jour les applis)</button><button class="btn block" data-act="backupVault">💾 Sauvegarder mes clés (fichier chiffré)</button><p class="muted small">Garde cette sauvegarde en lieu sûr (ex : envoyée à toi-même). Elle ne s\'ouvre qu\'avec ton mot de passe.</p></div>';
-  html+='<div class="card"><b>📲 Installer l\'application</b><div style="margin-top:10px">'+TLI.html('Thousand Admin','btn gold block')+'</div><p class="muted small">Garde le lien de Thousand Admin pour toi : il est réservé au vendeur et protégé par ton mot de passe.</p></div></div>';
+  const G=SPACE==='games';if(G&&VIEW==='stats')VIEW='codes';
+  const I=(n,c)=>ICO.svg(n,c);
+  const TITLES={codes:'Créer un code',clients:'Clients',stats:'Statistiques',reglages:'Réglages'};
+  let html='<div class="wrap has-nav"><div class="top"><div class="brand">'+LOGO+'<div><b>'+(G?'Thousand Games':'Thousand Admin')+'</b><small>'+TITLES[VIEW]+'</small></div></div><button class="icobtn" data-act="logout" aria-label="Verrouiller" title="Verrouiller">'+I('lock')+'</button></div>';
+  if(needBackup())html+='<button class="banner" data-act="backupVault">'+I('save')+'<span><b>Sauvegarde tes clés</b><small>Ce téléphone en garde la seule copie. Touche pour télécharger la sauvegarde chiffrée.</small></span></button>';
+  if(VIEW==='codes'||VIEW==='clients')html+=appChips();
+  if(VIEW==='codes')html+=viewCodes();
+  else if(VIEW==='clients')html+=viewClients();
+  else if(VIEW==='stats')html+=statsBody();
+  else html+=viewReglages();
+  html+='</div>'+navBar();
   app.innerHTML=html;
 }
+function navBar(){const G=SPACE==='games',it=[['codes','key','Codes'],['clients','users','Clients']].concat(G?[]:[['stats','chart','Statistiques']]).concat([['reglages','gear','Réglages']]);
+  return '<nav class="nav">'+it.map(([k,ic,l])=>'<button class="'+(VIEW===k?'on':'')+'" data-act="view" data-k="'+k+'">'+ICO.svg(ic)+'<span>'+l+'</span></button>').join('')+'</nav>'}
+function appChips(){const h=history_();
+  return '<div class="chips">'+Object.entries(APPS).filter(([k])=>inSpace(k)).map(([k,a])=>'<button class="chip '+(k===cur?'on':'')+'" data-act="tab" data-k="'+k+'" style="--c:'+a.color+'"><i></i>'+a.name+'<small>'+h.filter(x=>x.app===k).length+'</small></button>').join('')+'</div>'}
+function viewCodes(){
+  const A=APPS[cur],ks=keyState(cur),I=n=>ICO.svg(n);let html='';
+  if(ks==='none'||ks==='retired')html+='<div class="card warn"><b>'+(ks==='none'?'Créer la clé ':'Remplacer l\'ancienne clé ')+A.name+'</b><p class="muted small">'+(ks==='retired'?'L\'ancienne clé était publiée (chiffrée) sur GitHub : elle est retirée par sécurité. ':'')+'La nouvelle clé est créée sur ce téléphone, chiffrée avec ton mot de passe, et n\'est jamais mise en ligne. Ensuite : envoie les clés publiques pour mettre à jour '+A.name+', puis renvoie un nouveau code aux clients déjà activés (bouton « Nouveau code » dans Clients).</p><button class="btn gold block" data-act="newKey">'+I('key')+' Créer la nouvelle clé '+A.name+'</button>'+(ks==='retired'?'<p class="muted small">En attendant, l\'ancienne clé reste utilisable ci-dessous.</p>':'')+'</div>';
+  if(ks==='pending')html+='<div class="card warn"><b>Nouvelle clé pas encore installée dans '+A.name+'</b><p class="muted small">Les codes créés maintenant ne marcheront qu\'une fois '+A.name+' mise à jour avec la clé publique.</p><button class="btn gold block" data-act="copyPub">'+I('clip')+' Copier les clés publiques</button></div>';
+  if(ks==='none')return html;
+  html+='<form class="card" data-form="gen"><label style="margin-top:0">Message WhatsApp du client ou identifiant</label><textarea name="id" id="idIn" required rows="4" style="font:14px/1.45 system-ui,sans-serif" placeholder="Colle le message du client (même avec plusieurs identifiants) ou tape : '+A.idPh+'" autocomplete="off" spellcheck="false"></textarea><p id="idFound" class="small muted" style="margin:6px 0 0">Seuls les identifiants '+A.name+' sont gardés : le reste du message est ignoré.</p><button type="button" class="btn sm ghost" data-act="scanId" style="margin-top:8px">'+I('camera')+' Scanner l\'identifiant</button>'+
+    '<details class="more"><summary>Nom, WhatsApp et note (facultatif)</summary><div class="row" style="gap:10px"><div style="flex:1"><label>Nom du client</label><input name="client" maxlength="40" placeholder="Ex : Awa Diop"></div><div style="flex:1"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67"></div></div><label>Note (pack, prix…)</label><input name="note" maxlength="80" placeholder="Ex : pack 5, payé Wave"></details>'+
+    (cur==='scoreup'?'<label>Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F) : valable jusqu\'au '+ymdFr(examYmd())+'</option></select>':'')+
+    '<button class="btn pri block">Générer le code</button></form>';
+  if(last&&last.app===cur){const n=last.items.length;
+    html+='<div class="card result"><div class="row"><b>'+(n>1?n+' codes prêts'+(last.client?' · '+esc(last.client):''):'Code prêt'+(last.client?' pour '+esc(last.client):''))+'</b><span class="tag">'+A.name+(last.exp?' · jusqu\'au '+ymdFr(last.exp):'')+'</span></div>'+
+      last.items.map((it,i)=>(n>1?'<p class="small" style="margin:14px 0 0"><b>'+(i+1)+'.</b> <span class="mono">'+esc(showId(cur,it.id))+'</span></p>':'')+'<div class="codebox">'+esc(it.code)+'</div>'+
+        (it.dup?'<p class="small muted">Cet appareil avait déjà reçu un code le '+new Date(it.dup).toLocaleDateString('fr-FR')+'.</p>':'')+
+        '<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copy" data-t="'+esc(it.code)+'">'+I('clip')+' Copier</button><button class="btn sm" data-act="showCodeQR" data-i="'+i+'">'+I('qr')+' QR</button></div>').join('')+
+      (last.warn?'<p class="small" style="color:var(--pri);margin-top:12px">'+esc(last.warn)+'</p>':'')+
+      '<div class="btns"><button class="btn" data-act="copyMsg">'+I('clip')+' Copier le message</button><button class="btn pri" data-act="sendWa">'+I('chat')+' WhatsApp</button></div></div>'}
+  html+='<div class="group-title">Autres opérations</div>';
+  if(XFER_APPS.includes(cur))html+='<details class="card fold"><summary>'+I('repeat')+'<span><b>Transfert de licence</b><small>Le client change de téléphone</small></span></summary><form data-form="xfer"><p class="muted small">Le client a touché « Transférer ma licence » dans '+A.name+' : son ancien téléphone est verrouillé. Colle son message de transfert, avec l\'identifiant du nouveau téléphone.</p><textarea name="msg" required rows="5" style="font:14px/1.45 system-ui,sans-serif" placeholder="Bonjour, je souhaite transférer ma licence '+A.name+'…" autocomplete="off" spellcheck="false"></textarea><label>Nouvel identifiant (s\'il n\'est pas dans le message)</label><input name="nid" class="mono" placeholder="'+A.idPh+'" autocomplete="off"><button class="btn pri block">Vérifier et générer le nouveau code</button><p id="xferRes" class="small"></p></form></details>';
+  html+='<details class="card fold"><summary>'+I('search')+'<span><b>Vérifier un code</b><small>Savoir si un code correspond à un téléphone</small></span></summary><form data-form="check"><label>Identifiant</label><input name="id" class="mono" required placeholder="'+A.idPh+'"><label>Code</label><textarea name="code" required></textarea><button class="btn block">Vérifier</button><p id="checkRes" class="small"></p></form></details>';
+  return html;
+}
+function viewClients(){
+  const A=APPS[cur],h=history_(),G=SPACE==='games',hs=h.filter(x=>APPS[x.app]&&inSpace(x.app)),hc=h.filter(x=>x.app===cur),m=new Date().toISOString().slice(0,7),I=n=>ICO.svg(n);
+  let html='<div class="stats"><div><b>'+hc.length+'</b><small>codes '+A.short+'</small></div><div><b>'+hc.filter(x=>new Date(x.at).toISOString().slice(0,7)===m).length+'</b><small>ce mois</small></div><div><b>'+hs.length+'</b><small>'+(G?'tous les jeux':'toutes les applis')+'</small></div></div>';
+  const list=hc.filter(x=>!q||[x.client,x.id,x.note,x.phone].join(' ').toLowerCase().includes(q.toLowerCase()));
+  html+='<div class="card"><div class="row"><input id="q" type="search" placeholder="Rechercher un client, un numéro, une note…" value="'+esc(q)+'"><button class="icobtn" data-act="csv" aria-label="Exporter en CSV" title="Exporter en CSV">'+I('down')+'</button></div>'+
+    (list.length?list.slice(0,200).map(x=>'<div class="li"><div class="g"><b>'+esc(x.client||'Sans nom')+'</b><small>'+esc(showId(x.app,x.id))+' · '+new Date(x.at).toLocaleDateString('fr-FR')+(x.note?' · '+esc(x.note):'')+'</small></div><button class="icobtn" data-act="copy" data-t="'+esc(x.code)+'" aria-label="Copier le code" title="Copier le code">'+I('clip')+'</button><button class="icobtn" data-act="edit" data-at="'+x.at+'" aria-label="Modifier" title="Modifier le nom, le WhatsApp ou la note">'+I('edit')+'</button>'+(KEYS[x.app]?'<button class="icobtn" data-act="regen" data-at="'+x.at+'" aria-label="Nouveau code" title="Nouveau code avec la clé actuelle">'+I('repeat')+'</button>':'')+'<button class="icobtn danger" data-act="del" data-at="'+x.at+'" aria-label="Supprimer" title="Supprimer">'+I('trash')+'</button></div>').join(''):'<p class="muted small" style="margin-bottom:0">'+(q?'Aucun résultat.':'Aucun code '+A.name+' pour l\'instant.')+'</p>')+'</div>';
+  return html;
+}
+function viewReglages(){const G=SPACE==='games',I=n=>ICO.svg(n);
+  return '<div class="group-title">Clés et sécurité</div><div class="card list">'+
+    '<button class="item" data-act="backupVault">'+I('save')+'<span><b>Sauvegarder mes clés</b><small>Fichier chiffré, à garder en lieu sûr</small></span></button>'+
+    '<button class="item" data-act="copyPub">'+I('clip')+'<span><b>Copier les clés publiques</b><small>Pour mettre à jour les applis</small></span></button>'+
+    '<details class="item fold"><summary>'+I('lock')+'<span><b>Changer le mot de passe</b><small>10 caractères minimum</small></span></summary><form data-form="chpass"><input type="password" name="p" minlength="10" required autocomplete="new-password" placeholder="Nouveau mot de passe"><button class="btn block">Changer le mot de passe</button></form></details></div>'+
+    '<div class="group-title">Espace</div><div class="card list"><button class="item" data-act="space">'+I(G?'briefcase':'gamepad')+'<span><b>'+(G?'Revenir à Thousand Admin':'Passer à Thousand Games')+'</b><small>'+(G?'Les applis Thousand Labs':'Les jeux (New World) : clés, codes et historique séparés')+'</small></span></button></div>'+
+    '<div class="group-title">Application</div><div class="card">'+TLI.html('Thousand Admin','btn block')+'<p class="muted small">Garde le lien de Thousand Admin pour toi : il est réservé au vendeur et protégé par ton mot de passe.</p></div>';
+}
 
-
-function waText(){const A=APPS[last.app],its=last.items,hi='Bonjour'+(last.client?' '+last.client:'')+' 👋\n\n';
+function waText(){const A=APPS[last.app],its=last.items,hi='Bonjour'+(last.client?' '+last.client:'')+',\n\n';
   if(last.xfer)return 'Bonjour'+(last.client?' '+last.client:'')+',\n\nVotre transfert de licence *'+A.name+'* est validé. Voici le code d\'activation de votre nouveau téléphone ('+showId(last.app,its[0].id)+'), à copier en entier :\n\n'+its[0].code+'\n\nVotre ancien téléphone reste verrouillé. Cordialement,\nThousand Labs';
   if(last.exp)return hi+'Voici ton code *'+A.name+'*, offre Examens (à copier en entier) :\n\n'+its[0].code+'\n\nAccès complet jusqu\'au '+ymdFr(last.exp)+'. Tu peux passer à vie à tout moment pour 3 000 F. Il fonctionne uniquement sur ton téléphone. Bonnes révisions !';
-  if(its.length===1)return hi+'Voici ton code d\'activation *'+A.name+'* (à copier en entier) :\n\n'+its[0].code+'\n\nIl fonctionne uniquement sur ton téléphone. Bienvenue ! 🚀';
+  if(its.length===1)return hi+'Voici ton code d\'activation *'+A.name+'* (à copier en entier) :\n\n'+its[0].code+'\n\nIl fonctionne uniquement sur ton téléphone. Bienvenue !\n\nThousand Labs';
   return hi+'Voici vos '+its.length+' codes d\'activation *'+A.name+'*. Chaque code marche uniquement sur le téléphone dont l\'identifiant est indiqué (copiez-le en entier) :\n\n'+
-    its.map((it,i)=>(i+1)+'. Téléphone '+showId(last.app,it.id)+' :\n'+it.code).join('\n\n')+'\n\nBienvenue ! 🚀'}
+    its.map((it,i)=>(i+1)+'. Téléphone '+showId(last.app,it.id)+' :\n'+it.code).join('\n\n')+'\n\nBienvenue !\n\nThousand Labs'}
 /* Pendant qu'on colle / tape : identifiants trouvés + remplissage auto du numéro et de la note */
 function liveIds(){const el=$('#idIn'),out=$('#idFound');if(!el||!out)return;const v=el.value,A=APPS[cur];
   if(!v.trim()){out.className='small muted';out.textContent='Seuls les identifiants '+A.name+' sont gardés : le reste du message est ignoré.';return}
@@ -602,15 +655,15 @@ const FORMS={
    Les applis envoient des signaux anonymes (visite du jour, essai, activation) à ton script Google ;
    cet écran lit les chiffres avec ta clé de lecture, gardée seulement sur ce téléphone. */
 const STK='ta_stats_cfg',STD='ta_stats_last';
-let STATS_ON=false,STATS_BUSY=false,STATS_ERR='';
+let STATS_BUSY=false,STATS_ERR='';
 const ST_APPS=[['scoreup','ScoreUp','#7c5cff'],['grandline','Grand Line','#1e88e5'],['budgetflow','Budget Flow','#16a34a'],['nexustrack','Nexus Track','#5b4cf0'],['powerlog','Power Log','#f59e0b'],['tonedial','Tone Dial','#d4a017']];
 function stCfg(){try{return JSON.parse(lsGet(STK))||{}}catch(e){return{}}}
 function stLast(){try{return JSON.parse(lsGet(STD))}catch(e){return null}}
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
 function stBars(v,col){const mx=Math.max(1,...v);return '<div style="display:flex;align-items:flex-end;gap:2px;height:48px;margin-top:10px">'+v.map(n=>'<i style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(n?1:.25)+';height:'+Math.max(4,Math.round(n/mx*48))+'px" title="'+n+'"></i>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>il y a 30 j</span><span>aujourd\'hui</span></div>'}
-function statsView(){
+function statsBody(){
   const c=stCfg(),d=stLast();
-  let h='<div class="wrap"><div class="top"><div class="brand">'+LOGO+'<div><b>Statistiques</b><small>Visiteurs, essais et activations</small></div></div><button class="btn sm" data-act="statsBack">Retour</button></div>';
+  let h='';
   if(!c.url||!c.cle){
     h+='<div class="card"><b>Mise en place (une seule fois, environ 5 minutes, sur ordinateur de préférence)</b><ol class="small" style="padding-left:18px;line-height:1.6">'+
       '<li>Dans le navigateur (pas l\'appli Sheets), ouvre <b>script.google.com</b> et touche <b>Nouveau projet</b>. La feuille Google sera créée toute seule.</li>'+
@@ -635,7 +688,7 @@ function statsView(){
         stBars(a.parJour||[],col)+'</div>'});
     h+='<p class="muted small">Chaque chiffre compte des téléphones différents (un identifiant tiré au hasard, sans nom ni numéro). Ne sont pas comptés : les téléphones qui bloquent les pisteurs, et ceux qui restent hors ligne (leurs signaux partent à la prochaine connexion). Un navigateur vidé compte comme un nouveau téléphone.</p>';
   } else if(c.url&&c.cle&&!STATS_ERR) h+='<p class="muted small">Touche « Actualiser les chiffres ».</p>';
-  return h+'</div>';
+  return h;
 }
 async function statsLoad(){
   const c=stCfg();if(!c.url||!c.cle)return;STATS_BUSY=true;STATS_ERR='';render();
@@ -647,8 +700,8 @@ async function statsLoad(){
   STATS_BUSY=false;render();
 }
 const ACT={
-  stats:()=>{STATS_ON=true;STATS_ERR='';render();window.scrollTo(0,0);const c=stCfg();if(c.url&&c.cle)statsLoad()},
-  statsBack:()=>{STATS_ON=false;render();window.scrollTo(0,0)},
+  view:b=>{VIEW=b.dataset.k;lsSet('ta_view',VIEW);STATS_ERR='';render();window.scrollTo(0,0);if(VIEW==='stats'){const c=stCfg(),d=stLast();if(c.url&&c.cle&&(!d||Date.now()-new Date(d.maj)>5*60000))statsLoad()}},
+  stats:()=>ACT.view({dataset:{k:'stats'}}),
   statsLoad:()=>statsLoad(),
   statsCopy:async()=>{try{const t=await (await fetch('stats/apps-script.gs',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Code du script copié')}catch(e){toast('Copie impossible : ouvre thousandlabs.github.io/Thousand-Admin/stats/apps-script.gs')}},
   tab:t=>{cur=t.dataset.k;lsSet(AKEY,cur);q='';render()},

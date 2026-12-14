@@ -1,5 +1,5 @@
 /* Thousand Admin — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'thousand-admin-v2.25';
+const CACHE = 'thousand-admin-v2.26';
 const PREFIX = 'thousand-admin-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png?v=3', './icon-512.png?v=3', './apple-touch-icon.png?v=3'];
 const EXTRA = ['./jsQR.js'];
@@ -10,6 +10,9 @@ self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c =>
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
+  /* Les autres sites (dont le script Google des statistiques) et les demandes « sans cache »
+     passent toujours par le réseau : jamais de vieux chiffres gardés en mémoire. */
+  if (new URL(r.url).origin !== location.origin || r.cache === 'no-store') return;
   if (r.mode === 'navigate') {
     /* Réseau d'abord (pour recevoir les mises à jour), mais :
        • au bout de 3 s sans réponse (connexion lente), on ouvre la copie enregistrée ;

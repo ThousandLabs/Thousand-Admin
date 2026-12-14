@@ -533,7 +533,7 @@ function liveIds(){const el=$('#idIn'),out=$('#idFound');if(!el||!out)return;con
   const pd=digits(f.elements.phone&&f.elements.phone.value),hp=pd?history_().filter(y=>y.app===cur&&digits(y.phone)===pd):[];
   if(hp.length)out.innerHTML+='<br><span class="bad">🕓 Ce numéro a déjà reçu '+hp.length+' code'+(hp.length>1?'s':'')+' '+A.name+' (dernier le '+new Date(hp[0].at).toLocaleDateString('fr-FR')+').</span>'}
 const FORMS={
-  statsCfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').trim();if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'URL doit commencer par https://script.google.com/');lsSet(STK,JSON.stringify({url,cle}));toast('Connexion enregistrée');if(url&&cle)statsLoad();else render()},
+  statsCfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').replace(/\s+/g,'');if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'URL doit commencer par https://script.google.com/');lsSet(STK,JSON.stringify({url,cle}));toast('Connexion enregistrée');if(url&&cle)statsLoad();else render()},
   setup:async fd=>{const a=String(fd.get('p1')),b=String(fd.get('p2'));if(a!==b){toast('Les deux mots de passe sont différents');return}if(a.length<10){toast('10 caractères minimum');return}
     if(!confirm('Créer un coffre vide ? Les codes déjà donnés aux clients ne pourront plus être recréés sans ta sauvegarde.'))return;
     KEYS={};PASS=a;lsSet(VKEY,JSON.stringify(await sealVault(KEYS,PASS)));render();toast('✅ Coffre créé : crée maintenant tes clés')},
@@ -639,9 +639,10 @@ function statsView(){
 }
 async function statsLoad(){
   const c=stCfg();if(!c.url||!c.cle)return;STATS_BUSY=true;STATS_ERR='';render();
-  try{const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle),{cache:'no-store'});const d=await r.json();
+  toast('Chargement des chiffres…');
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle)+'&_='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(tm);const d=await r.json();
     if(!d.ok)STATS_ERR=d.erreur==='cle'?'Clé de lecture incorrecte : recopie-la depuis le journal du script (fonction installer).':'Réponse inattendue du script.';
-    else lsSet(STD,JSON.stringify(d));
+    else{lsSet(STD,JSON.stringify(d));toast('Chiffres à jour')}
   }catch(e){STATS_ERR='Pas de réponse du script. Vérifie la connexion, l\'URL (elle finit par /exec) et que le déploiement est ouvert à « Tout le monde ».'}
   STATS_BUSY=false;render();
 }

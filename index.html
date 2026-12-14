@@ -479,6 +479,7 @@ function render(){
   const app=$('#app');document.documentElement.style.setProperty('--app',APPS[cur].color);document.body.classList.toggle('games',SPACE==='games');
   if(!localVault()){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Première ouverture sur cet appareil.</p><label class="btn gold block">♻️ Restaurer ma sauvegarde de clés (.json)<input type="file" data-file="vault" accept=".json,application/json" hidden></label><p class="muted small">C\'est ce qu\'il faut faire si tu changes de téléphone : sans ta sauvegarde, tes anciennes clés ne peuvent pas être retrouvées.</p><form class="card" data-form="setup"><b>🆕 Nouveau coffre vide</b><p class="muted small">Seulement pour repartir de zéro : il faudra créer de nouvelles clés et mettre à jour les applis.</p><label>Choisis ton mot de passe (10 caractères minimum)</label><input type="password" name="p1" required minlength="10" autocomplete="new-password"><label>Confirme-le</label><input type="password" name="p2" required minlength="10" autocomplete="new-password"><button class="btn block">Créer le coffre</button></form><p class="muted small">🔒 Les clés sont créées et chiffrées sur ce téléphone. Elles ne sont jamais envoyées en ligne.</p><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
   if(!KEYS){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Accès réservé</p><form class="card" data-form="login"><label style="margin-top:0">Mot de passe</label><input type="password" name="p" required autocomplete="current-password"><button class="btn gold block">Entrer</button></form><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
+  if(STATS_ON){app.innerHTML=statsView();return}
   const A=APPS[cur],h=history_(),hs=h.filter(x=>APPS[x.app]&&inSpace(x.app)),hc=h.filter(x=>x.app===cur),m=new Date().toISOString().slice(0,7),G=SPACE==='games';
   let html='<div class="wrap"><div class="top"><div class="brand">'+LOGO+'<div><b>'+(G?'Thousand Games':'Thousand Admin')+'</b><small>Codes d\'activation · '+(G?'Thousand Labs Games':CONTACT_NAME)+'</small></div></div><button class="btn sm" data-act="logout">🔒 Quitter</button></div>';
   html+='<div class="tabs" style="grid-template-columns:repeat('+Math.max(2,spaceApps().length)+',1fr)">'+Object.entries(APPS).filter(([k])=>inSpace(k)).map(([k,a])=>'<button class="tab '+(k===cur?'on':'')+'" data-act="tab" data-k="'+k+'" style="'+(k===cur?'--app:'+a.color:'')+'">'+a.name+'<small>'+h.filter(x=>x.app===k).length+' code(s)</small></button>').join('')+'</div>';
@@ -505,6 +506,7 @@ function render(){
   const list=hc.filter(x=>!q||[x.client,x.id,x.note,x.phone].join(' ').toLowerCase().includes(q.toLowerCase()));
   html+='<div class="card"><div class="row"><b>🗂️ Historique '+A.name+'</b><button class="btn sm" data-act="csv">⬇️ CSV</button></div><input id="q" type="search" placeholder="Rechercher…" value="'+esc(q)+'" style="margin-top:10px">'+
     (list.length?list.slice(0,200).map(x=>'<div class="li"><div class="g"><b>'+esc(x.client||'Sans nom')+'</b><small>'+esc(showId(x.app,x.id))+' · '+new Date(x.at).toLocaleDateString('fr-FR')+(x.note?' · '+esc(x.note):'')+'</small></div><button class="btn sm" data-act="edit" data-at="'+x.at+'" aria-label="Modifier les infos" title="Modifier le nom, le WhatsApp ou la note">✍️</button><button class="btn sm" data-act="copy" data-t="'+esc(x.code)+'">📋</button>'+(KEYS[x.app]?'<button class="btn sm" data-act="regen" data-at="'+x.at+'" aria-label="Nouveau code" title="Nouveau code avec la clé actuelle">🔄</button>':'')+'<button class="btn sm danger" data-act="del" data-at="'+x.at+'" aria-label="Supprimer">✕</button></div>').join(''):'<p class="muted small">Aucun code pour l\'instant.</p>')+'</div>';
+  if(!G)html+='<div class="card"><b>Statistiques des applis</b><p class="muted small">Visiteurs, essais et activations de ScoreUp, Grand Line, Budget Flow, Nexus Track et Power Log, jour par jour.</p><button class="btn block" data-act="stats">'+ICO_CHART+' Ouvrir les statistiques</button></div>';
   html+='<div class="card"><b>'+(G?'Espace Thousand Games':'Espace Thousand Games')+'</b><p class="muted small">'+(G?'Tu es dans l\'espace des jeux (New World). Clés, codes et historique séparés de Thousand Admin.':'Les jeux Thousand Labs Games (New World) ont leur propre espace, avec des clés et un historique séparés.')+'</p><button class="btn block '+(G?'':'gold')+'" data-act="space">'+(G?'↩ Revenir à Thousand Admin':'🎮 Basculer vers Thousand Games')+'</button></div>';
   html+='<div class="card"><b>⚙️ Sécurité</b><form data-form="chpass"><label>Nouveau mot de passe</label><input type="password" name="p" minlength="10" required autocomplete="new-password"><button class="btn block">Changer le mot de passe</button></form><button class="btn block" data-act="copyPub">📋 Copier les clés publiques (pour mettre à jour les applis)</button><button class="btn block" data-act="backupVault">💾 Sauvegarder mes clés (fichier chiffré)</button><p class="muted small">Garde cette sauvegarde en lieu sûr (ex : envoyée à toi-même). Elle ne s\'ouvre qu\'avec ton mot de passe.</p></div>';
   html+='<div class="card"><b>📲 Installer l\'application</b><div style="margin-top:10px">'+TLI.html('Thousand Admin','btn gold block')+'</div><p class="muted small">Garde le lien de Thousand Admin pour toi : il est réservé au vendeur et protégé par ton mot de passe.</p></div></div>';
@@ -531,6 +533,7 @@ function liveIds(){const el=$('#idIn'),out=$('#idFound');if(!el||!out)return;con
   const pd=digits(f.elements.phone&&f.elements.phone.value),hp=pd?history_().filter(y=>y.app===cur&&digits(y.phone)===pd):[];
   if(hp.length)out.innerHTML+='<br><span class="bad">🕓 Ce numéro a déjà reçu '+hp.length+' code'+(hp.length>1?'s':'')+' '+A.name+' (dernier le '+new Date(hp[0].at).toLocaleDateString('fr-FR')+').</span>'}
 const FORMS={
+  statsCfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').trim();if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'URL doit commencer par https://script.google.com/');lsSet(STK,JSON.stringify({url,cle}));toast('Connexion enregistrée');if(url&&cle)statsLoad();else render()},
   setup:async fd=>{const a=String(fd.get('p1')),b=String(fd.get('p2'));if(a!==b){toast('Les deux mots de passe sont différents');return}if(a.length<10){toast('10 caractères minimum');return}
     if(!confirm('Créer un coffre vide ? Les codes déjà donnés aux clients ne pourront plus être recréés sans ta sauvegarde.'))return;
     KEYS={};PASS=a;lsSet(VKEY,JSON.stringify(await sealVault(KEYS,PASS)));render();toast('✅ Coffre créé : crée maintenant tes clés')},
@@ -594,7 +597,60 @@ const FORMS={
     closeSheet();render();toast('Infos enregistrées ✅')},
   chpass:async fd=>{const p=String(fd.get('p'));if(p.length<10){toast('10 caractères minimum');return}PASS=p;await saveKeys();toast('Mot de passe changé ✅ — refais une sauvegarde');render()}
 };
+
+/* ---------- Statistiques des applis (collecte Google Sheets, sans serveur) ----------
+   Les applis envoient des signaux anonymes (visite du jour, essai, activation) à ton script Google ;
+   cet écran lit les chiffres avec ta clé de lecture, gardée seulement sur ce téléphone. */
+const STK='ta_stats_cfg',STD='ta_stats_last';
+let STATS_ON=false,STATS_BUSY=false,STATS_ERR='';
+const ST_APPS=[['scoreup','ScoreUp','#7c5cff'],['grandline','Grand Line','#1e88e5'],['budgetflow','Budget Flow','#16a34a'],['nexustrack','Nexus Track','#5b4cf0'],['powerlog','Power Log','#f59e0b'],['tonedial','Tone Dial','#d4a017']];
+function stCfg(){try{return JSON.parse(lsGet(STK))||{}}catch(e){return{}}}
+function stLast(){try{return JSON.parse(lsGet(STD))}catch(e){return null}}
+const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+function stBars(v,col){const mx=Math.max(1,...v);return '<div style="display:flex;align-items:flex-end;gap:2px;height:48px;margin-top:10px">'+v.map(n=>'<i style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(n?1:.25)+';height:'+Math.max(4,Math.round(n/mx*48))+'px" title="'+n+'"></i>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>il y a 30 j</span><span>aujourd\'hui</span></div>'}
+function statsView(){
+  const c=stCfg(),d=stLast();
+  let h='<div class="wrap"><div class="top"><div class="brand">'+LOGO+'<div><b>Statistiques</b><small>Visiteurs, essais et activations</small></div></div><button class="btn sm" data-act="statsBack">Retour</button></div>';
+  if(!c.url||!c.cle){
+    h+='<div class="card"><b>Mise en place (une seule fois, environ 5 minutes, sur ordinateur de préférence)</b><ol class="small" style="padding-left:18px;line-height:1.6">'+
+      '<li>Ouvre <b>sheets.google.com</b> et crée une feuille vide, nommée par exemple « Statistiques Thousand Labs ».</li>'+
+      '<li>Dans la feuille : menu <b>Extensions › Apps Script</b>.</li>'+
+      '<li>Efface le code affiché, puis colle le code copié avec le bouton ci-dessous. Enregistre (icône disquette).</li>'+
+      '<li>En haut, choisis la fonction <b>installer</b> puis <b>Exécuter</b>. Google demande l\'autorisation : choisis ton compte, « Paramètres avancés », puis « Accéder au projet » et « Autoriser » (c\'est ton propre script).</li>'+
+      '<li>En bas, le journal affiche <b>Votre clé de lecture</b> : copie-la.</li>'+
+      '<li><b>Déployer › Nouveau déploiement</b> › type « Application Web ». Exécuter en tant que : <b>Moi</b>. Qui a accès : <b>Tout le monde</b>. Déployer, puis copie l\'<b>URL de l\'application Web</b> (elle finit par /exec).</li>'+
+      '<li>Colle l\'URL et la clé ci-dessous, puis envoie l\'URL à Claude pour qu\'il la branche dans les applis.</li></ol>'+
+      '<button class="btn block" data-act="statsCopy">Copier le code du script</button></div>';
+  }
+  h+='<form class="card" data-form="statsCfg"><b>Connexion à ta feuille</b><label>URL de l\'application Web (…/exec)</label><input name="url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><label>Clé de lecture</label><input name="cle" value="'+esc(c.cle||'')+'" autocomplete="off"><button class="btn gold block" style="margin-top:12px">Enregistrer et actualiser</button><p class="muted small">La clé reste sur ce téléphone. Sans elle, personne ne peut lire tes chiffres.</p></form>';
+  if(c.url&&c.cle)h+='<button class="btn block" data-act="statsLoad"'+(STATS_BUSY?' disabled':'')+'>'+ICO_CHART+(STATS_BUSY?' Chargement…':' Actualiser les chiffres')+'</button>';
+  if(STATS_ERR)h+='<div class="card" style="border-color:var(--danger)"><b>Impossible de lire les chiffres</b><p class="muted small">'+esc(STATS_ERR)+'</p></div>';
+  if(d&&d.ok){
+    const t=d.total||{};
+    h+='<div class="card"><b>Toutes les applis</b><div class="stats"><div><b>'+(t.aujourdhui||0)+'</b><small>aujourd\'hui</small></div><div><b>'+(t.sept||0)+'</b><small>7 jours</small></div><div><b>'+(t.trente||0)+'</b><small>30 jours</small></div></div><p class="muted small" style="margin-top:10px">'+(t.appareils||0)+' téléphone(s) différent(s) depuis le début. Mis à jour le '+new Date(d.maj).toLocaleString('fr-FR')+'.</p></div>';
+    ST_APPS.forEach(([k,n,col])=>{const a=(d.applis||{})[k];if(!a)return;
+      const conv=a.essais?Math.round(a.activations/a.essais*100):0;
+      h+='<div class="card" style="border-left:4px solid '+col+'"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+n+'</b><span class="tag">'+a.appareils+' appareil(s)</span></div>'+
+        '<div class="stats"><div><b style="color:'+col+'">'+a.aujourdhui+'</b><small>aujourd\'hui</small></div><div><b style="color:'+col+'">'+a.sept+'</b><small>7 jours</small></div><div><b style="color:'+col+'">'+a.trente+'</b><small>30 jours</small></div></div>'+
+        '<div class="stats"><div><b style="color:'+col+'">'+a.essais+'</b><small>essais</small></div><div><b style="color:'+col+'">'+a.activations+'</b><small>activations</small></div><div><b style="color:'+col+'">'+conv+' %</b><small>essai → achat</small></div></div>'+
+        stBars(a.parJour||[],col)+'</div>'});
+    h+='<p class="muted small">Chaque chiffre compte des téléphones différents (un identifiant tiré au hasard, sans nom ni numéro). Ne sont pas comptés : les téléphones qui bloquent les pisteurs, et ceux qui restent hors ligne (leurs signaux partent à la prochaine connexion). Un navigateur vidé compte comme un nouveau téléphone.</p>';
+  } else if(c.url&&c.cle&&!STATS_ERR) h+='<p class="muted small">Touche « Actualiser les chiffres ».</p>';
+  return h+'</div>';
+}
+async function statsLoad(){
+  const c=stCfg();if(!c.url||!c.cle)return;STATS_BUSY=true;STATS_ERR='';render();
+  try{const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle),{cache:'no-store'});const d=await r.json();
+    if(!d.ok)STATS_ERR=d.erreur==='cle'?'Clé de lecture incorrecte : recopie-la depuis le journal du script (fonction installer).':'Réponse inattendue du script.';
+    else lsSet(STD,JSON.stringify(d));
+  }catch(e){STATS_ERR='Pas de réponse du script. Vérifie la connexion, l\'URL (elle finit par /exec) et que le déploiement est ouvert à « Tout le monde ».'}
+  STATS_BUSY=false;render();
+}
 const ACT={
+  stats:()=>{STATS_ON=true;STATS_ERR='';render();window.scrollTo(0,0);const c=stCfg();if(c.url&&c.cle)statsLoad()},
+  statsBack:()=>{STATS_ON=false;render();window.scrollTo(0,0)},
+  statsLoad:()=>statsLoad(),
+  statsCopy:async()=>{try{const t=await (await fetch('stats/apps-script.gs',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Code du script copié')}catch(e){toast('Copie impossible : ouvre thousandlabs.github.io/Thousand-Admin/stats/apps-script.gs')}},
   tab:t=>{cur=t.dataset.k;lsSet(AKEY,cur);q='';render()},
   space:()=>{SPACE=SPACE==='games'?'labs':'games';lsSet(SKEY,SPACE);cur=spaceApps()[0];lsSet(AKEY,cur);q='';last=null;render();window.scrollTo(0,0);toast(SPACE==='games'?'🎮 Espace Thousand Games':'Espace Thousand Admin')},
   logout:()=>{KEYS=null;PASS=null;last=null;render()},

@@ -586,6 +586,7 @@ function liveIds(){const el=$('#idIn'),out=$('#idFound');if(!el||!out)return;con
   const pd=digits(f.elements.phone&&f.elements.phone.value),hp=pd?history_().filter(y=>y.app===cur&&digits(y.phone)===pd):[];
   if(hp.length)out.innerHTML+='<br><span class="bad">🕓 Ce numéro a déjà reçu '+hp.length+' code'+(hp.length>1?'s':'')+' '+A.name+' (dernier le '+new Date(hp[0].at).toLocaleDateString('fr-FR')+').</span>'}
 const FORMS={
+  stNom:fd=>{const d=String(fd.get('d')),n=String(fd.get('n')||'').trim().slice(0,40),o=stNoms();if(n)o[d]=n;else delete o[d];lsSet(STN_K,JSON.stringify(o));closeSheet();render();toast(n?'Surnom enregistré':'Surnom retiré')},
   statsCfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').replace(/\s+/g,'');if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'URL doit commencer par https://script.google.com/');lsSet(STK,JSON.stringify({url,cle}));toast('Connexion enregistrée');if(url&&cle)statsLoad();else render()},
   setup:async fd=>{const a=String(fd.get('p1')),b=String(fd.get('p2'));if(a!==b){toast('Les deux mots de passe sont différents');return}if(a.length<10){toast('10 caractères minimum');return}
     if(!confirm('Créer un coffre vide ? Les codes déjà donnés aux clients ne pourront plus être recréés sans ta sauvegarde.'))return;
@@ -661,6 +662,82 @@ function stCfg(){try{return JSON.parse(lsGet(STK))||{}}catch(e){return{}}}
 function stLast(){try{return JSON.parse(lsGet(STD))}catch(e){return null}}
 const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
 function stBars(v,col){const mx=Math.max(1,...v);return '<div style="display:flex;align-items:flex-end;gap:2px;height:48px;margin-top:10px">'+v.map(n=>'<i style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(n?1:.25)+';height:'+Math.max(4,Math.round(n/mx*48))+'px" title="'+n+'"></i>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>il y a 30 j</span><span>aujourd\'hui</span></div>'}
+/* ---------- Détail par appareil (script version 2) ----------
+   Le script renvoie chaque signal (jour, heure, appli, événement, appareil, modèle, statut, identifiant d'activation).
+   Tous les filtres sont faits ici, sur ce téléphone : le script Google n'a plus besoin d'être modifié. */
+let ST_RAW=null;
+const STF_K='ta_stats_filtre',STN_K='ta_stats_noms';
+let STF=(()=>{try{return Object.assign({app:'scoreup',per:'auj',du:'',au:'',st:[],q:''},JSON.parse(lsGet(STF_K))||{})}catch(e){return{app:'scoreup',per:'auj',du:'',au:'',st:[],q:''}}})();
+const stSaveF=()=>lsSet(STF_K,JSON.stringify(Object.assign({},STF,{q:''})));
+const stNoms=()=>{try{return JSON.parse(lsGet(STN_K))||{}}catch(e){return{}}};
+const ST_LAB={essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
+const ST_COL={essai:'#f59e0b',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#16a34a',inconnu:'#94a3b8'};
+const ST_ORDER=['essai','examens','vie','acces2h','expire','transfere','active','inconnu'];
+const SV=(p,s=16)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC_PHONE=SV('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',20),IC_CAL=SV('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),IC_FILTER=SV('<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>'),IC_NEXT=SV('<path d="m9 18 6-6-6-6"/>'),IC_USER=SV('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/>');
+const dayStr=t=>new Date(t).toISOString().slice(0,10);
+const dayFr=j=>{const d=new Date(j+'T12:00:00Z');return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
+const dayFrLong=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function stRange(){const today=dayStr(Date.now()),ago=n=>dayStr(Date.now()-n*864e5);
+  switch(STF.per){case'auj':return[today,today];case'hier':return[ago(1),ago(1)];case'7':return[ago(6),today];case'30':return[ago(29),today];case'tout':return['0000-00-00','9999-99-99'];
+    case'perso':{let a=STF.du||today,b=STF.au||a;if(a>b)[a,b]=[b,a];return[a,b]}}return[today,today]}
+/* Regroupe les signaux par appareil pour l'appli choisie */
+function stDevices(app){
+  const devs={};
+  (ST_RAW||[]).forEach(r=>{const[j,h,a,v,d,n,s,i]=r;if(a!==app)return;
+    const D=devs[d]||(devs[d]={dev:d,nom:'',id:'',jours:{},essai:'',activ:'',sts:[]});
+    if(n)D.nom=n;if(i)D.id=i;
+    if(v==='essai'&&(!D.essai||j<D.essai))D.essai=j;
+    if(v==='activation'&&(!D.activ||j<D.activ))D.activ=j;
+    if(v==='visite'){const J=D.jours[j]||(D.jours[j]={h:h||'',st:''});if(h&&(!J.h||h<J.h))J.h=h;if(s){J.st=s;D.sts.push([j,h,s])}}
+  });
+  /* Statut d'un jour sans statut envoyé (anciennes versions) : déduit des événements essai / activation */
+  Object.values(devs).forEach(D=>{Object.entries(D.jours).forEach(([j,J])=>{if(!J.st)J.st=D.activ&&D.activ<=j?'active':D.essai&&D.essai<=j?'essai':'inconnu'})});
+  return devs}
+function stClient(D){if(!D.id)return null;const x=history_().filter(y=>y.app==='scoreup'&&y.id===D.id&&y.client).sort((a,b)=>b.at-a.at)[0];return x?x.client:null}
+function stName(D){const nn=stNoms()[D.dev];return nn||stClient(D)||D.nom||('Appareil '+D.dev.slice(-4).toUpperCase())}
+function stDetail(){
+  const[a,b]=stRange(),app=STF.app,col=(ST_APPS.find(x=>x[0]===app)||[,,'#6f8cff'])[2],devs=stDevices(app),qq=(STF.q||'').trim().toLowerCase();
+  const one=a===b;
+  let list=Object.values(devs).map(D=>{const js=Object.keys(D.jours).filter(j=>j>=a&&j<=b).sort();if(!js.length)return null;const lj=js[js.length-1];
+    return{D,js,last:lj,st:D.jours[lj].st,h:one?D.jours[lj].h:'',name:stName(D)}}).filter(Boolean);
+  const byStAll={};list.forEach(x=>byStAll[x.st]=(byStAll[x.st]||0)+1);
+  if(STF.st.length)list=list.filter(x=>STF.st.includes(x.st));
+  if(qq)list=list.filter(x=>(x.name+' '+(x.D.nom||'')+' '+(stClient(x.D)||'')).toLowerCase().includes(qq));
+  list.sort((x,y)=>one?(y.h||'').localeCompare(x.h||''):(y.last.localeCompare(x.last)||y.js.length-x.js.length));
+  const per=[['auj','Aujourd\'hui'],['hier','Hier'],['7','7 jours'],['30','30 jours'],['tout','Tout'],['perso','Dates…']];
+  let h='<div class="card" style="border-left:4px solid '+col+'"><div class="row"><b>Activité des appareils</b><span class="tag">'+IC_FILTER+'</span></div>';
+  h+='<div class="chips" style="margin-top:10px">'+ST_APPS.map(([k,n,c])=>'<button class="chip '+(k===app?'on':'')+'" style="--c:'+c+'" data-act="stF" data-f="app" data-v="'+k+'"><i></i>'+n+'</button>').join('')+'</div>';
+  h+='<label>Période</label><div class="chips" style="margin-top:0">'+per.map(([k,l])=>'<button class="chip '+(STF.per===k?'on':'')+'" style="--c:'+col+'" data-act="stF" data-f="per" data-v="'+k+'">'+(k==='perso'?IC_CAL:'')+l+'</button>').join('')+'</div>';
+  if(STF.per==='perso')h+='<div class="row" style="margin-top:8px"><div style="flex:1"><label style="margin-top:0">Du</label><input type="date" id="stDu" value="'+esc(STF.du||dayStr(Date.now()))+'"></div><div style="flex:1"><label style="margin-top:0">Au</label><input type="date" id="stAu" value="'+esc(STF.au||STF.du||dayStr(Date.now()))+'"></div></div><p class="muted small">Même date dans les deux cases = un seul jour.</p>';
+  h+='<label>Statut</label><div class="chips" style="margin-top:0"><button class="chip '+(!STF.st.length?'on':'')+'" style="--c:'+col+'" data-act="stF" data-f="st" data-v="">Tous<small>'+Object.values(byStAll).reduce((s,n)=>s+n,0)+'</small></button>'+ST_ORDER.filter(k=>byStAll[k]||STF.st.includes(k)||['essai','examens','vie','expire'].includes(k)).map(k=>'<button class="chip '+(STF.st.includes(k)?'on':'')+'" style="--c:'+ST_COL[k]+'" data-act="stF" data-f="st" data-v="'+k+'"><i></i>'+ST_LAB[k]+'<small>'+(byStAll[k]||0)+'</small></button>').join('')+'</div>';
+  h+='<input id="stQ" placeholder="Chercher un appareil ou un client" value="'+esc(STF.q||'')+'" style="margin-top:12px" autocomplete="off">';
+  /* Barres par jour, touchables pour choisir un jour */
+  if(!one&&STF.per!=='tout'){const days=[];for(let t=Date.parse(a+'T12:00:00Z');dayStr(t)<=b&&days.length<62;t+=864e5)days.push(dayStr(t));
+    if(days.length>1&&days.length<=62){const cnt=days.map(j=>Object.values(devs).filter(D=>D.jours[j]&&(!STF.st.length||STF.st.includes(D.jours[j].st))).length),mx=Math.max(1,...cnt);
+      h+='<div style="display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:14px">'+days.map((j,k)=>'<button data-act="stDay" data-j="'+j+'" title="'+dayFr(j)+' : '+cnt[k]+'" style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(cnt[k]?1:.25)+';height:'+Math.max(4,Math.round(cnt[k]/mx*64))+'px"></button>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>'+dayFr(days[0])+'</span><span>'+dayFr(days[days.length-1])+'</span></div><p class="muted small" style="margin:4px 0 0">Touchez une barre pour voir ce jour-là.</p>'}}
+  h+='</div>';
+  /* Résumé + liste */
+  const titre=one?dayFrLong(a):STF.per==='tout'?'Depuis le début':'Du '+dayFr(a)+' au '+dayFr(b);
+  h+='<div class="card list"><div class="item" style="border-top:0"><span><b>'+esc(titre)+'</b><small>'+list.length+' appareil(s)'+(STF.st.length?' · '+STF.st.map(k=>ST_LAB[k]).join(', '):'')+'</small></span></div>';
+  if(!list.length)h+='<div class="item"><span><small>Aucun appareil pour ces filtres.</small></span></div>';
+  list.slice(0,300).forEach(x=>{const cl=stClient(x.D);
+    h+='<button class="item" data-act="stDev" data-d="'+esc(x.D.dev)+'" style="--app:'+col+'">'+IC_PHONE+'<span style="flex:1;min-width:0"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.name)+'</b><small>'+esc([x.D.nom&&x.D.nom!==x.name?x.D.nom:'',cl&&cl!==x.name?'Client : '+cl:'',one?(x.h?'Première ouverture vers '+x.h:''):x.js.length+' jour(s) actif(s) · dernier : '+dayFr(x.last)].filter(Boolean).join(' · '))+'</small></span><span class="tag" style="color:'+ST_COL[x.st]+';border-color:'+ST_COL[x.st]+'">'+ST_LAB[x.st]+'</span>'+IC_NEXT+'</button>'});
+  if(list.length>300)h+='<div class="item"><span><small>Les 300 premiers sont affichés : affinez les filtres.</small></span></div>';
+  h+='</div>';
+  return h}
+function stDevSheet(dev){const devs=stDevices(STF.app),D=devs[dev];if(!D)return;const js=Object.keys(D.jours).sort().reverse(),cl=stClient(D),nn=stNoms()[dev]||'';
+  const chg=[];let prev='';js.slice().reverse().forEach(j=>{const s=D.jours[j].st;if(s!==prev){chg.push([j,s]);prev=s}});
+  let h='<div class="row"><b>'+esc(stName(D))+'</b><button class="btn sm" data-act="closeSheet">Fermer</button></div>';
+  h+='<div class="card list" style="margin-top:10px">'+
+    '<div class="item" style="border-top:0">'+IC_PHONE+'<span><b>'+esc(D.nom||'Modèle non transmis')+'</b><small>Modèle du téléphone'+(D.nom?'':' (l\'appli n\'était pas encore à jour)')+'</small></span></div>'+
+    (cl?'<div class="item">'+IC_USER+'<span><b>'+esc(cl)+'</b><small>Client relié par son code d\'activation</small></span></div>':'')+
+    (D.id?'<div class="item">'+SV('<path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>',20)+'<span><b class="mono" style="font-size:12px">'+esc(APPS.scoreup.show(D.id))+'</b><small>Identifiant d\'activation</small></span></div>':'')+
+    '<div class="item">'+IC_CAL+'<span><b>'+js.length+' jour(s) actif(s)</b><small>Premier : '+(js.length?dayFr(js[js.length-1]):'—')+' · dernier : '+(js.length?dayFr(js[0]):'—')+(D.essai?' · essai commencé le '+dayFr(D.essai):'')+(D.activ?' · activé le '+dayFr(D.activ):'')+'</small></span></div></div>';
+  h+='<form data-form="stNom"><input type="hidden" name="d" value="'+esc(dev)+'"><label>Surnom de l\'appareil (visible seulement ici)</label><div class="row"><input name="n" maxlength="40" value="'+esc(nn)+'" placeholder="'+esc(cl||D.nom||'Ex : Tecno de Awa')+'"><button class="btn pri" style="flex:none">Enregistrer</button></div></form>';
+  h+='<div class="group-title">Évolution du statut</div><div class="card list">'+chg.reverse().map(([j,s])=>'<div class="item"><span class="tag" style="color:'+ST_COL[s]+';border-color:'+ST_COL[s]+'">'+ST_LAB[s]+'</span><span><small>depuis le '+dayFr(j)+'</small></span></div>').join('')+'</div>';
+  h+='<div class="group-title">Jours d\'ouverture</div><div class="card list">'+js.slice(0,90).map(j=>'<div class="item"><span style="flex:1"><b>'+dayFr(j)+'</b><small>'+(D.jours[j].h?'Première ouverture vers '+D.jours[j].h:'')+'</small></span><span class="tag" style="color:'+ST_COL[D.jours[j].st]+';border-color:'+ST_COL[D.jours[j].st]+'">'+ST_LAB[D.jours[j].st]+'</span></div>').join('')+(js.length>90?'<div class="item"><small>… et '+(js.length-90)+' jour(s) plus anciens</small></div>':'')+'</div>';
+  openSheet(h)}
 function statsBody(){
   const c=stCfg(),d=stLast();
   let h='';
@@ -674,9 +751,13 @@ function statsBody(){
       '<li>Colle l\'URL et la clé ci-dessous, puis envoie l\'URL à Claude pour qu\'il la branche dans les applis.</li></ol>'+
       '<button class="btn block" data-act="statsCopy">Copier le code du script</button></div>';
   }
-  h+='<form class="card" data-form="statsCfg"><b>Connexion à ta feuille</b><label>URL de l\'application Web (…/exec)</label><input name="url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><label>Clé de lecture</label><input name="cle" value="'+esc(c.cle||'')+'" autocomplete="off"><button class="btn gold block" style="margin-top:12px">Enregistrer et actualiser</button><p class="muted small">La clé reste sur ce téléphone. Sans elle, personne ne peut lire tes chiffres.</p></form>';
+  const cfgForm='<form class="card" data-form="statsCfg"><b>Connexion à ta feuille</b><label>URL de l\'application Web (…/exec)</label><input name="url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><label>Clé de lecture</label><input name="cle" value="'+esc(c.cle||'')+'" autocomplete="off"><button class="btn gold block" style="margin-top:12px">Enregistrer et actualiser</button><p class="muted small">La clé reste sur ce téléphone. Sans elle, personne ne peut lire tes chiffres.</p></form>';
+  if(!c.url||!c.cle)h+=cfgForm;
   if(c.url&&c.cle)h+='<button class="btn block" data-act="statsLoad"'+(STATS_BUSY?' disabled':'')+'>'+ICO_CHART+(STATS_BUSY?' Chargement…':' Actualiser les chiffres')+'</button>';
   if(STATS_ERR)h+='<div class="card" style="border-color:var(--danger)"><b>Impossible de lire les chiffres</b><p class="muted small">'+esc(STATS_ERR)+'</p></div>';
+  if(d&&d.ok&&!(d.ver>=2))h+='<div class="card warn"><b>Une dernière mise à jour du script Google</b><p class="muted small">Pour voir chaque appareil, son modèle et son statut jour par jour, le script doit passer à la version 2. C\'est la dernière fois : ensuite, toutes les améliorations se feront ici, sans retoucher Google.</p><ol class="small" style="padding-left:18px;line-height:1.6"><li>Touchez « Copier le nouveau script » ci-dessous.</li><li>Sur <b>script.google.com</b>, ouvrez votre projet des statistiques, sélectionnez tout le code, collez, puis enregistrez (icône disquette).</li><li><b>Déployer › Gérer les déploiements</b>, touchez le crayon, choisissez <b>Version : Nouvelle version</b>, puis <b>Déployer</b>.</li><li>Revenez ici et touchez « Actualiser les chiffres ». L\'URL et la clé ne changent pas.</li></ol><button class="btn block" data-act="statsCopy">Copier le nouveau script</button></div>';
+  if(d&&d.ok&&d.ver>=2&&!ST_RAW&&!STATS_BUSY)h+='<p class="muted small">Touchez « Actualiser les chiffres » pour charger le détail par appareil.</p>';
+  if(d&&d.ok&&ST_RAW)h+=stDetail();
   if(d&&d.ok){
     const t=d.total||{};
     h+='<div class="card"><b>Toutes les applis</b><div class="stats"><div><b>'+(t.aujourdhui||0)+'</b><small>aujourd\'hui</small></div><div><b>'+(t.sept||0)+'</b><small>7 jours</small></div><div><b>'+(t.trente||0)+'</b><small>30 jours</small></div></div><p class="muted small" style="margin-top:10px">'+(t.appareils||0)+' téléphone(s) différent(s) depuis le début. Mis à jour le '+new Date(d.maj).toLocaleString('fr-FR')+'.</p></div>';
@@ -688,21 +769,25 @@ function statsBody(){
         stBars(a.parJour||[],col)+'</div>'});
     h+='<p class="muted small">Chaque chiffre compte des téléphones différents (un identifiant tiré au hasard, sans nom ni numéro). Ne sont pas comptés : les téléphones qui bloquent les pisteurs, et ceux qui restent hors ligne (leurs signaux partent à la prochaine connexion). Un navigateur vidé compte comme un nouveau téléphone.</p>';
   } else if(c.url&&c.cle&&!STATS_ERR) h+='<p class="muted small">Touche « Actualiser les chiffres ».</p>';
+  if(c.url&&c.cle)h+='<details class="more"><summary>Connexion à la feuille Google</summary>'+cfgForm+'</details>';
   return h;
 }
 async function statsLoad(){
   const c=stCfg();if(!c.url||!c.cle)return;STATS_BUSY=true;STATS_ERR='';render();
   toast('Chargement des chiffres…');
-  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle)+'&_='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(tm);const d=await r.json();
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle)+'&jours=400&_='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(tm);const d=await r.json();
     if(!d.ok)STATS_ERR=d.erreur==='cle'?'Clé de lecture incorrecte : recopie-la depuis le journal du script (fonction installer).':'Réponse inattendue du script.';
-    else{lsSet(STD,JSON.stringify(d));toast('Chiffres à jour')}
+    else{ST_RAW=Array.isArray(d.brut)?d.brut:null;delete d.brut;lsSet(STD,JSON.stringify(d));toast('Chiffres à jour')}
   }catch(e){STATS_ERR='Pas de réponse du script. Vérifie la connexion, l\'URL (elle finit par /exec) et que le déploiement est ouvert à « Tout le monde ».'}
   STATS_BUSY=false;render();
 }
 const ACT={
-  view:b=>{VIEW=b.dataset.k;lsSet('ta_view',VIEW);STATS_ERR='';render();window.scrollTo(0,0);if(VIEW==='stats'){const c=stCfg(),d=stLast();if(c.url&&c.cle&&(!d||Date.now()-new Date(d.maj)>5*60000))statsLoad()}},
+  view:b=>{VIEW=b.dataset.k;lsSet('ta_view',VIEW);STATS_ERR='';render();window.scrollTo(0,0);if(VIEW==='stats'){const c=stCfg(),d=stLast();if(c.url&&c.cle&&(!d||!ST_RAW||Date.now()-new Date(d.maj)>5*60000))statsLoad()}},
   stats:()=>ACT.view({dataset:{k:'stats'}}),
   statsLoad:()=>statsLoad(),
+  stF:t=>{const f=t.dataset.f,v=t.dataset.v;if(f==='st'){STF.st=!v?[]:STF.st.includes(v)?STF.st.filter(x=>x!==v):STF.st.concat(v)}else{STF[f]=v;if(f==='per'&&v==='perso'&&!STF.du){STF.du=STF.au=dayStr(Date.now())}}stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)},
+  stDay:t=>{STF.per='perso';STF.du=STF.au=t.dataset.j;stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)},
+  stDev:t=>stDevSheet(t.dataset.d),
   statsCopy:async()=>{try{const t=await (await fetch('stats/apps-script.gs',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Code du script copié')}catch(e){toast('Copie impossible : ouvre thousandlabs.github.io/Thousand-Admin/stats/apps-script.gs')}},
   tab:t=>{cur=t.dataset.k;lsSet(AKEY,cur);q='';render()},
   space:()=>{SPACE=SPACE==='games'?'labs':'games';lsSet(SKEY,SPACE);cur=spaceApps()[0];lsSet(AKEY,cur);q='';last=null;render();window.scrollTo(0,0);toast(SPACE==='games'?'🎮 Espace Thousand Games':'Espace Thousand Admin')},
@@ -735,6 +820,8 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)retur
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&ACT[t.dataset.act]){e.preventDefault();ACT[t.dataset.act](t)}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
 document.addEventListener('input',e=>{if(e.target.id==='idIn'||(e.target.name==='phone'&&e.target.form&&e.target.form.dataset.form==='gen')){liveIds();return}if(e.target.id==='q'){q=e.target.value;const pos=e.target.selectionStart;render();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='stDu'||t.id==='stAu'){STF[t.id==='stDu'?'du':'au']=t.value;if(t.id==='stDu'&&(!STF.au||STF.au<t.value))STF.au=t.value;stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)}});
+document.addEventListener('input',e=>{if(e.target.id!=='stQ')return;STF.q=e.target.value;const pos=e.target.selectionStart,y=window.scrollY;render();window.scrollTo(0,y);const n=$('#stQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
 document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset.file||!t.files||!t.files[0])return;const txt=await t.files[0].text();t.value='';
   if(t.dataset.file==='vault'){try{const o=JSON.parse(txt);if(o.app!=='thousand-admin-vault'||!o.vault)throw 0;lsSet(VKEY,JSON.stringify(o.vault));render();toast('✅ Clés restaurées : entre le mot de passe de cette sauvegarde')}catch(_){toast('❌ Fichier de sauvegarde invalide')}}});
 if(!(window.crypto&&crypto.subtle))document.addEventListener('DOMContentLoaded',()=>toast('⚠️ Ouvre Thousand Admin depuis son lien https'));

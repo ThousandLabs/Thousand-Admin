@@ -3,7 +3,10 @@
    • Reçoit les signaux anonymes des applis (visite du jour, essai, activation)
      et les range dans la feuille « Evenements » de ce Google Sheets.
    • Renvoie les chiffres à Thousand Admin, seulement avec votre clé de lecture.
-   • Aucune donnée personnelle : un identifiant d'appareil tiré au hasard, l'appli et l'événement.
+   • Données reçues : un identifiant d'appareil tiré au hasard, l'appli, l'événement, et (version 2)
+     le modèle du téléphone, le statut dans l'appli et l'identifiant d'activation. Aucun nom ni numéro.
+   • Version 2 : renvoie aussi le détail ligne par ligne, pour que Thousand Admin fasse tous les filtres
+     lui-même. Ce script n'aura plus besoin d'être modifié pour les prochaines améliorations.
    Fonctionne aussi bien créé depuis script.google.com (la feuille est alors créée toute seule)
    que depuis Google Sheets › Extensions › Apps Script.
    Mise en place : voir Thousand Admin › Statistiques › Mise en place.
@@ -12,6 +15,8 @@
 var APPS = ['scoreup', 'grandline', 'budgetflow', 'nexustrack', 'powerlog', 'tonedial'];
 var EVENEMENTS = ['visite', 'essai', 'activation'];
 var FEUILLE = 'Evenements';
+var VERSION = 2;
+var STATUTS = ['essai', 'examens', 'vie', 'acces2h', 'expire', 'transfere', 'inconnu'];
 
 /** À lancer une seule fois : crée la feuille et la clé de lecture (affichée dans le journal d'exécution). */
 function installer() {
@@ -45,8 +50,10 @@ function feuille_() {
   var f = ss.getSheetByName(FEUILLE);
   if (!f) {
     f = ss.insertSheet(FEUILLE);
-    f.appendRow(['Date', 'Jour', 'Appli', 'Evenement', 'Appareil']);
+    f.appendRow(['Date', 'Jour', 'Appli', 'Evenement', 'Appareil', 'Modele', 'Statut', 'Identifiant']);
     f.setFrozenRows(1);
+  } else if (f.getLastColumn() < 8) {
+    f.getRange(1, 6, 1, 3).setValues([['Modele', 'Statut', 'Identifiant']]);
   }
   return f;
 }
@@ -64,15 +71,18 @@ function doPost(e) {
       if (APPS.indexOf(a) < 0 || EVENEMENTS.indexOf(v) < 0 || !/^[a-z0-9]{6,32}$/.test(d)) return;
       var t = Number(x.t) || maintenant;
       if (t > maintenant || t < maintenant - 30 * 86400000) t = maintenant; // horloge du téléphone peu fiable
-      var date = new Date(t);
-      lignes.push([new Date(maintenant), "'" + jour_(date), a, v, d]); // apostrophe : gardé en texte
+      var date = new Date(t), xi = x.x || {};
+      var nom = String(xi.n || '').replace(/[^\w .,()+\-\/]/g, '').slice(0, 40);
+      var st = STATUTS.indexOf(String(xi.s || '')) >= 0 ? String(xi.s) : '';
+      var id = /^[0-9a-f]{24}$/.test(String(xi.i || '')) ? String(xi.i) : '';
+      lignes.push([new Date(t), "'" + jour_(date), a, v, d, nom, st, id]); // apostrophe : gardé en texte
     });
     if (lignes.length) {
       var verrou = LockService.getScriptLock();
       verrou.waitLock(10000);
       try {
         var f = feuille_();
-        f.getRange(f.getLastRow() + 1, 1, lignes.length, 5).setValues(lignes);
+        f.getRange(f.getLastRow() + 1, 1, lignes.length, 8).setValues(lignes);
       } finally { verrou.releaseLock(); }
     }
   } catch (err) {}
@@ -87,7 +97,8 @@ function doGet(e) {
   }
   var f = feuille_();
   var n = f.getLastRow() - 1;
-  var lignes = n > 0 ? f.getRange(2, 2, n, 4).getValues() : [];
+  var tout = n > 0 ? f.getRange(2, 1, n, 8).getValues() : [];
+  var lignes = tout.map(function (l) { return l.slice(1, 5); });
   var aujourdhui = jour_(new Date());
   var jours = [];
   for (var i = 29; i >= 0; i--) jours.push(jour_(new Date(Date.now() - i * 86400000)));
@@ -111,7 +122,16 @@ function doGet(e) {
     }
   });
   var nb = function (o) { return Object.keys(o).length; };
-  var sortie = { ok: true, maj: new Date().toISOString(), jours: jours, total: {
+  var nbJours = Math.min(400, Math.max(1, Number(e.parameter.jours) || 120));
+  var limite = jour_(new Date(Date.now() - nbJours * 86400000));
+  var brut = [];
+  tout.forEach(function (l) {
+    var jour = l[1] instanceof Date ? jour_(l[1]) : String(l[1]).replace(/^'/, '');
+    if (jour < limite) return;
+    var h = l[0] instanceof Date ? Utilities.formatDate(l[0], 'GMT', 'HH:mm') : '';
+    brut.push([jour, h, l[2], l[3], l[4], l[5] || '', l[6] || '', l[7] || '']);
+  });
+  var sortie = { ok: true, ver: VERSION, brut: brut, maj: new Date().toISOString(), jours: jours, total: {
     appareils: nb(tous.appareils), aujourdhui: nb(tous.auj), sept: nb(tous.s7), trente: nb(tous.s30) }, applis: {} };
   APPS.forEach(function (a) {
     var r = res[a];

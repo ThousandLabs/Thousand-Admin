@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1428">
+<meta name="theme-color" content="#0a1122">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,302 +14,88 @@
 <title>Thousand Admin</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0b1428;--card:#13203d;--card2:#1a2a4d;--text:#eef3ff;--muted:#93a3c7;--line:#24365e;--pri:#4f8cff;--pri2:#2f66e8;--soft:#16294f;--danger:#ff6b6b;--ok:#3ddc97;--app:#4f8cff;color-scheme:dark}
+:root{--bg:#0a1122;--card:#121c36;--card2:#1b2848;--text:#eef3ff;--muted:#9aa9cb;--line:#25345c;--pri:#4f8cff;--pri2:#2f66e8;--gold:#e8a317;--danger:#ff7b7b;--ok:#3ddc97;--warn:#f5b83d;--shade:rgba(4,8,20,.66);--app:#4f8cff;color-scheme:dark}
+html[data-theme=clair]{--bg:#f2f4f9;--card:#fff;--card2:#eaeef7;--text:#13203d;--muted:#56648a;--line:#d6ddec;--pri:#2f66e8;--pri2:#2454c8;--gold:#b87a05;--danger:#c92a2a;--ok:#0c7a4b;--warn:#8f5f00;--shade:rgba(19,32,61,.45);color-scheme:light}
+html[data-space=games]{--bg:#140b24;--card:#1f1238;--card2:#2b1c4b;--line:#3b2766;--muted:#b7a8d8}
+html[data-space=games][data-theme=clair]{--bg:#f6f2fb;--card:#fff;--card2:#eee6f8;--line:#dccfee;--muted:#68578a}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;padding:0}
-.wrap{max-width:560px;margin:0 auto;padding:12px 16px 40px;padding-top:calc(12px + env(safe-area-inset-top))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
-.brand{display:flex;align-items:center;gap:10px}.brand svg{width:40px;height:40px}
-.brand b{display:block;font-size:17px}.brand small{color:var(--muted);font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
-input,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);outline:none}
-textarea{min-height:80px;font:12px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
-input:focus,textarea:focus{border-color:var(--app)}
-.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:600;text-decoration:none;color:var(--text);text-align:center}
-.btn.pri{background:var(--app);color:#14101e;border:0}
-.btn.gold{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
-.btn.block{display:flex;width:100%;margin-top:12px}
-.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
-.btn.danger{color:var(--danger)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1}
-.codebox{font:700 13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--app);padding:12px 14px;border-radius:14px;background:var(--card2);border:1px dashed var(--app);margin-top:8px}
-.muted{color:var(--muted)}.small{font-size:13px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:600px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:4px 0 2px}
+.top .logo{width:38px;height:38px;flex:none}.top h1{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.01em;flex:1;min-width:0}
+.top h1 small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card h2,.sheet h2{margin:0;font-size:16px}.card h3{margin:0;font-size:14px}
+.lab{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+input,textarea,select{width:100%;min-height:48px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2)}
+input[type=checkbox]{width:auto;min-height:0}
+textarea{resize:vertical}::placeholder{color:var(--muted);opacity:.85}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:650;color:var(--text);text-align:center;text-decoration:none}
+.btn.pri{background:var(--pri2);border-color:transparent;color:#fff}.btn.block{display:flex;width:100%;margin-top:12px}
+.btn.sm{min-height:40px;padding:0 13px;font-size:13.5px;border-radius:12px}.btn.sm .ic{width:17px;height:17px}
+.btn:active,.row-b:active,.chip:active{filter:brightness(1.12)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btns .btn{flex:1 1 auto}
+.codebox{font:700 13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;padding:12px 14px;border-radius:14px;background:var(--card2);border:1px dashed var(--gold);margin-top:8px;user-select:all}
+.muted{color:var(--muted)}.small{font-size:13px}.cm{text-align:center}.ok{color:var(--ok)}.bad{color:var(--danger)}.warnc{color:var(--warn)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.tab{padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:12px}
-.tab small{display:block;font-weight:500;color:var(--muted);font-size:11px}
-.tab.on{border-color:var(--app);background:var(--card2);box-shadow:0 0 0 2px var(--app) inset}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.stats b{display:block;font-size:22px;color:var(--app)}.stats small{color:var(--muted);font-size:12px}
-.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.li .g{flex:1;min-width:0}.li .g b,.li .g small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .g small{color:var(--muted);font-size:12px}
-.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
-.center{max-width:400px;margin:0 auto;padding:48px 18px;text-align:center}
-.center .card{text-align:left}.center svg:not(.eic){width:72px;height:72px;margin:0 auto 10px}
-.ok{color:var(--ok)}.bad{color:var(--danger)}
-.qr{display:block;width:100%;max-width:320px;height:auto;margin:12px auto;border-radius:14px;image-rendering:pixelated}
-.scanbox{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:360px;margin:12px auto}
-.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
-.scanbox i{position:absolute;inset:14%;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
-@media(min-width:620px){.ov{align-items:center}.sheet{border-radius:24px}}
-.cm{text-align:center}
+.tag{display:inline-block;flex:none;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.tag i,.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;flex:none}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 0}.sec h2{margin:0;font-size:15.5px}.sec button{color:var(--pri);font-weight:650;font-size:13.5px;padding:8px 2px}
+.list{padding:2px 0}
+.row-b{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border-top:1px solid var(--line)}
+.list>.row-b:first-child{border-top:0}.row-b>.ic{color:var(--muted)}
+.row-b .g{flex:1;min-width:0}.row-b .g b,.row-b .g small{display:block;overflow:hidden;text-overflow:ellipsis}.row-b .g b{font-size:14.5px;font-weight:650;white-space:nowrap}.row-b .g small{color:var(--muted);font-size:12.8px}
+.av{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;font-weight:750;font-size:14px;background:var(--card2);border:1px solid var(--line)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:13px;border:1px solid var(--line);background:var(--card2)}.ib.red{color:var(--danger)}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.card .chips{margin-top:0}
+.chip{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:650;font-size:13.5px;white-space:nowrap}
+.card .chip{background:var(--card2)}.chip small{margin-left:7px;color:var(--muted);font-weight:650}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}.chip.on small{color:inherit;opacity:.75}
+.seg{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-top:12px}
+.seg button{flex:1;min-height:42px;border-radius:11px;text-align:center;font-weight:650;font-size:13.5px;color:var(--muted)}.seg button.on{background:var(--card2);color:var(--text)}
+.hero{padding:18px}.hero .big{font-size:46px;line-height:1;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kpi.t3{grid-template-columns:repeat(3,1fr)}
+.kpi>div{padding:12px 13px;border-radius:15px;background:var(--card);border:1px solid var(--line);min-width:0}.card .kpi>div{background:var(--card2);border-color:transparent}
+.kpi b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.kpi span{display:block;font-size:12.8px;color:var(--muted)}.kpi em{display:block;font-style:normal;font-size:12.3px;font-weight:650;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:14px}.bars button{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}.bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--app);min-height:3px}.bars .z i{background:var(--line)}.bars .on i{background:var(--gold)}
+.axe{display:flex;justify-content:space-between;font-size:12.3px;color:var(--muted);margin-top:6px}
+.fun{margin-top:12px}.fun div{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}.fun .tr{display:block;height:10px;border-radius:6px;background:var(--card2);margin-top:5px;overflow:hidden}.fun .tr i{display:block;height:100%;border-radius:6px;background:var(--app)}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tb th{font-size:12.3px;color:var(--muted);font-weight:600;text-align:right;padding:6px 4px}.tb td{padding:10px 4px;border-top:1px solid var(--line);text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;align-items:flex-end;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.nav button{flex:1;max-width:120px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:12px;font-weight:600}.nav .ic{width:22px;height:22px}
+.nav button.on{color:var(--text)}.nav button.on .ic{color:var(--gold)}
+.nav .plus span.c{width:54px;height:54px;margin-top:-24px;border-radius:19px;display:grid;place-items:center;background:#e8a317;color:#13203d;border:4px solid var(--bg)}.nav .plus .c .ic,.nav .plus.on .c .ic{color:#13203d;width:24px;height:24px}
+.note{display:flex;gap:12px;align-items:flex-start;width:100%;margin-top:12px;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--gold)}.note .ic{color:var(--gold);margin-top:1px}.note b{display:block;font-size:14.5px}.note small{color:var(--muted);font-size:13px}
+details.card>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:26px}details summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none}details.card[open]>summary::after{transform:rotate(-135deg)}
+.more>summary{cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600;padding:12px 0 4px}
+.sw{position:relative;width:48px;height:28px;border-radius:99px;background:var(--line);flex:none}.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}.sw.on{background:var(--pri)}.sw.on::after{transform:translateX(20px)}
+.center{max-width:420px;margin:0 auto;padding:calc(52px + env(safe-area-inset-top)) 18px 40px;text-align:center}.center .logo{width:76px;height:76px}.center .card{text-align:left}.center h1{font-size:24px;margin:14px 0 2px}
+.qr{display:block;width:100%;max-width:320px;height:auto;margin:14px auto;border-radius:14px;image-rendering:pixelated}
+.scanbox{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:360px;margin:12px auto}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}.scanbox i{position:absolute;inset:14%;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.ov{position:fixed;inset:0;z-index:50;background:var(--shade);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:600px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;border-top:1px solid var(--line);padding:14px 16px calc(24px + env(safe-area-inset-bottom))}.sheet .hd{display:flex;align-items:center;gap:10px;position:sticky;top:-14px;background:var(--bg);padding:8px 0;z-index:2}.sheet .hd h2{flex:1;min-width:0;font-size:18px}
+@media(min-width:640px){.ov{align-items:center}.sheet{border-radius:24px}}
 .hidden{display:none!important}
-body.games{--bg:#140b24;--card:#1f1238;--card2:#2a1a4a;--line:#3b2766;--muted:#b3a3d6;--soft:#24163f}
-body.games .brand svg rect{fill:#2a1a4a;stroke:#6d4bb3}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#151834;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translateX(-50%)}
-
-/* ---- Nouvelle organisation : onglets du bas, puces d'applis, listes de réglages ---- */
-.wrap.has-nav{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
-.nav button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:600}
-.nav button svg{width:22px;height:22px}
-.nav button.on{color:var(--text);background:var(--card2)}.nav button.on svg{color:var(--app)}
-.icobtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text)}
-.icobtn svg{width:18px;height:18px}.icobtn.danger{color:var(--danger)}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;white-space:nowrap}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.chip small{font-weight:600;color:var(--muted);font-size:11px;background:var(--card2);padding:1px 7px;border-radius:99px}
-.chip.on{border-color:var(--c);background:var(--card2);box-shadow:0 0 0 1px var(--c) inset}
-.banner{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(79,140,255,.12);border:1px solid var(--pri)}
-.banner svg{width:22px;height:22px;flex:none;color:var(--pri)}.banner b{display:block}.banner small{color:var(--muted);font-size:12.5px}
-.card.warn{border-color:var(--pri)}.card.result{border-color:var(--app)}
-.btn.ghost{background:transparent}
-.group-title{margin:22px 4px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.card.list{padding:4px 0}
-.item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;text-align:left;border-top:1px solid var(--line)}
-.card.list>.item:first-child{border-top:0}
-.item svg,.fold>summary svg{width:20px;height:20px;flex:none;color:var(--app)}
-.item b,.fold>summary b{display:block;font-size:14.5px}.item small,.fold>summary small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
-.fold>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
-.fold[open]>summary::after{transform:rotate(-135deg)}
-.fold[open]>summary{margin-bottom:6px}
-details.item{display:block}details.item>form{padding:4px 0 6px 34px}
-.more{margin-top:10px}.more>summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;padding:6px 0}
-select{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit}
-#q{flex:1}
+.guide h3{margin:20px 0 4px;font-size:15px}.guide p,.guide li{margin:4px 0;font-size:14.5px}.guide ol,.guide ul{padding-left:20px;margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);display:flex;align-items:center;gap:9px;background:#fff;color:#13203d;border:1px solid #d6ddec;padding:11px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;width:max-content;max-width:92vw}#toast.show{opacity:1;transform:translate(-50%,0)}#toast .ok{color:#0c7a4b}#toast .ko{color:#c92a2a}
+.spin .ic{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-
-<style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
-<script>
-/* =====================================================================
-   Icônes : les emojis de l'interface sont remplacés à l'affichage par des
-   icônes vectorielles au trait (même module que ScoreUp). Les emojis non
-   répertoriés sont simplement retirés.
-   ===================================================================== */
-var ICO=(function(){
-  var P={
-    check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
-    x:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
-    half:'<circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/>',
-    alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
-    edit:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>',
-    cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
-    file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
-    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
-    swords:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
-    menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
-    plus:'<path d="M12 5v14M5 12h14"/>',
-    globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-    book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
-    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
-    gear:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
-    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
-    chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
-    clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
-    spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>',
-    search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
-    moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
-    target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
-    gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
-    cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5.1"/>',
-    phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
-    laptop:'<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a1 1 0 0 1-.9 1.4H3.6a1 1 0 0 1-.9-1.4L4 16"/>',
-    star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
-    starf:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor"/>',
-    chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
-    repeat:'<path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/>',
-    timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
-    lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-    trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',
-    flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
-    home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
-    history:'<path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
-    panel:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18"/>',
-    down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
-    up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
-    contrast:'<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12z" fill="currentColor"/>',
-    key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
-    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>',
-    scale:'<path d="M12 3v18M7 21h10M4 7h16M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
-    info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
-    wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
-    cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
-    camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
-    landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/><path d="M4 18h16"/>',
-    nocam:'<path d="M2 2l20 20M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.3M14.1 14.1A3 3 0 1 1 9.9 9.9"/>',
-    cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',
-    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
-    link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
-    signal:'<path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/>',
-    wifioff:'<path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.8M16.9 10.6A10 10 0 0 1 19 12.9M12 20h.01"/>',
-    wifi:'<path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0M12 20h.01"/>',
-    bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 6 8c0 1.5.6 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
-    attach:'<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',
-    coins:'<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/>',
-    trend:'<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
-    trenddown:'<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
-    receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8M16 12H8M13 16H8"/>',
-    card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
-    pin:'<path d="M12 17v5M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.7l-1.8-.9a2 2 0 0 1-1.1-1.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
-    mappin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
-    stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
-    pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
-    play:'<path d="M6 3l14 9-14 9z"/>',
-    briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
-    box:'<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
-    folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',
-    shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
-    trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
-    pie:'<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
-    store:'<path d="M3 9l1.5-5h15L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M9 21v-6h6v6"/>',
-    compass:'<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.4-6.4 2.1 2.1-6.4z"/>',
-    help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
-    tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
-    zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
-    drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>',
-    food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
-    bus:'<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M8 19v2M16 19v2M8 15h.01M16 15h.01"/>',
-    pill:'<path d="m10.5 20.5 10-10a4.9 4.9 0 1 0-7-7l-10 10a4.9 4.9 0 1 0 7 7zM8.5 8.5l7 7"/>',
-    truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-    megaphone:'<path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
-    bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',
-    arrup:'<path d="M12 19V5M5 12l7-7 7 7"/>',
-    arrdown:'<path d="M12 5v14M19 12l-7 7-7-7"/>',
-    leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
-    image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
-    snow:'<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>',
-    cup:'<path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/>',
-    fan:'<path d="M10.8 10.7c-.4-3.3-.9-6.5 1.4-7.6 3.1-1.4 5 3.1 1.6 6.3M13.3 10.8c3.3-.4 6.5-.9 7.6 1.4 1.4 3.1-3.1 5-6.3 1.6M13.2 13.3c.4 3.3.9 6.5-1.4 7.6-3.1 1.4-5-3.1-1.6-6.3M10.7 13.2c-3.3.4-6.5.9-7.6-1.4-1.4-3.1 3.1-5 6.3-1.6"/><circle cx="12" cy="12" r="1.5"/>',
-    battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2"/>',
-    tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
-    gamepad:'<path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
-    speaker:'<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
-    monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    printer:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
-    plug:'<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
-    shirt:'<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2z"/>',
-    washer:'<rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 6h.01M10 6h.01"/>',
-    wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',
-    video:'<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
-    thermo:'<path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/>',
-    ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
-    calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
-    tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
-    hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
-    swap:'<path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>',
-    bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
-    undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
-    redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
-    dot:'<circle cx="12" cy="12" r="4"/>'
-  };
-  /* emoji → [icône, couleur] ; null = emoji décoratif retiré */
-  var M={"✅":["check","ok"],"❌":["x","ko"],"🟡":["half","wa"],"⚠️":["alert","wa"],"⚠":["alert","wa"],"✏️":["edit"],"✏":["edit"],"🛠️":["edit"],"🛠":["edit"],
-    "🎓":["cap"],"📝":["file"],"💾":["save"],"⚔️":["swords"],"⚔":["swords"],"☰":["menu"],"➕":["plus"],"🌍":["globe"],"🌐":["globe"],
-    "📚":["book"],"📖":["book"],"📘":["book"],"📅":["cal"],"⚙️":["gear"],"⚙":["gear"],"🤝":["users"],"💬":["chat"],"📋":["clip"],"🤖":["spark"],
-    "🔍":["search"],"☀️":["sun"],"☀":["sun"],"🌙":["moon"],"🎯":["target"],"🎁":["gift"],"🛒":["cart"],"📲":["phone"],"📱":["phone"],"🍏":["phone"],
-    "💻":["laptop"],"☆":["star"],"★":["starf"],"⭐":["star"],"📊":["chart"],"🔁":["repeat"],"⏱️":["timer"],"⏱":["timer"],"⏰":["timer"],"⌛":["timer"],
-    "🔒":["lock"],"🏆":["trophy","wa"],"🔥":["flame","fire"],"🏠":["home"],"🕘":["history"],"👍":["panel"],"📥":["down"],"📤":["up"],"🎨":["contrast"],
-    "🔑":["key"],"🔳":["qr"],"⚖️":["scale"],"⚖":["scale"],"ℹ️":["info"],"ℹ":["info"],"🌊":["wallet","wave"],"🟠":["wallet","om"],"💵":["cash","ok"],
-    "📷":["camera"],"🏛️":["landmark"],"🏛":["landmark"],"📵":["nocam","ko"],
-    "🇫🇷":null,"🇬🇧":null,"👋":null,"💪":null,"🚀":null,"😅":null,"🆕":null,
-    "⏳":["timer"],"☁":["cloud"],"🙋":["user"],"🔄":["repeat"],"🔗":["link"],"🙌":null,"📶":["signal"],"📴":["wifioff","wa"],"💡":["bulb","wa"],"📎":["attach"],"✨":["spark"],"🎉":null,"💰":["coins"],"📉":["trenddown"],"🧾":["receipt"],"💳":["card"],"👥":["users"],"📌":["pin"],"⏹":["stop"],"🕓":["history"],"💼":["briefcase"],"🗓":["cal"],"📦":["box"],"📂":["folder"],"♻":["repeat"],"⏸":["pause"],"▶":["play"],"🙏":null,"🛡":["shield"],"📈":["trend"],"🔎":["search"],"🗑":["trash"],"💸":["cash"],"🍩":["pie"],"🏪":["store"],"👤":["user"],"🧭":["compass"],"❓":["help"],"🧰":["tool"],"⚡":["zap"],"💧":["drop"],"🍽":["food"],"🚌":["bus"],"💊":["pill"],"🧴":["drop"],"🏬":["store"],"🚚":["truck"],"📣":["megaphone"],"🛍":["bag"],"⬆":["arrup"],"⬇":["arrdown"],"🌱":["leaf"],"🔦":["bulb"],"🖼":["image"],"❄":["snow"],"🧊":["snow"],"🥤":["cup"],"🚰":["drop"],"🌀":["fan"],"🔋":["battery"],"📺":["tv"],"📡":["signal"],"🛜":["wifi"],"🎮":["gamepad"],"🔊":["speaker"],"🖥":["monitor"],"🖨":["printer"],"🔌":["plug"],"👔":["shirt"],"🧺":["washer"],"🧵":["tool"],"💨":["wind"],"🚿":["drop"],"☕":["cup"],"🍲":["food"],"🍳":["food"],"🍚":["food"],"📹":["video"],"🔧":["tool"],"👨‍👩‍👦":["users"],"🧳":["briefcase"],"🥵":["thermo"],"🚫":["ban","ko"],"🤔":["help"],"🧮":["calc"],"🕵":["search"],"📆":["cal"],"📍":["mappin"],"✍":["edit"],"🏷":["tag"],"🔮":["spark"],"🧠":["spark"],"🔢":["hash"],"🅰":null,"🅱":null,"🚨":["alert","ko"],"↔":["swap"],"🔔":["bell"],"🗂":["folder"],"↩":["undo"],"↪":["redo"]};
-  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
-  var K=Object.keys(M).sort(function(a,b){return b.length-a.length});
-  var RE=new RegExp('('+K.map(esc).join('|')+'|(?:[\\p{Extended_Pictographic}\\p{Regional_Indicator}][\\uFE0F\\u200D\\u20E3]*)+)\\uFE0F? ?','gu');
-  function svg(d){return '<svg class="eic'+(d[1]?' eic-'+d[1]:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+P[d[0]]+'</svg>'}
-  var SK={SCRIPT:1,STYLE:1,TEXTAREA:1,PRE:1},PL={TITLE:1,OPTION:1};
-  function conv(t){var v=t.nodeValue,p=t.parentNode;if(!v||!p||p.nodeType!==1)return;RE.lastIndex=0;if(!RE.test(v))return;
-    for(var e=p;e&&e.nodeType===1;e=e.parentNode){if(SK[e.nodeName]||e.namespaceURI==='http://www.w3.org/2000/svg'||(e.hasAttribute&&e.hasAttribute('data-noic')))return}
-    if(PL[p.nodeName]){RE.lastIndex=0;t.nodeValue=v.replace(RE,'');return}
-    var solo=!v.replace(RE,'').trim()&&p.childNodes.length===1;
-    var f=document.createDocumentFragment(),last=0,tmp=document.createElement('span');RE.lastIndex=0;
-    v.replace(RE,function(m,k,off){if(off>last)f.appendChild(document.createTextNode(v.slice(last,off)));var d=M[k.replace(/\uFE0F/g,'')];if(d===undefined)d=M[k];if(d){tmp.innerHTML=svg(d);var g=tmp.firstChild;if(solo)g.setAttribute('class',g.getAttribute('class')+' solo');f.appendChild(g)}last=off+m.length;return m});
-    if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));
-    p.replaceChild(f,t)}
-  var AT=['placeholder','title','aria-label'];function attrs(el){if(!el.querySelectorAll)return;var L=[el].concat([].slice.call(el.querySelectorAll('[placeholder],[title],[aria-label]')));L.forEach(function(x){AT.forEach(function(a){var v=x.getAttribute&&x.getAttribute(a);if(v){RE.lastIndex=0;if(RE.test(v)){RE.lastIndex=0;x.setAttribute(a,v.replace(RE,'').trim())}}})})}
-  function walk(root){if(root&&root.nodeType===1)attrs(root);if(!root)return;if(root.nodeType===3){conv(root);return}if(root.nodeType!==1&&root.nodeType!==11)return;
-    var it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];while((n=it.nextNode()))L.push(n);L.forEach(conv)}
-  function init(){walk(document.body);try{new MutationObserver(function(list){for(var i=0;i<list.length;i++){var m=list[i];
-      if(m.type==='childList')for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j]);else if(m.type==='characterData')conv(m.target)}})
-    .observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
-  /* Les fenêtres système (alert, confirm, prompt) ne savent pas afficher d'icône : on y retire les emojis */
-  function strip(s){return s==null?s:String(s).replace(RE,'')}
-  ['alert','confirm'].forEach(function(f){var o=window[f];if(o)window[f]=function(m){return o.call(window,strip(m))}});
-  var pr=window.prompt;if(pr)window.prompt=function(m,d){return pr.call(window,strip(m),d)};
-  if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
-  return {svg:function(n,c){return svg([n,c])},strip:strip};
-})();
-</script>
 </head>
 <body>
 <div id="app"></div>
-<div id="ov" class="ov hidden"><div class="sheet" id="sheet"></div></div>
-<div id="toast"></div>
+<div id="ov" class="ov hidden"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
 <script>
 'use strict';
-
-/* =====================================================================
-   Thousand Labs — section « Installer l'application » (commune à toutes les applis)
-   TLI.html(nom, classeBouton) → bloc à insérer dans les réglages.
-   • Bouton « Installer » quand le navigateur propose l'installation complète
-     (appli sans logo de navigateur sur l'icône).
-   • Sinon : explications pas à pas Android / iPhone / ordinateur.
-   ===================================================================== */
-var TLI=(function(){
-  var evt=null,T=function(s){return (TLI&&TLI.t)?TLI.t(s):s};
-  try{addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;upd()});
-      addEventListener('appinstalled',function(){evt=null;upd()})}catch(e){}
-  function sa(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
-  function ios(){var u=navigator.userAgent||'';return /iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
-  /* Navigateur Android qui ne sait créer qu'un raccourci (pas de vraie installation) */
-  function bw(){var u=navigator.userAgent||'';if(!/android/i.test(u))return '';return navigator.brave?'Brave':/OPR\/|Opera/.test(u)?'Opera':/Firefox\//.test(u)?'Firefox':/MiuiBrowser/.test(u)?'Mi Browser':/HeyTapBrowser/.test(u)?'HeyTap':/PHX\//.test(u)?'Phoenix':/UCBrowser/.test(u)?'UC Browser':/; wv\)/.test(u)?T('le navigateur intégré d\'une appli'):''}
-  function inner(name,btn){
-    var st='',S='style="margin:6px 0 0;font-size:13.5px;line-height:1.5;opacity:.85"';
-    if(evt)st='<p style="margin:0 0 8px;font-size:14.5px;line-height:1.5">'+T('Ton navigateur peut installer {app} comme une vraie application : icône propre (sans logo de navigateur), plein écran et ouverture hors ligne.').replace('{app}','<b>'+name+'</b>')+'</p>'
-      +'<button type="button" class="'+btn+'" style="width:100%" onclick="TLI.go()">📲 '+T('Installer {app}').replace('{app}',name)+'</button>'
-      +'<p '+S+'>'+T('Tu as déjà une icône avec le petit logo du navigateur ? Après l\'installation, fais une sauvegarde de tes données, puis supprime l\'ancienne icône.')+'</p>';
-    else if(sa())st='<p style="margin:0;font-size:14.5px;line-height:1.5">✅ '+T('{app} est ouverte comme une application.').replace('{app}','<b>'+name+'</b>')+'</p>'
-      +'<p '+S+'>'+T('Si son icône porte le petit logo de ton navigateur, c\'est un simple raccourci. Pour une installation complète, suis les étapes ci-dessous.')+'</p>';
-    else st='<p style="margin:0;font-size:14.5px;line-height:1.5">'+T('Installe {app} sur ton écran d\'accueil : elle s\'ouvrira comme une vraie application, même sans Internet.').replace('{app}','<b>'+name+'</b>')+'</p>';
-    var B=bw();if(B&&!evt&&!sa())st='<p style="margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#f59e0b">⚠️ '+T('Tu utilises {b} : il ne peut créer qu\'un simple raccourci. Pour installer la vraie application, ouvre ce lien dans Chrome.').replace('{b}','<b>'+B+'</b>')+'</p><button type="button" class="'+btn+'" style="width:100%;margin-bottom:10px" onclick="TLI.copy()">📋 '+T('Copier le lien pour l\'ouvrir dans Chrome')+'</button>'+st;
-    var A='<p style="margin:10px 0 4px"><b>📱 Android (Chrome)</b></p><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55"><li>'+T('Ouvre le lien de l\'appli dans <b>Chrome</b>, avec Internet. Brave, Opera et les autres navigateurs ne créent qu\'un simple raccourci.')+'</li><li>'+T('Touche le menu <b>⋮</b> (en haut ou en bas à droite).')+'</li><li>'+T('Choisis <b>« Installer l\'application »</b>. Évite « Ajouter à l\'écran d\'accueil » : ça crée un simple raccourci avec le logo du navigateur.')+'</li><li>'+T('Si « Installer » n\'apparaît pas : recharge la page, attends quelques secondes et réessaie.')+'</li></ol>';
-    var I='<p style="margin:10px 0 4px"><b>🍏 iPhone / iPad (Safari)</b></p><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.55"><li>'+T('Ouvre le lien dans <b>Safari</b>.')+'</li><li>'+T('Touche <b>Partager</b> (le carré avec une flèche).')+'</li><li>'+T('Choisis <b>« Sur l\'écran d\'accueil »</b>, puis <b>Ajouter</b>.')+'</li></ol><p '+S+'>⚠️ '+T('Sur iPhone, installe l\'appli AVANT de l\'activer, puis ouvre-la toujours depuis son icône : l\'iPhone sépare Safari et les applis installées.')+'</p>';
-    var C='<p style="margin:10px 0 4px"><b>💻 '+T('Ordinateur (Chrome, Edge, Brave)')+'</b></p><p style="margin:0;font-size:14px">'+T('Clique sur l\'icône d\'installation à droite de la barre d\'adresse.')+'</p>';
-    var steps=ios()?I+A+C:A+I+C;
-    return st+'<details style="margin-top:10px"'+(evt||sa()?'':' open')+'><summary style="cursor:pointer;font-weight:600;font-size:14px">'+T('Comment installer, pas à pas')+'</summary>'+steps+'</details>';
-  }
-  var last={};
-  function upd(){try{document.querySelectorAll('[data-tli]').forEach(function(el){el.innerHTML=inner(el.getAttribute('data-tli'),el.getAttribute('data-tlib')||'')})}catch(e){}}
-  return {
-    html:function(name,btn){return '<div data-tli="'+name+'" data-tlib="'+(btn||'')+'">'+inner(name,btn||'')+'</div>'},
-    copy:function(){var h=location.href.split('#')[0];try{navigator.clipboard.writeText(h).then(function(){alert(T('Lien copié : colle-le dans Chrome.'))},function(){prompt(T('Copie ce lien :'),h)})}catch(e){prompt(T('Copie ce lien :'),h)}},
-    go:function(){if(!evt)return;var e=evt;e.prompt();(e.userChoice||Promise.resolve()).then(function(){evt=null;upd()},function(){evt=null;upd()})},
-    can:function(){return !!evt},standalone:sa,upd:upd,t:null
-  };
-})();
 /* =========================================================
    THOUSAND ADMIN — générateur de codes pour Nexus Track, Budget Flow, ScoreUp, Power Log et Grand Line (+ espace Thousand Games : New World)
-   Ce fichier ne contient AUCUNE clé secrète : elles sont créées sur ton téléphone et chiffrées par ton mot de passe.
+   Ce fichier ne contient AUCUNE clé secrète : elles sont créées sur l'appareil et chiffrées par le mot de passe du vendeur.
    ========================================================= */
 const PUB = {"grandline": {"kty": "EC", "crv": "P-256", "x": "ejwmUhb2qA3ggGcRruqqq3FYQJmsfnTD0aJFjYn2pQ0", "y": "0TVmP8y4zpN0y8E_WN3_Ie__PN0NwY97igMzyCQrfOE"}, "tonedial": {"kty": "EC", "crv": "P-256", "x": "YcMriH32SZWIpFRRsA2AeuSD9IRVF6G6TTd7rGPECyE", "y": "VyK9a5CTwUJ_M-9-p1d139cCmpPWqA4lCezIp352Nt4"}, "nexus": {"kty": "EC", "crv": "P-256", "x": "sYHmmM-g8g18TlWU2le4nJIQt8r_8WLwXYI8RUa9wg8", "y": "kuUMXZOEERKPX5PU7kLzdIB9E7GMXvI1SDmxpuoZ23A"}, "budget": {"kty": "EC", "crv": "P-256", "x": "RVmjz3pvJuUWH1lmkzXeVf55zMDiGSrFi2QknF_YE34", "y": "oeHbjw8z07nwufMqfT-0P25PUCTElUkLxDbIFTm1x_0"}, "scoreup": {"kty": "EC", "crv": "P-256", "x": "U5H9ls12KVJppTDBauCZZ5M37TTcXAjJGtUqcrfg7rA", "y": "ebHtUCvzAcDDlih6dLge5k85ZqBcKO2hPRG13gjoYm0"}, "power": {"kty": "EC", "crv": "P-256", "x": "VIGa7LpUHEjrqTlXxAtGGkGWJXe-8MaBBfAT2F8YtRI", "y": "AMVjEpSsyPmpFYd-smIUXbtBhhpM0z4BW7GzQiJDXgo"}, "newworld": {"kty": "EC", "crv": "P-256", "x": "gwc78zldjurWjIIEKM5X7RrI_YlO1wu8Ic3v4-JFHHw", "y": "xnSzDe_6d_eGuJRO8z5d867LmmE07nNn131pkRen0hA"}};               // clés publiques (pour vérifier)
 /* Anciennes clés publiques : leurs clés secrètes étaient publiées (chiffrées) dans ce dépôt.
@@ -324,30 +110,30 @@ const up=v=>String(v||'').toUpperCase();
 const APPS={
   nexus:{name:'Nexus Track',short:'Nexus',color:'#8b7dff',idPh:'NX-XXXX-XXXX',qid:'NXID:',qcode:'NXCODE:',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('NX'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_NX.includes(c))?'NX-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client touche « 🔳 QR » à côté de son ID sur l\'écran d\'activation.',scanHint:'Le client touche « 📷 Scanner le code du vendeur ».'},
+    hint:'Le client touche « QR » à côté de son ID sur l\'écran d\'activation.',scanHint:'Le client touche « Scanner le code du vendeur ».'},
   budget:{name:'Budget Flow',short:'Budget',color:'#14b8a6',idPh:'BF-XXXX-XXXX',qid:'BFID:',qcode:'BFCODE:',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('BF'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_BF.includes(c))?'BF-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client touche « 🔳 QR » sous son code appareil.',scanHint:'Le client touche « 📷 Scanner le code du vendeur ».'},
+    hint:'Le client touche « QR » sous son code appareil.',scanHint:'Le client touche « Scanner le code du vendeur ».'},
   scoreup:{name:'ScoreUp',short:'ScoreUp',color:'#6f8cff',idPh:'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX',qid:'SUID:',qcode:'SUCODE:',
     norm(v){const x=String(v||'').toLowerCase().replace(/[^0-9a-f]/g,'');return x.length===24?x:null},
     show:id=>id.toUpperCase().replace(/(.{4})(?=.)/g,'$1-'),
-    hint:'Le client touche « 🔳 Afficher en QR » sous son identifiant.',scanHint:'Le client touche « 📷 Scanner le code ».'},
+    hint:'Le client touche « Afficher en QR » sous son identifiant.',scanHint:'Le client touche « Scanner le code ».'},
   power:{name:'Power Log',short:'Power',color:'#fb923c',idPh:'PL-XXXX-XXXX',qid:'PLID:',qcode:'PLCODE:',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('PL'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_BF.includes(c))?'PL-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client touche « 🔳 QR » sous son code appareil.',scanHint:'Le client touche « 📷 Scanner le code du vendeur ».'},
+    hint:'Le client touche « QR » sous son code appareil.',scanHint:'Le client touche « Scanner le code du vendeur ».'},
   tonedial:{name:'Tone Dial',short:'Tone Dial',color:'#f2b544',idPh:'TD-XXXX-XXXX',qid:'TDID:',qcode:'TDCODE:',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('TD'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_NX.includes(c))?'TD-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client t\'envoie son code appareil TD-… (Tone Dial › À propos › Licence, ou depuis l\'écran d\'activation).',scanHint:'Le client colle le code dans l\'écran d\'activation de Tone Dial.'},
+    hint:'Le client vous envoie son code appareil TD-… (Tone Dial › À propos › Licence, ou depuis l\'écran d\'activation).',scanHint:'Le client colle le code dans l\'écran d\'activation de Tone Dial.'},
   grandline:{name:'Grand Line',short:'Grand Line',color:'#0e7486',idPh:'GL-XXXX-XXXX',qid:'GLID:',qcode:'GLCODE:',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('GL'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_BF.includes(c))?'GL-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client t\'envoie son identifiant GL-… depuis l\'écran d\'activation de Grand Line (ou Profil › Licence).',scanHint:'Le client colle le code dans l\'écran d\'activation de Grand Line.'},
+    hint:'Le client vous envoie son identifiant GL-… depuis l\'écran d\'activation de Grand Line (ou Profil › Licence).',scanHint:'Le client colle le code dans l\'écran d\'activation de Grand Line.'},
   newworld:{name:'New World',short:'New World',color:'#c084fc',idPh:'NW-XXXX-XXXX',qid:'NWID:',qcode:'NWCODE:',space:'games',
     norm(v){let x=up(v).replace(/[^A-Z0-9]/g,'');if(x.startsWith('NW'))x=x.slice(2);return x.length===8&&[...x].every(c=>AL_NX.includes(c))?'NW-'+x.slice(0,4)+'-'+x.slice(4):null},
-    hint:'Le client t\'envoie son identifiant NW-… depuis l\'écran « Activation » de New World.',scanHint:'Le client colle le code dans l\'écran « Activation » de New World.'}
+    hint:'Le client vous envoie son identifiant NW-… depuis l\'écran « Activation » de New World.',scanHint:'Le client colle le code dans l\'écran « Activation » de New World.'}
 };
 /* Deux espaces : Thousand Admin (applis Thousand Labs) et Thousand Games (jeux, dépôt séparé ThousandLabs-Games) */
 const SKEY='tla_space';
-let VIEW=['codes','clients','stats','reglages'].includes(lsGet0('ta_view'))?lsGet0('ta_view'):'codes';
+let VIEW='accueil';
 let SPACE=lsGet0(SKEY)==='games'?'games':'labs';
 function lsGet0(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const inSpace=k=>(APPS[k].space||'labs')===SPACE;
@@ -425,20 +211,85 @@ function xferCount(h,app,id){let n=0,c=id,seen={};for(;;){const e=h.find(x=>x.ap
 const digits=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length>9)d=d.slice(-9);return d};
 
 /* ---------- état ---------- */
-let KEYS=null,PASS=null,last=null,q='',cur=lsGet(AKEY)||'nexus';if(!APPS[cur]||!inSpace(cur))cur=spaceApps()[0];
+let KEYS=null,PASS=null,last=null,cur=lsGet0(AKEY)||'nexus';if(!APPS[cur]||!inSpace(cur))cur=spaceApps()[0];
+
+/* ---------- icônes au trait ---------- */
+const ICONS={alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+  check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+  clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/>',
+  empreinte:'<path d="M12 11a2 2 0 0 0-2 2c0 2.500-.4 5-1.500 7.200M14 13.100c0 2.400 0 6.400-1 8.900M17.300 21c.1-.6.4-2.300.5-3M2 12a10 10 0 0 1 18-6M2 16h.01M21.800 16c.2-2 .1-5.400 0-6M5 19.500C5.500 18 6 15 6 12a6 6 0 0 1 .3-2M8.700 22c.2-.7.500-1.300.6-2M9 6.800a6 6 0 0 1 9 5.200v2"/>',
+  fermer:'<path d="M18 6 6 18M6 6l12 12"/>',
+  gamepad:'<path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+  gear:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  nocam:'<path d="M2 2l20 20M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.3M14.1 14.1A3 3 0 1 1 9.9 9.9"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>',
+  repeat:'<path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/>',
+  swap:'<path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+  up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
+
+/* ---------- mode d'emploi et nouveautés : à tenir à jour à chaque changement visible ---------- */
+const VERSION='3.0';
+const NAT=window.TAN||null; /* pont vers l'application Android (absent dans la version web) */
+const GUIDE='<div class="guide">'+
+'<h3>Créer un code</h3><ol><li>Copiez le message WhatsApp du client, puis touchez <b>Coller un message client</b> sur l\'accueil.</li><li>L\'application concernée, l\'identifiant, le numéro et le pack sont reconnus tout seuls. Vérifiez, puis touchez <b>Créer le code</b>.</li><li>Touchez <b>Envoyer sur WhatsApp</b> : le message est déjà rédigé, vous n\'avez plus qu\'à l\'envoyer.</li></ol><p>Un pack de plusieurs téléphones donne un code par identifiant, dans un seul message.</p>'+
+'<h3>Directement depuis WhatsApp (application Android)</h3><p>Dans WhatsApp, appuyez longuement sur le message du client, touchez <b>Partager</b> si WhatsApp le propose, puis <b>Thousand Admin</b>. Sinon, copiez le message et utilisez <b>Coller un message client</b>.</p>'+
+'<h3>Le client change de téléphone</h3><p>Collez son message de transfert : la preuve de licence est contrôlée, et une licence déjà transférée est refusée.</p>'+
+'<h3>Clients</h3><p>Tous les codes d\'une même personne sont réunis dans une fiche, d\'après son numéro ou son nom. Vous pouvez lui écrire, renvoyer un code, corriger ses infos ou voir si elle utilise l\'application.</p>'+
+'<h3>Statistiques</h3><ul><li>Elles s\'actualisent toutes seules quand l\'application est ouverte. Les derniers chiffres restent visibles sans connexion.</li><li>Chaque période est comparée à la précédente.</li><li>Dans <b>Appareils</b>, touchez un téléphone pour voir son historique, lui donner un nom et noter son WhatsApp.</li><li>Chaque chiffre compte des appareils différents. Un téléphone qui bloque les pisteurs n\'est pas compté, et un navigateur vidé compte comme un nouvel appareil.</li></ul>'+
+'<h3>Relances</h3><p>Vous y trouvez les offres Examens et les essais gratuits qui se terminent. Un essai est anonyme : pour pouvoir écrire à la personne, ajoutez d\'abord son numéro à l\'appareil. Rien n\'est envoyé sans vous.</p>'+
+'<h3>Sauvegarde et changement de téléphone</h3><ol><li>Réglages, <b>Tout sauvegarder</b>. Le fichier est chiffré avec votre mot de passe.</li><li>Gardez-le hors du téléphone : envoyez-le-vous sur WhatsApp et copiez-le sur un ordinateur.</li><li>Sur le nouvel appareil, touchez <b>Choisir ma sauvegarde</b>, puis entrez le même mot de passe.</li></ol><p>Sans sauvegarde ni mot de passe, personne ne peut retrouver vos clés.</p>'+
+'<h3>Empreinte et notifications (application Android)</h3><p>Tout s\'active dans Réglages. Les notifications sont vérifiées environ toutes les heures ; Android peut les retarder pour économiser la batterie.</p></div>';
+const NEWS='<div class="guide"><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
+
+/* ---------- outils d'interface ---------- */
+const SP=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+const I=SP;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){toast(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)?'⚠️ Mémoire du navigateur pleine : rien n\'a été enregistré. Libérez de la place dans les autres applis Thousand Labs.':'⚠️ Stockage bloqué')}}
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
-async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copié ✅')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copié ✅')}catch(_){}a.remove()}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){toast(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014)?'Mémoire pleine : rien n\'a été enregistré.':'Stockage bloqué','ko');return false}}
+const lsJ=(k,d)=>{try{const v=JSON.parse(lsGet(k));return v==null?d:v}catch(e){return d}};
+let toastT;function toast(m,t){const el=$('#toast');el.innerHTML=(t?'<span class="'+t+'">'+I(t==='ko'?'alert':'check')+'</span>':'')+'<span>'+esc(m)+'</span>';el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),t==='ko'?4200:2600)}
+async function copyText(t,msg){msg=msg||'Copié';try{await navigator.clipboard.writeText(t);toast(msg,'ok')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?msg:'Copie impossible',ok?'ok':'ko')}}
 function waPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===9)d='221'+d;return d}
-const history_=()=>{try{return JSON.parse(lsGet(HKEY))||[]}catch(e){return []}};
+function openUrl(u){if(NAT)NAT.open(u);else window.open(u,'_blank','noopener')}
+const openWa=(phone,txt)=>openUrl((phone?'https://wa.me/'+waPhone(phone):'https://wa.me/')+'?text='+encodeURIComponent(txt));
+const history_=()=>{const h=lsJ(HKEY,[]);return Array.isArray(h)?h:[]};
 const saveHistory=h=>lsSet(HKEY,JSON.stringify(h));
-const localVault=()=>{try{return JSON.parse(lsGet(VKEY))}catch(e){return null}};
-const LOGO='<svg viewBox="330 210 420 420" aria-label="Thousand Labs"><rect x="330" y="210" width="420" height="420" rx="96" fill="#16233f" stroke="#33508a" stroke-width="10"/><path d="M390 250L540 437L690 250V570H642V385L540 513L437 385V570H390Z" fill="#fff"/><circle cx="540" cy="386" r="22" fill="#e8a317"/><circle cx="571" cy="332" r="14" fill="#e8a317"/></svg>';
-function openSheet(h){stopScan();$('#sheet').innerHTML=h;$('#ov').classList.remove('hidden')}
-function closeSheet(){stopScan();$('#ov').classList.add('hidden');$('#sheet').innerHTML=''}
+const localVault=()=>lsJ(VKEY,null);
+const LOGO='<svg class="logo" viewBox="330 210 420 420" aria-hidden="true"><rect x="335" y="215" width="410" height="410" rx="96" fill="#16233f" stroke="#33508a" stroke-width="10"/><path d="M390 250L540 437L690 250V570H642V385L540 513L437 385V570H390Z" fill="#fff"/><circle cx="540" cy="386" r="22" fill="#e8a317"/><circle cx="571" cy="332" r="14" fill="#e8a317"/></svg>';
+let SHEET=null;
+function openSheet(titre,h,id){stopScan();SHEET=id||'x';$('#sheet').innerHTML='<div class="hd"><h2>'+esc(titre)+'</h2><button class="ib" data-act="closeSheet" aria-label="Fermer">'+I('fermer')+'</button></div>'+h;$('#ov').classList.remove('hidden');$('#sheet').scrollTop=0}
+function closeSheet(){stopScan();SHEET=null;$('#ov').classList.add('hidden');$('#sheet').innerHTML=''}
+const dFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:new Date(t).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
+const pl=(n,s,p)=>n+' '+(n>1?(p||s+'s'):s);
+const appTag=k=>'<span class="tag" style="--c:'+APPS[k].color+'"><i></i>'+APPS[k].name+'</span>';
+const THEME='ta_theme';
+function applyTheme(){const t=lsGet(THEME)||'sombre',c=t==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'clair':'sombre'):t;document.documentElement.dataset.theme=c;document.documentElement.dataset.space=SPACE;
+  const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),m=$('meta[name=theme-color]');if(m)m.content=bg;if(NAT&&NAT.bars)try{NAT.bars(bg,c==='clair')}catch(e){}}
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme)}catch(e){}
 
 /* ---------- QR code : générateur intégré (hors ligne) + lecteur caméra ---------- */
 const QR=(()=>{
@@ -492,342 +343,422 @@ let scanStream=null,scanTimer=null;
 function loadJsQR(){return new Promise((ok,ko)=>{if(window.jsQR)return ok();const s=document.createElement('script');s.src='./jsQR.js';/* jsQR 1.4.0 (github.com/cozmo/jsQR), hébergé avec l'appli : aucun script externe */s.onload=()=>window.jsQR?ok():ko();s.onerror=ko;document.head.appendChild(s)})}
 async function startScan(video,status,onText){
   stopScan();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='📵 Caméra non disponible ici. Ouvre l\'appli installée (site en https).';return}
-  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){status.textContent='📵 Accès à la caméra refusé. Autorise-le dans les réglages du navigateur.';return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Caméra non disponible ici. Ouvrez l\'application installée.';return}
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){status.textContent='Accès à la caméra refusé. Autorisez-le dans les réglages du téléphone.';return}
   video.setAttribute('playsinline','');video.muted=true;video.srcObject=scanStream;try{await video.play()}catch(e){}
   let detect=null;
   if('BarcodeDetector' in window){try{const bd=new BarcodeDetector({formats:['qr_code']});detect=async()=>{const r=await bd.detect(video);return r.length?r[0].rawValue:null}}catch(e){detect=null}}
-  if(!detect){status.textContent='Chargement du lecteur…';try{await loadJsQR()}catch(e){status.textContent='❌ Lecteur QR indisponible hors ligne sur ce téléphone. Utilise le message ou le fichier.';stopScan();return}
+  if(!detect){status.textContent='Chargement du lecteur…';try{await loadJsQR()}catch(e){status.textContent='Lecteur QR indisponible hors ligne sur ce téléphone. Collez plutôt le message.';stopScan();return}
     const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
     detect=async()=>{const w=video.videoWidth,h=video.videoHeight;if(!w)return null;const s=Math.min(1,720/Math.max(w,h));cv.width=w*s|0;cv.height=h*s|0;cx.drawImage(video,0,0,cv.width,cv.height);const r=window.jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});return r?r.data:null}}
   if(!scanStream)return;
-  status.textContent='🎯 Vise le QR code…';
+  status.textContent='Visez le QR code…';
   let busy=false;scanTimer=setInterval(async()=>{if(busy||!scanStream)return;busy=true;try{const t=await detect();if(t)onText(t)}catch(e){}busy=false},160);
 }
 function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
 
+/* ---------- statistiques : lecture du script Google ----------
+   Les applis envoient des signaux anonymes ; le script ne fait que les ranger. Tous les calculs sont ici.
+   Les lignes reçues sont gardées sur l'appareil (IndexedDB) : les derniers chiffres restent visibles hors ligne
+   et, avec la version 3 du script, seules les nouvelles lignes sont téléchargées. */
+const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites';
+const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:48},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
+const sApp=a=>SAPP[a]||{n:a.charAt(0).toUpperCase()+a.slice(1),k:'',c:'#8fa0c8',h:0};
+const ST_LAB={essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
+const ST_COL={essai:'#f5b83d',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};
+const ST_ORDER=['essai','examens','vie','active','acces2h','expire','transfere','inconnu'];
+const stLab=s=>ST_LAB[s]||s,stCol=s=>ST_COL[s]||'#94a3b8';
+const stTag=s=>'<span class="tag" style="--c:'+stCol(s)+'"><i></i>'+esc(stLab(s))+'</span>';
+const stCfg=()=>lsJ(STK,{}),stNoms=()=>lsJ(STN_K,{}),stTels=()=>lsJ(STT_K,{});
+let ST={rows:[],n:0,ver:0,maj:0},DEVS=null,STATS_BUSY=false,STATS_ERR='';
+let STF=Object.assign({vue:'ens',app:'',per:'7',du:'',au:''},lsJ(STF_K,{}),{st:'',q:'',max:60});
+const saveF=()=>lsSet(STF_K,JSON.stringify({vue:STF.vue,app:STF.app,per:STF.per,du:STF.du,au:STF.au}));
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('thousand-admin',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+async function kvGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
+const dayStr=t=>new Date(t).toISOString().slice(0,10);
+const D_=(j,o)=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',Object.assign({timeZone:'UTC'},o));
+const dayFr=j=>D_(j,{weekday:'short',day:'numeric',month:'short'}),dayC=j=>D_(j,{day:'numeric',month:'short'});
+const addDay=(j,n)=>dayStr(Date.parse(j+'T12:00:00Z')+n*864e5);
+async function statsLoad(manuel){
+  const c=stCfg();if(!c.url||!c.cle||STATS_BUSY)return;STATS_BUSY=true;STATS_ERR='';softRender();
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+    const suite=ST.ver>=3&&ST.url===c.url;
+    const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle)+(suite?'&ligne='+ST.n:ST.ver>=3?'':'&jours=400')+'&_='+Date.now(),{cache:'no-store',signal:ctl.signal});
+    clearTimeout(tm);const d=await r.json();
+    if(!d.ok)STATS_ERR=d.erreur==='cle'?'Clé de lecture refusée. Vérifiez-la dans Réglages, Connexion aux statistiques.':'Réponse inattendue du script.';
+    else if(!Array.isArray(d.brut))STATS_ERR='Le script Google est trop ancien (version 1). Copiez le nouveau depuis Réglages, Connexion aux statistiques.';
+    else{const rows=suite&&d.debut===ST.n?ST.rows.concat(d.brut):d.brut;
+      ST={rows,n:d.n||rows.length,ver:d.ver||2,maj:Date.now(),url:c.url};DEVS=null;kvSet('stats',ST);pushNative();if(manuel)toast('Chiffres à jour','ok')}
+  }catch(e){STATS_ERR=navigator.onLine===false?'Pas de connexion : voici les derniers chiffres enregistrés.':'Le script Google ne répond pas. Réessayez dans un moment.'}
+  STATS_BUSY=false;softRender()}
+/* Actualise l'écran sans gêner une saisie en cours */
+function softRender(){if(!KEYS||SHEET||!['accueil','stats'].includes(VIEW))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+const autoStats=()=>{if(KEYS&&!document.hidden&&Date.now()-ST.maj>5*60000)statsLoad()};
+document.addEventListener('visibilitychange',autoStats);addEventListener('online',autoStats);setInterval(autoStats,60000);
+
+/* Regroupe les signaux par appareil et par appli */
+function devs(){if(DEVS)return DEVS;const m={};
+  ST.rows.forEach(r=>{const[j,h,a,v,d,n,s,i]=r;if(!j||!a||!d)return;const k=a+':'+d,D=m[k]||(m[k]={k,app:a,dev:d,nom:'',id:'',jours:{},essai:'',essaiH:'',activ:'',activH:'',first:j});
+    if(n)D.nom=n;if(i)D.id=i;if(j<D.first)D.first=j;
+    if(v==='essai'&&(!D.essai||j<D.essai)){D.essai=j;D.essaiH=h}
+    if(v==='activation'&&(!D.activ||j<D.activ)){D.activ=j;D.activH=h}
+    const J=D.jours[j]||(D.jours[j]={h:h||'',st:''});if(h&&(!J.h||h<J.h))J.h=h;if(v==='visite'&&s)J.st=s});
+  Object.values(m).forEach(D=>{const js=Object.keys(D.jours).sort();let p='';D.js=js;D.last=js[js.length-1];js.forEach(j=>{const J=D.jours[j];if(!J.st)J.st=D.activ&&D.activ<=j?(p||'active'):p||(D.essai&&D.essai<=j?'essai':'inconnu');p=J.st==='essai'||J.st==='inconnu'?'':J.st});D.st=D.jours[D.last].st});
+  return DEVS=Object.values(m)}
+const devClient=D=>{const k=sApp(D.app).k,id=D.id&&k&&APPS[k]?APPS[k].norm(D.id):null;return id?history_().filter(y=>y.app===k&&y.id===id).sort((a,b)=>(b.client?1:0)-(a.client?1:0)||b.at-a.at)[0]||null:null};
+const devName=D=>{const n=stNoms()[D.dev],c=n?null:devClient(D);return n||(c&&c.client)||D.nom||'Appareil '+D.dev.slice(-4).toUpperCase()};
+const devTel=D=>{const c=devClient(D);return stTels()[D.dev]||(c&&c.phone)||''};
+function stRange(){const t=dayStr(Date.now());switch(STF.per){case'auj':return[t,t];case'hier':return[addDay(t,-1),addDay(t,-1)];case'30':return[addDay(t,-29),t];case'90':return[addDay(t,-89),t];
+  case'tout':return[devs().reduce((m,D)=>D.first<m?D.first:m,t),t];case'perso':{let a=STF.du||t,b=STF.au||a;if(a>b)[a,b]=[b,a];return[a,b]}}return[addDay(t,-6),t]}
+const inR=(j,a,b)=>!!j&&j>=a&&j<=b;
+function kpis(list,a,b){const act=new Set(),neu=new Set();let es=0,ac=0,ret=0;
+  list.forEach(D=>{const n=D.js.filter(j=>inR(j,a,b)).length;if(n){act.add(D.dev);if(n>1)ret++}if(inR(D.first,a,b))neu.add(D.dev);if(inR(D.essai,a,b))es++;if(inR(D.activ,a,b))ac++});
+  return{act:act.size,neu:neu.size,es,ac,ret}}
+const delta=(v,p,lab)=>p==null?'':'<em class="'+(v>p?'ok':v<p?'bad':'muted')+'">'+(v===p?'Stable':(v>p?'+':'−')+Math.abs(v-p))+' '+lab+'</em>';
+const perDay=(list,days)=>days.map(j=>new Set(list.filter(D=>D.jours[j]).map(D=>D.dev)).size);
+function bars(days,vals,col,sel){const mx=Math.max(1,...vals);return '<div class="bars" style="--app:'+col+'">'+vals.map((v,i)=>'<button class="'+(v?'':'z')+(i===sel?' on':'')+'" data-act="bar" data-t="'+esc(days[i].l+' : '+pl(v,'appareil'))+'" aria-label="'+esc(days[i].l+' : '+pl(v,'appareil'))+'"><i style="height:'+Math.round(v/mx*100)+'%"></i></button>').join('')+'</div><div class="axe"><span>'+esc(days[0].l)+'</span><span data-cap></span><span>'+esc(days[days.length-1].l)+'</span></div>'}
+
+/* ---------- relances : offres Examens qui se terminent + essais qui se terminent ---------- */
+function relances(){const t=dayStr(Date.now()),out=[],done=lsJ(RLD_K,{}),h=history_(),vu={};
+  h.forEach(x=>{if(!x.exp||!APPS[x.app])return;const k=x.app+x.id;if(vu[k])return;vu[k]=1;if(h.some(y=>y.app===x.app&&y.id===x.id&&!y.exp&&y.at>x.at))return;
+    const e=x.exp.slice(0,4)+'-'+x.exp.slice(4,6)+'-'+x.exp.slice(6,8),j=Math.round((Date.parse(e)-Date.parse(t))/864e5);
+    if(j>=-7&&j<=7)out.push({k:'x'+k+x.exp,j,fin:e,type:'exam',app:x.app,nom:x.client||showId(x.app,x.id),tel:x.phone||''})});
+  devs().forEach(D=>{const A=sApp(D.app);if(!D.essai||!A.h||D.activ||['vie','examens','active','transfere'].includes(D.st))return;
+    const f=Date.parse(D.essai+'T'+(D.essaiH||'12:00')+':00Z')+A.h*36e5,j=Math.round((Date.parse(dayStr(f))-Date.parse(t))/864e5);
+    if(j>=-3&&j<=1)out.push({k:'e'+D.k,j,fin:dayStr(f),type:'essai',app:A.k,sid:D.app,nom:devName(D),tel:devTel(D),dk:D.k})});
+  return out.filter(r=>!done[r.k]).sort((a,b)=>(b.tel?1:0)-(a.tel?1:0)||Math.abs(a.j)-Math.abs(b.j))}
+const quand=j=>j===0?'aujourd\'hui':j===1?'demain':j===-1?'hier':j>1?'dans '+j+' jours':'il y a '+-j+' jours';
+const relTxt=r=>(r.type==='exam'?'Offre Examens ':'Essai ')+(r.j<0?'terminé'+(r.type==='exam'?'e ':' '):'se termine ')+quand(r.j);
+function relMsg(r){const n=r.tel&&!/^(Appareil|[0-9A-F]{4}-)/.test(r.nom)?' '+r.nom:'',A=r.app&&APPS[r.app]?APPS[r.app].name:sApp(r.sid).n;
+  if(r.type==='exam')return 'Bonjour'+n+',\n\nTon offre Examens *ScoreUp* '+(r.j<0?'s\'est terminée ':'se termine ')+quand(r.j)+'. Si tu veux garder l\'accès, le passage à vie coûte 3 000 F : tout ce que tu as déjà fait est conservé.\n\nBonnes révisions,\nL\'équipe Thousand Labs';
+  if(r.app==='scoreup')return 'Bonjour'+n+',\n\nTon essai gratuit de *ScoreUp* '+(r.j<0?'s\'est terminé ':'se termine ')+quand(r.j)+'. Qu\'en as-tu pensé ? Si tu veux continuer, envoie-nous simplement ton identifiant depuis l\'appli.\n\nL\'équipe Thousand Labs';
+  return 'Bonjour'+n+',\n\nVotre essai gratuit de *'+A+'* '+(r.j<0?'s\'est terminé ':'se termine ')+quand(r.j)+'. Qu\'en avez-vous pensé ? Pour continuer, il suffit de nous envoyer votre code appareil depuis l\'application.\n\nCordialement,\nL\'équipe Thousand Labs'}
+const relRow=(r,i)=>'<div class="row-b"><span class="g"><b>'+esc(r.nom)+'</b><small>'+esc((APPS[r.app]?APPS[r.app].name:sApp(r.sid).n)+' · '+relTxt(r))+'</small></span>'+(r.tel?'<button class="btn sm pri" data-act="relWa" data-k="'+esc(r.k)+'">'+I('chat')+'Écrire</button>':r.dk?'<button class="btn sm" data-act="dev" data-k="'+esc(r.dk)+'" aria-label="Ajouter un numéro">'+I('plus')+'Numéro</button>':'')+'<button class="ib" data-act="relOk" data-k="'+esc(r.k)+'" aria-label="Marquer comme traité">'+I('check')+'</button></div>';
+
+/* ---------- clients : les codes regroupés par personne ---------- */
+function people(){const m=new Map();history_().forEach(x=>{if(!APPS[x.app]||!inSpace(x.app))return;const d=digits(x.phone),k=d?'t'+d:x.client?'n'+x.client.trim().toLowerCase():'i'+x.app+x.id;
+    let p=m.get(k);if(!p)m.set(k,p={k,nom:'',tel:'',at:0,items:[]});p.items.push(x);if(!p.nom&&x.client)p.nom=x.client;if(!p.tel&&x.phone)p.tel=x.phone;if(x.at>p.at)p.at=x.at});
+  /* même nom sans numéro : rattaché à la fiche qui a un numéro, si elle est unique */
+  [...m.values()].filter(p=>p.k[0]==='n').forEach(p=>{const c=[...m.values()].filter(o=>o.tel&&o.nom.trim().toLowerCase()===p.nom.trim().toLowerCase());if(c.length===1){c[0].items.push(...p.items);c[0].items.sort((a,b)=>b.at-a.at);c[0].at=Math.max(c[0].at,p.at);m.delete(p.k)}});
+  return [...m.values()].sort((a,b)=>b.at-a.at)}
+const initials=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean);return w.length?(w[0][0]+(w[1]?w[1][0]:'')).toUpperCase():'?'};
+const pName=p=>p.nom||(p.tel?p.tel:showId(p.items[0].app,p.items[0].id));
 
 /* ---------- écrans ---------- */
+let CF={q:'',app:'',max:60},RES=false;
+const TITRES={accueil:'Thousand Admin',codes:'Créer un code',clients:'Clients',stats:'Statistiques',reglages:'Réglages'};
 function render(){
-  const app=$('#app');document.documentElement.style.setProperty('--app',APPS[cur].color);document.body.classList.toggle('games',SPACE==='games');
-  if(!localVault()){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Première ouverture sur cet appareil.</p><label class="btn gold block">♻️ Restaurer ma sauvegarde de clés (.json)<input type="file" data-file="vault" accept=".json,application/json" hidden></label><p class="muted small">C\'est ce qu\'il faut faire si tu changes de téléphone : sans ta sauvegarde, tes anciennes clés ne peuvent pas être retrouvées.</p><form class="card" data-form="setup"><b>🆕 Nouveau coffre vide</b><p class="muted small">Seulement pour repartir de zéro : il faudra créer de nouvelles clés et mettre à jour les applis.</p><label>Choisis ton mot de passe (10 caractères minimum)</label><input type="password" name="p1" required minlength="10" autocomplete="new-password"><label>Confirme-le</label><input type="password" name="p2" required minlength="10" autocomplete="new-password"><button class="btn block">Créer le coffre</button></form><p class="muted small">🔒 Les clés sont créées et chiffrées sur ce téléphone. Elles ne sont jamais envoyées en ligne.</p><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
-  if(!KEYS){app.innerHTML='<div class="center">'+LOGO+'<h2>Thousand Admin</h2><p class="muted small">Accès réservé</p><form class="card" data-form="login"><label style="margin-top:0">Mot de passe</label><input type="password" name="p" required autocomplete="current-password"><button class="btn gold block">Entrer</button></form><div class="card">'+TLI.html('Thousand Admin','btn block')+'</div></div>';return}
-  const G=SPACE==='games';if(G&&VIEW==='stats')VIEW='codes';
-  const I=(n,c)=>ICO.svg(n,c);
-  const TITLES={codes:'Créer un code',clients:'Clients',stats:'Statistiques',reglages:'Réglages'};
-  let html='<div class="wrap has-nav"><div class="top"><div class="brand">'+LOGO+'<div><b>'+(G?'Thousand Games':'Thousand Admin')+'</b><small>'+TITLES[VIEW]+'</small></div></div><button class="icobtn" data-act="logout" aria-label="Verrouiller" title="Verrouiller">'+I('lock')+'</button></div>';
-  if(needBackup())html+='<button class="banner" data-act="backupVault">'+I('save')+'<span><b>Sauvegarde tes clés</b><small>Ce téléphone en garde la seule copie. Touche pour télécharger la sauvegarde chiffrée.</small></span></button>';
-  if(VIEW==='codes'||VIEW==='clients')html+=appChips();
-  if(VIEW==='codes')html+=viewCodes();
-  else if(VIEW==='clients')html+=viewClients();
-  else if(VIEW==='stats')html+=statsBody();
-  else html+=viewReglages();
-  html+='</div>'+navBar();
-  app.innerHTML=html;
-}
-function navBar(){const G=SPACE==='games',it=[['codes','key','Codes'],['clients','users','Clients']].concat(G?[]:[['stats','chart','Statistiques']]).concat([['reglages','gear','Réglages']]);
-  return '<nav class="nav">'+it.map(([k,ic,l])=>'<button class="'+(VIEW===k?'on':'')+'" data-act="view" data-k="'+k+'">'+ICO.svg(ic)+'<span>'+l+'</span></button>').join('')+'</nav>'}
-function appChips(){const h=history_();
-  return '<div class="chips">'+Object.entries(APPS).filter(([k])=>inSpace(k)).map(([k,a])=>'<button class="chip '+(k===cur?'on':'')+'" data-act="tab" data-k="'+k+'" style="--c:'+a.color+'"><i></i>'+a.name+'<small>'+h.filter(x=>x.app===k).length+'</small></button>').join('')+'</div>'}
-function viewCodes(){
-  const A=APPS[cur],ks=keyState(cur),I=n=>ICO.svg(n);let html='';
-  if(ks==='none'||ks==='retired')html+='<div class="card warn"><b>'+(ks==='none'?'Créer la clé ':'Remplacer l\'ancienne clé ')+A.name+'</b><p class="muted small">'+(ks==='retired'?'L\'ancienne clé était publiée (chiffrée) sur GitHub : elle est retirée par sécurité. ':'')+'La nouvelle clé est créée sur ce téléphone, chiffrée avec ton mot de passe, et n\'est jamais mise en ligne. Ensuite : envoie les clés publiques pour mettre à jour '+A.name+', puis renvoie un nouveau code aux clients déjà activés (bouton « Nouveau code » dans Clients).</p><button class="btn gold block" data-act="newKey">'+I('key')+' Créer la nouvelle clé '+A.name+'</button>'+(ks==='retired'?'<p class="muted small">En attendant, l\'ancienne clé reste utilisable ci-dessous.</p>':'')+'</div>';
-  if(ks==='pending')html+='<div class="card warn"><b>Nouvelle clé pas encore installée dans '+A.name+'</b><p class="muted small">Les codes créés maintenant ne marcheront qu\'une fois '+A.name+' mise à jour avec la clé publique.</p><button class="btn gold block" data-act="copyPub">'+I('clip')+' Copier les clés publiques</button></div>';
-  if(ks==='none')return html;
-  html+='<form class="card" data-form="gen"><label style="margin-top:0">Message WhatsApp du client ou identifiant</label><textarea name="id" id="idIn" required rows="4" style="font:14px/1.45 system-ui,sans-serif" placeholder="Colle le message du client (même avec plusieurs identifiants) ou tape : '+A.idPh+'" autocomplete="off" spellcheck="false"></textarea><p id="idFound" class="small muted" style="margin:6px 0 0">Seuls les identifiants '+A.name+' sont gardés : le reste du message est ignoré.</p><button type="button" class="btn sm ghost" data-act="scanId" style="margin-top:8px">'+I('camera')+' Scanner l\'identifiant</button>'+
-    '<details class="more"><summary>Nom, WhatsApp et note (facultatif)</summary><div class="row" style="gap:10px"><div style="flex:1"><label>Nom du client</label><input name="client" maxlength="40" placeholder="Ex : Awa Diop"></div><div style="flex:1"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67"></div></div><label>Note (pack, prix…)</label><input name="note" maxlength="80" placeholder="Ex : pack 5, payé Wave"></details>'+
-    (cur==='scoreup'?'<label>Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F) : valable jusqu\'au '+ymdFr(examYmd())+'</option></select>':'')+
-    '<button class="btn pri block">Générer le code</button></form>';
-  if(last&&last.app===cur){const n=last.items.length;
-    html+='<div class="card result"><div class="row"><b>'+(n>1?n+' codes prêts'+(last.client?' · '+esc(last.client):''):'Code prêt'+(last.client?' pour '+esc(last.client):''))+'</b><span class="tag">'+A.name+(last.exp?' · jusqu\'au '+ymdFr(last.exp):'')+'</span></div>'+
-      last.items.map((it,i)=>(n>1?'<p class="small" style="margin:14px 0 0"><b>'+(i+1)+'.</b> <span class="mono">'+esc(showId(cur,it.id))+'</span></p>':'')+'<div class="codebox">'+esc(it.code)+'</div>'+
-        (it.dup?'<p class="small muted">Cet appareil avait déjà reçu un code le '+new Date(it.dup).toLocaleDateString('fr-FR')+'.</p>':'')+
-        '<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copy" data-t="'+esc(it.code)+'">'+I('clip')+' Copier</button><button class="btn sm" data-act="showCodeQR" data-i="'+i+'">'+I('qr')+' QR</button></div>').join('')+
-      (last.warn?'<p class="small" style="color:var(--pri);margin-top:12px">'+esc(last.warn)+'</p>':'')+
-      '<div class="btns"><button class="btn" data-act="copyMsg">'+I('clip')+' Copier le message</button><button class="btn pri" data-act="sendWa">'+I('chat')+' WhatsApp</button></div></div>'}
-  html+='<div class="group-title">Autres opérations</div>';
-  if(XFER_APPS.includes(cur))html+='<details class="card fold"><summary>'+I('repeat')+'<span><b>Transfert de licence</b><small>Le client change de téléphone</small></span></summary><form data-form="xfer"><p class="muted small">Le client a touché « Transférer ma licence » dans '+A.name+' : son ancien téléphone est verrouillé. Colle son message de transfert, avec l\'identifiant du nouveau téléphone.</p><textarea name="msg" required rows="5" style="font:14px/1.45 system-ui,sans-serif" placeholder="Bonjour, je souhaite transférer ma licence '+A.name+'…" autocomplete="off" spellcheck="false"></textarea><label>Nouvel identifiant (s\'il n\'est pas dans le message)</label><input name="nid" class="mono" placeholder="'+A.idPh+'" autocomplete="off"><button class="btn pri block">Vérifier et générer le nouveau code</button><p id="xferRes" class="small"></p></form></details>';
-  html+='<details class="card fold"><summary>'+I('search')+'<span><b>Vérifier un code</b><small>Savoir si un code correspond à un téléphone</small></span></summary><form data-form="check"><label>Identifiant</label><input name="id" class="mono" required placeholder="'+A.idPh+'"><label>Code</label><textarea name="code" required></textarea><button class="btn block">Vérifier</button><p id="checkRes" class="small"></p></form></details>';
-  return html;
-}
-function viewClients(){
-  const A=APPS[cur],h=history_(),G=SPACE==='games',hs=h.filter(x=>APPS[x.app]&&inSpace(x.app)),hc=h.filter(x=>x.app===cur),m=new Date().toISOString().slice(0,7),I=n=>ICO.svg(n);
-  let html='<div class="stats"><div><b>'+hc.length+'</b><small>codes '+A.short+'</small></div><div><b>'+hc.filter(x=>new Date(x.at).toISOString().slice(0,7)===m).length+'</b><small>ce mois</small></div><div><b>'+hs.length+'</b><small>'+(G?'tous les jeux':'toutes les applis')+'</small></div></div>';
-  const list=hc.filter(x=>!q||[x.client,x.id,x.note,x.phone].join(' ').toLowerCase().includes(q.toLowerCase()));
-  html+='<div class="card"><div class="row"><input id="q" type="search" placeholder="Rechercher un client, un numéro, une note…" value="'+esc(q)+'"><button class="icobtn" data-act="csv" aria-label="Exporter en CSV" title="Exporter en CSV">'+I('down')+'</button></div>'+
-    (list.length?list.slice(0,200).map(x=>'<div class="li"><div class="g"><b>'+esc(x.client||'Sans nom')+'</b><small>'+esc(showId(x.app,x.id))+' · '+new Date(x.at).toLocaleDateString('fr-FR')+(x.note?' · '+esc(x.note):'')+'</small></div><button class="icobtn" data-act="copy" data-t="'+esc(x.code)+'" aria-label="Copier le code" title="Copier le code">'+I('clip')+'</button><button class="icobtn" data-act="edit" data-at="'+x.at+'" aria-label="Modifier" title="Modifier le nom, le WhatsApp ou la note">'+I('edit')+'</button>'+(KEYS[x.app]?'<button class="icobtn" data-act="regen" data-at="'+x.at+'" aria-label="Nouveau code" title="Nouveau code avec la clé actuelle">'+I('repeat')+'</button>':'')+'<button class="icobtn danger" data-act="del" data-at="'+x.at+'" aria-label="Supprimer" title="Supprimer">'+I('trash')+'</button></div>').join(''):'<p class="muted small" style="margin-bottom:0">'+(q?'Aucun résultat.':'Aucun code '+A.name+' pour l\'instant.')+'</p>')+'</div>';
-  return html;
-}
-function viewReglages(){const G=SPACE==='games',I=n=>ICO.svg(n);
-  return '<div class="group-title">Clés et sécurité</div><div class="card list">'+
-    '<button class="item" data-act="backupVault">'+I('save')+'<span><b>Sauvegarder mes clés</b><small>Fichier chiffré, à garder en lieu sûr</small></span></button>'+
-    '<button class="item" data-act="copyPub">'+I('clip')+'<span><b>Copier les clés publiques</b><small>Pour mettre à jour les applis</small></span></button>'+
-    '<details class="item fold"><summary>'+I('lock')+'<span><b>Changer le mot de passe</b><small>10 caractères minimum</small></span></summary><form data-form="chpass"><input type="password" name="p" minlength="10" required autocomplete="new-password" placeholder="Nouveau mot de passe"><button class="btn block">Changer le mot de passe</button></form></details></div>'+
-    '<div class="group-title">Espace</div><div class="card list"><button class="item" data-act="space">'+I(G?'briefcase':'gamepad')+'<span><b>'+(G?'Revenir à Thousand Admin':'Passer à Thousand Games')+'</b><small>'+(G?'Les applis Thousand Labs':'Les jeux (New World) : clés, codes et historique séparés')+'</small></span></button></div>'+
-    '<div class="group-title">Application</div><div class="card">'+TLI.html('Thousand Admin','btn block')+'<p class="muted small">Garde le lien de Thousand Admin pour toi : il est réservé au vendeur et protégé par ton mot de passe.</p></div>';
-}
+  applyTheme();document.documentElement.style.setProperty('--app',APPS[cur].color);
+  const app=$('#app');
+  if(!localVault()){app.innerHTML=viewSetup();return}
+  if(!KEYS){app.innerHTML=viewLogin();return}
+  const G=SPACE==='games';if(G&&VIEW==='stats')VIEW='accueil';
+  const sous=VIEW==='accueil'?new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';
+  app.innerHTML='<div class="wrap"><header class="top">'+LOGO+'<h1>'+(VIEW==='accueil'&&G?'Thousand Games':TITRES[VIEW])+(sous?'<small>'+sous+'</small>':'')+'</h1>'+
+    (VIEW==='accueil'||VIEW==='stats'?(G?'':'<button class="ib '+(STATS_BUSY?'spin':'')+'" data-act="statsLoad" aria-label="Actualiser les chiffres">'+I('repeat')+'</button>'):'')+
+    '<button class="ib" data-act="logout" aria-label="Verrouiller">'+I('lock')+'</button></header>'+
+    ({accueil:viewAccueil,codes:viewCodes,clients:viewClients,stats:viewStats,reglages:viewReglages})[VIEW]()+'</div>'+navBar();
+  document.querySelectorAll('#app .chips').forEach(c=>{const o=c.querySelector('.on');if(o&&o.offsetLeft+o.offsetWidth>c.clientWidth)c.scrollLeft=o.offsetLeft-40})}
+function go(v){VIEW=v;render();scrollTo(0,0);if(v==='accueil'||v==='stats')autoStats()}
+function navBar(){const b=(k,ic,l)=>'<button class="'+(VIEW===k?'on':'')+'" data-act="view" data-k="'+k+'"'+(VIEW===k?' aria-current="page"':'')+'>'+I(ic)+'<span>'+l+'</span></button>';
+  return '<nav class="nav">'+b('accueil','home','Accueil')+b('clients','users','Clients')+'<button class="plus '+(VIEW==='codes'?'on':'')+'" data-act="view" data-k="codes"><span class="c">'+I('key')+'</span><span>Code</span></button>'+(SPACE==='games'?'':b('stats','chart','Stats'))+b('reglages','gear','Réglages')+'</nav>'}
+function viewSetup(){return '<main class="center">'+LOGO+'<h1>Thousand Admin</h1><p class="muted">Première ouverture sur cet appareil</p>'+
+  '<div class="card"><h2>J\'ai déjà une sauvegarde</h2><p class="muted small">Choisissez le fichier .json : vos clés, et vos clients s\'ils y sont, seront repris. Votre mot de passe reste le même.</p><label class="btn pri block">'+I('up')+'Choisir ma sauvegarde<input type="file" data-file="vault" accept=".json,application/json" class="hidden"></label></div>'+
+  '<details class="card"><summary><h2>Repartir de zéro</h2></summary><p class="muted small">Il faudra créer de nouvelles clés et mettre à jour toutes les applis. Sans sauvegarde, les anciennes clés sont perdues.</p><form data-form="setup"><label class="lab" for="p1">Mot de passe (10 caractères minimum)</label><input id="p1" type="password" name="p1" required minlength="10" autocomplete="new-password"><label class="lab" for="p2">Le même mot de passe</label><input id="p2" type="password" name="p2" required minlength="10" autocomplete="new-password"><button class="btn block">Créer un coffre vide</button></form></details>'+
+  '<p class="muted small">Les clés sont créées et chiffrées sur cet appareil. Elles ne sont jamais envoyées en ligne.</p></main>'}
+function viewLogin(){const bio=NAT&&NAT.bioState()==='on';return '<main class="center">'+LOGO+'<h1>Thousand Admin</h1><p class="muted">Accès réservé</p>'+(bio?'<button class="btn pri block" data-act="bioOpen">'+I('empreinte')+'Ouvrir avec l\'empreinte</button>':'')+
+  '<form class="card" data-form="login"><label class="lab" style="margin-top:0" for="pw">Mot de passe</label><input id="pw" type="password" name="p" required autocomplete="current-password"><button class="btn '+(bio?'':'pri')+' block">Ouvrir</button></form>'+(lsGet('ta_import')?'<p class="small muted">Entrez le mot de passe de la sauvegarde pour terminer la reprise.</p>':'')+'</main>'}
 
-function waText(){const A=APPS[last.app],its=last.items,hi='Bonjour'+(last.client?' '+last.client:'')+',\n\n';
-  if(last.xfer)return 'Bonjour'+(last.client?' '+last.client:'')+',\n\nVotre transfert de licence *'+A.name+'* est validé. Voici le code d\'activation de votre nouveau téléphone ('+showId(last.app,its[0].id)+'), à copier en entier :\n\n'+its[0].code+'\n\nVotre ancien téléphone reste verrouillé. Cordialement,\nThousand Labs';
-  if(last.exp)return hi+'Voici ton code *'+A.name+'*, offre Examens (à copier en entier) :\n\n'+its[0].code+'\n\nAccès complet jusqu\'au '+ymdFr(last.exp)+'. Tu peux passer à vie à tout moment pour 3 000 F. Il fonctionne uniquement sur ton téléphone. Bonnes révisions !';
-  if(its.length===1)return hi+'Voici ton code d\'activation *'+A.name+'* (à copier en entier) :\n\n'+its[0].code+'\n\nIl fonctionne uniquement sur ton téléphone. Bienvenue !\n\nThousand Labs';
-  return hi+'Voici vos '+its.length+' codes d\'activation *'+A.name+'*. Chaque code marche uniquement sur le téléphone dont l\'identifiant est indiqué (copiez-le en entier) :\n\n'+
-    its.map((it,i)=>(i+1)+'. Téléphone '+showId(last.app,it.id)+' :\n'+it.code).join('\n\n')+'\n\nBienvenue !\n\nThousand Labs'}
-/* Pendant qu'on colle / tape : identifiants trouvés + remplissage auto du numéro et de la note */
+function avis(){let h='';
+  if(needBackup()||codesSinceBackup()>=5)h+='<button class="note" data-act="backup">'+I('save')+'<span><b>'+(needBackup()?'Sauvegardez vos clés':'Pensez à sauvegarder')+'</b><small>'+(needBackup()?'Cet appareil en garde la seule copie.':pl(codesSinceBackup(),'nouveau code','nouveaux codes')+' depuis la dernière sauvegarde.')+' Touchez pour enregistrer le fichier chiffré.</small></span></button>';
+  if(NAT&&NAT.bioState()==='ready'&&!lsGet('ta_bio_non'))h+='<button class="note" data-act="bioOn">'+I('empreinte')+'<span><b>Ouvrir avec l\'empreinte</b><small>Plus besoin de taper le mot de passe à chaque ouverture. Touchez pour l\'activer.</small></span></button>';
+  if(UPD&&UPD.etat==='dispo')h+='<button class="note" data-act="updGo">'+I('down')+'<span><b>Version '+esc(UPD.version)+' disponible</b><small>Touchez pour l\'installer. Vos données sont gardées.</small></span></button>';
+  return h}
+function viewAccueil(){
+  const G=SPACE==='games',t=dayStr(Date.now()),hs=history_().filter(x=>APPS[x.app]&&inSpace(x.app)),cfg=stCfg(),L=devs();let h=avis();
+  if(!G){
+    if(!cfg.url||!cfg.cle)h+='<div class="card"><h2>Statistiques non reliées</h2><p class="muted small">Collez l\'adresse et la clé de votre script pour voir vos visites, essais et activations ici.</p><button class="btn pri block" data-act="cfg">Relier les statistiques</button></div>';
+    else{const a=kpis(L,t,t),y=addDay(t,-1),b=kpis(L,y,y),w=kpis(L,addDay(t,-6),t),days=[...Array(14)].map((_,i)=>{const j=addDay(t,i-13);return{j,l:dayC(j)}});
+      h+='<section class="card hero"><div class="row" style="align-items:flex-end"><div><span class="muted small">Appareils actifs aujourd\'hui</span><div class="big">'+a.act+'</div></div>'+'<span class="muted small">Hier : <b style="color:var(--text)">'+b.act+'</b></span>'+'</div>'+
+        bars(days,perDay(L,days.map(d=>d.j)),'var(--pri)',13)+'<p class="muted small" style="margin:16px 0 -4px">Sur 7 jours</p><div class="kpi t3"><div><b>'+w.act+'</b><span>actifs</span></div><div><b>'+w.es+'</b><span>essais</span></div><div><b>'+w.ac+'</b><span>activations</span></div></div>'+majLine()+'</section>'}}
+  h+='<div class="btns"><button class="btn pri" data-act="paste">'+I('clip')+'Coller un message client</button><button class="btn" data-act="scanAny">'+I('camera')+'Scanner</button></div>';
+  if(!G){const R=relances();if(R.length)h+='<div class="sec"><h2>À relancer</h2>'+(R.length>3?'<button data-act="vue" data-v="rel">Voir les '+R.length+'</button>':'')+'</div><div class="card list">'+R.slice(0,3).map(relRow).join('')+'</div>';
+    const ev=[];L.forEach(D=>{if(D.essai)ev.push({s:D.essai+(D.essaiH||''),t:'Essai commencé',D,ic:'timer',j:D.essai,h:D.essaiH});if(D.activ)ev.push({s:D.activ+(D.activH||''),t:'Activation',D,ic:'check',j:D.activ,h:D.activH})});
+    hs.slice(0,12).forEach(x=>{const d=new Date(x.at);ev.push({s:d.toISOString().slice(0,16).replace('T',''),t:'Code créé',x,ic:'key',j:dayStr(x.at),h:d.toISOString().slice(11,16)})});
+    ev.sort((a,b)=>b.s.localeCompare(a.s));
+    if(ev.length)h+='<div class="sec"><h2>Dernière activité</h2></div><div class="card list">'+ev.slice(0,8).map(e=>'<button class="row-b" data-act="'+(e.D?'dev':'recGo')+'" data-k="'+esc(e.D?e.D.k:e.x.at)+'">'+I(e.ic)+'<span class="g"><b>'+esc(e.t+' · '+(e.D?sApp(e.D.app).n:APPS[e.x.app].name))+'</b><small>'+esc((e.D?devName(e.D):e.x.client||showId(e.x.app,e.x.id)))+'</small></span><small class="muted">'+(e.j===t?'':e.j===addDay(t,-1)?'hier ':dayC(e.j)+' ')+(e.j===t||e.j===addDay(t,-1)?e.h||'':'')+'</small></button>').join('')+'</div>'}
+  else h+='<div class="sec"><h2>Derniers codes</h2></div>'+(hs.length?'<div class="card list">'+hs.slice(0,8).map(x=>'<button class="row-b" data-act="recGo" data-k="'+x.at+'">'+I('key')+'<span class="g"><b>'+esc(x.client||showId(x.app,x.id))+'</b><small>'+APPS[x.app].name+' · '+dFr(x.at)+'</small></span></button>').join('')+'</div>':'<div class="card muted small">Aucun code créé dans cet espace pour l\'instant.</div>');
+  return h}
+const majLine=()=>(STATS_ERR?'<p class="small bad" style="margin:12px 0 0">'+esc(STATS_ERR)+'</p>':'')+'<p class="muted small" style="margin:10px 0 0">'+(STATS_BUSY?'Actualisation en cours…':ST.maj?'Mis à jour '+(dayStr(ST.maj)===dayStr(Date.now())?'à ':'le '+dFr(ST.maj)+' à ')+new Date(ST.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Pas encore de chiffres sur cet appareil.')+'</p>';
+
+function viewCodes(){
+  const A=APPS[cur],ks=keyState(cur),h_=history_();let h='';
+  if(RES&&last&&last.app===cur)h+=resCard();
+  h+='<div class="chips" role="group" aria-label="Application">'+spaceApps().map(k=>'<button class="chip '+(k===cur?'on':'')+'" data-act="tab" data-k="'+k+'"><span class="dot" style="--c:'+APPS[k].color+'"></span>'+APPS[k].name+'</button>').join('')+'</div>';
+  if(ks==='none'||ks==='retired')h+='<div class="card"><h2>'+(ks==='none'?'Créer la clé ':'Remplacer l\'ancienne clé ')+A.name+'</h2><p class="muted small">'+(ks==='retired'?'L\'ancienne clé était publiée (chiffrée) sur GitHub : elle est retirée par sécurité. ':'')+'La nouvelle clé est créée sur cet appareil et chiffrée avec votre mot de passe. Envoyez ensuite les clés publiques pour mettre à jour '+A.name+'.</p><button class="btn pri block" data-act="newKey">'+I('key')+'Créer la clé '+A.name+'</button></div>';
+  if(ks==='pending')h+='<div class="card"><h2>Clé pas encore installée dans '+A.name+'</h2><p class="muted small">Les codes créés maintenant ne marcheront qu\'une fois '+A.name+' mise à jour avec la clé publique.</p><button class="btn block" data-act="copyPub">'+I('clip')+'Copier les clés publiques</button></div>';
+  if(ks==='none')return h;
+  h+='<form class="card" data-form="gen"><label class="lab" style="margin-top:0" for="idIn">Message du client ou identifiant</label><textarea name="id" id="idIn" required rows="4" placeholder="Collez le message entier, ou tapez '+A.idPh+'" autocomplete="off" spellcheck="false">'+esc(DRAFT)+'</textarea><p id="idFound" class="small muted" style="margin:6px 0 0">L\'application concernée est reconnue toute seule.</p>'+
+    '<div class="btns"><button type="button" class="btn sm" data-act="paste">'+I('clip')+'Coller</button><button type="button" class="btn sm" data-act="scanId">'+I('camera')+'Scanner</button></div>'+
+    '<details class="more"><summary>Nom, WhatsApp et note</summary><label class="lab" for="fC">Nom du client</label><input id="fC" name="client" maxlength="40" placeholder="Ex : Awa Diop"><label class="lab" for="fP">WhatsApp</label><input id="fP" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67"><label class="lab" for="fN">Note (pack, prix…)</label><input id="fN" name="note" maxlength="80" placeholder="Ex : pack 5, payé Wave"></details>'+
+    (cur==='scoreup'?'<label class="lab" for="fmIn">Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F), jusqu\'au '+ymdFr(examYmd())+'</option></select>':'')+
+    '<button class="btn pri block">Créer le code</button></form>';
+  if(XFER_APPS.includes(cur))h+='<details class="card" id="xferBox"><summary>'+I('swap')+'<span><h3>Transfert de licence</h3><small class="muted">Le client change de téléphone</small></span></summary><form data-form="xfer"><p class="muted small">Le client a touché « Transférer ma licence » dans '+A.name+' : son ancien téléphone est verrouillé. Collez son message, avec l\'identifiant du nouveau téléphone.</p><label class="lab" for="xM">Message de transfert</label><textarea id="xM" name="msg" required rows="5" autocomplete="off" spellcheck="false">'+esc(XDRAFT)+'</textarea><label class="lab" for="xN">Nouvel identifiant, s\'il n\'est pas dans le message</label><input id="xN" name="nid" class="mono" placeholder="'+A.idPh+'" autocomplete="off"><button class="btn pri block">Vérifier et créer le nouveau code</button><p id="xferRes" class="small"></p></form></details>';
+  h+='<details class="card"><summary>'+I('search')+'<span><h3>Vérifier un code</h3><small class="muted">Savoir s\'il correspond à un téléphone</small></span></summary><form data-form="check"><label class="lab" for="kI">Identifiant</label><input id="kI" name="id" class="mono" required placeholder="'+A.idPh+'"><label class="lab" for="kC">Code</label><textarea id="kC" name="code" class="mono" required></textarea><button class="btn block">Vérifier</button><p id="checkRes" class="small"></p></form></details>';
+  return h}
+let DRAFT='',XDRAFT='';
+function resCard(){const A=APPS[last.app],n=last.items.length;
+  return '<section class="card" style="border-color:var(--gold)"><div class="row"><h2>'+(n>1?n+' codes prêts'+(last.client?' · '+esc(last.client):''):'Code prêt'+(last.client?' pour '+esc(last.client):''))+'</h2>'+appTag(last.app)+'</div>'+(last.exp?'<p class="small muted" style="margin:4px 0 0">Offre Examens, jusqu\'au '+ymdFr(last.exp)+'</p>':'')+
+    last.items.map((it,i)=>'<p class="small mono muted" style="margin:12px 0 0">'+(n>1?(i+1)+'. ':'')+esc(showId(last.app,it.id))+'</p><div class="codebox">'+esc(it.code)+'</div>'+(it.dup?'<p class="small muted">Cet appareil avait déjà reçu un code le '+dFr(it.dup)+'.</p>':'')+
+      '<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copy" data-t="'+esc(it.code)+'">'+I('clip')+'Copier le code</button><button class="btn sm" data-act="showCodeQR" data-i="'+i+'">'+I('qr')+'QR</button></div>').join('')+
+    (last.warn?'<p class="small warnc">'+esc(last.warn)+'</p>':'')+
+    '<div class="btns"><button class="btn pri" data-act="sendWa">'+I('chat')+'Envoyer sur WhatsApp</button><button class="btn" data-act="copyMsg">'+I('clip')+'Copier le message</button></div></section>'}
+
+function viewClients(){const q=CF.q.trim().toLowerCase(),qd=q.replace(/\D/g,''),all=people(),cnt={};all.forEach(p=>new Set(p.items.map(x=>x.app)).forEach(a=>cnt[a]=(cnt[a]||0)+1));
+  const L=all.filter(p=>(!CF.app||p.items.some(x=>x.app===CF.app))&&(!q||p.items.some(x=>[x.client,x.id,showId(x.app,x.id),x.note,x.phone].join(' ').toLowerCase().includes(q)||(qd.length>3&&digits(x.phone).includes(qd)))));
+  const m=dayStr(Date.now()).slice(0,7),hs=history_().filter(x=>APPS[x.app]&&inSpace(x.app));
+  let h='<div class="kpi t3"><div><b>'+all.length+'</b><span>clients</span></div><div><b>'+hs.length+'</b><span>codes créés</span></div><div><b>'+hs.filter(x=>dayStr(x.at).slice(0,7)===m).length+'</b><span>ce mois-ci</span></div></div>'+
+    '<div class="row" style="margin-top:12px"><input id="q" type="search" aria-label="Rechercher" placeholder="Nom, numéro, identifiant, note" value="'+esc(CF.q)+'"><button class="ib" style="width:48px;height:48px" data-act="csv" aria-label="Exporter la liste en tableau">'+I('down')+'</button></div>'+
+    '<div class="chips"><button class="chip '+(CF.app?'':'on')+'" data-act="cfApp" data-k="">Toutes</button>'+spaceApps().filter(k=>cnt[k]).map(k=>'<button class="chip '+(CF.app===k?'on':'')+'" data-act="cfApp" data-k="'+k+'"><span class="dot" style="--c:'+APPS[k].color+'"></span>'+APPS[k].name+'<small>'+cnt[k]+'</small></button>').join('')+'</div>';
+  if(!L.length)return h+'<div class="card cm"><p class="muted">'+(all.length?'Aucun client ne correspond.':'Vos clients apparaîtront ici dès le premier code créé.')+'</p>'+(all.length?'':'<button class="btn pri" data-act="view" data-k="codes">Créer un code</button>')+'</div>';
+  return h+'<div class="card list">'+L.slice(0,CF.max).map(p=>{const as=[...new Set(p.items.map(x=>x.app))];return '<button class="row-b" data-act="client" data-k="'+esc(p.k)+'"><span class="av">'+(p.nom?esc(initials(p.nom)):I('user'))+'</span><span class="g"><b>'+esc(pName(p))+'</b><small>'+as.map(a=>'<span class="dot" style="--c:'+APPS[a].color+'"></span>'+APPS[a].name).join(' &nbsp;')+'</small></span><small class="muted">'+dFr(p.at)+'</small></button>'}).join('')+'</div>'+(L.length>CF.max?'<button class="btn block" data-act="cfMore">Afficher la suite</button>':'')}
+function clientSheet(k){const p=people().find(x=>x.k===k);if(!p)return closeSheet();
+  const dv=devs().filter(D=>{const c=devClient(D);return c&&p.items.some(x=>x.app===c.app&&x.id===c.id)});
+  let h=(p.tel?'<div class="btns" style="margin-top:4px"><button class="btn pri" data-act="waTo" data-t="'+esc(p.tel)+'">'+I('chat')+'WhatsApp</button><button class="btn" data-act="callTo" data-t="'+esc(p.tel)+'">'+I('phone')+esc(p.tel)+'</button></div>':'<p class="muted small">Pas de numéro enregistré. Touchez le crayon d\'un code pour l\'ajouter.</p>');
+  if(dv.length)h+='<div class="sec"><h2>Utilisation</h2></div><div class="card list">'+dv.map(D=>'<button class="row-b" data-act="dev" data-k="'+esc(D.k)+'">'+I('phone')+'<span class="g"><b>'+esc(D.nom||'Appareil')+'</b><small>'+esc(sApp(D.app).n)+' · ouvert '+pl(D.js.length,'jour')+' · dernier : '+dayFr(D.last)+'</small></span>'+stTag(D.st)+'</button>').join('')+'</div>';
+  h+='<div class="sec"><h2>'+pl(p.items.length,'code')+'</h2></div>'+p.items.map(x=>'<div class="card" style="margin-top:8px"><div class="row">'+appTag(x.app)+'<small class="muted">'+dFr(x.at)+'</small></div><p class="mono small" style="margin:10px 0 0;word-break:break-all">'+esc(showId(x.app,x.id))+'</p>'+(x.exp?'<p class="small muted" style="margin:4px 0 0">Offre Examens jusqu\'au '+ymdFr(x.exp)+'</p>':'')+(x.note?'<p class="small" style="margin:4px 0 0">'+esc(x.note)+'</p>':'')+
+    '<div class="btns"><button class="btn sm" data-act="resend" data-at="'+x.at+'">'+I('chat')+'Renvoyer</button><button class="ib" data-act="copy" data-t="'+esc(x.code)+'" aria-label="Copier le code">'+I('clip')+'</button><button class="ib" data-act="edit" data-at="'+x.at+'" aria-label="Modifier les infos">'+I('edit')+'</button>'+(KEYS[x.app]?'<button class="ib" data-act="regen" data-at="'+x.at+'" aria-label="Refaire le code avec la clé actuelle">'+I('repeat')+'</button>':'')+'<button class="ib red" data-act="del" data-at="'+x.at+'" aria-label="Supprimer de l\'historique">'+I('trash')+'</button></div></div>').join('');
+  openSheet(pName(p),h,'c:'+k)}
+
+function viewStats(){const c=stCfg();
+  let h='<div class="seg" role="group" aria-label="Vue">'+[['ens','Vue d\'ensemble'],['dev','Appareils'],['rel','Relances']].map(([k,l])=>'<button class="'+(STF.vue===k?'on':'')+'" data-act="vue" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
+  if(STF.vue==='rel'){const R=relances();h+=R.length?'<p class="muted small" style="margin:14px 2px 0">Offres Examens qui finissent à 7 jours près, et essais gratuits sur le point de finir ou terminés depuis 3 jours au plus. Le message est proposé, vous l\'envoyez vous-même.</p><div class="card list">'+R.map(relRow).join('')+'</div>':'<div class="card cm muted">Personne à relancer pour le moment.</div>';
+    return h+(Object.keys(lsJ(RLD_K,{})).length?'<button class="btn block" data-act="relReset">Remontrer les relances déjà traitées</button>':'')}
+  if(!c.url||!c.cle)return h+'<div class="card"><h2>Statistiques non reliées</h2><button class="btn pri block" data-act="cfg">Relier les statistiques</button></div>';
+  const all=devs(),sids=[...new Set(Object.keys(SAPP).filter(k=>SAPP[k].k!=='newworld').concat(all.map(D=>D.app)))];if(STF.app&&!sids.includes(STF.app))STF.app='';
+  h+='<div class="chips" role="group" aria-label="Application"><button class="chip '+(STF.app?'':'on')+'" data-act="stF" data-f="app" data-v="">Toutes</button>'+sids.map(k=>'<button class="chip '+(STF.app===k?'on':'')+'" data-act="stF" data-f="app" data-v="'+esc(k)+'"><span class="dot" style="--c:'+sApp(k).c+'"></span>'+esc(sApp(k).n)+'</button>').join('')+'</div>';
+  h+='<div class="chips" style="margin-top:6px" role="group" aria-label="Période">'+[['auj','Aujourd\'hui'],['hier','Hier'],['7','7 jours'],['30','30 jours'],['90','3 mois'],['tout','Tout'],['perso','Dates…']].map(([k,l])=>'<button class="chip '+(STF.per===k?'on':'')+'" data-act="stF" data-f="per" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
+  if(STF.per==='perso')h+='<div class="row"><div style="flex:1"><label class="lab" for="stDu">Du</label><input type="date" id="stDu" value="'+esc(STF.du||dayStr(Date.now()))+'"></div><div style="flex:1"><label class="lab" for="stAu">Au</label><input type="date" id="stAu" value="'+esc(STF.au||STF.du||dayStr(Date.now()))+'"></div></div>';
+  const[a,b]=stRange(),L=STF.app?all.filter(D=>D.app===STF.app):all,col=STF.app?sApp(STF.app).c:'var(--pri)';
+  return h+(STF.vue==='dev'?stListe(L,a,b):stEnsemble(L,a,b,col,sids))+'<div style="margin:0 2px">'+majLine()+'</div>'}
+function stEnsemble(L,a,b,col,sids){
+  const nb=Math.round((Date.parse(b)-Date.parse(a))/864e5)+1,cmp=STF.per!=='tout',k=kpis(L,a,b),p=cmp?kpis(L,addDay(a,-nb),addDay(a,-1)):null,lab=nb===1?'vs la veille':'vs les '+nb+' j d\'avant';
+  const T=(v,l,pv,x)=>'<div><b>'+v+'</b><span>'+l+'</span>'+(STF.per==='auj'?'<em class="muted">Hier : '+pv+'</em>':cmp?delta(v,pv,lab):'')+(x||'')+'</div>';
+  let h='<div class="kpi">'+T(k.act,'appareils actifs',p&&p.act)+T(k.neu,'nouveaux appareils',p&&p.neu)+T(k.es,'essais commencés',p&&p.es)+T(k.ac,'activations',p&&p.ac)+'</div>';
+  if(!k.act&&!k.es&&!k.ac)return h+'<div class="card cm muted">Aucun signal sur cette période.</div>'+(STF.app?'':'');
+  if(nb>1){const sem=nb>45,days=[];for(let j=a;j<=b;j=addDay(j,sem?7:1)){const e=sem?addDay(j,6):j;days.push({j,e:e>b?b:e,l:sem?'sem. du '+dayC(j):dayC(j)})}
+    const v=days.map(d=>new Set(L.filter(D=>D.js.some(j=>inR(j,d.j,d.e))).map(D=>D.dev)).size);
+    h+='<section class="card"><h2>Appareils actifs par '+(sem?'semaine':'jour')+'</h2>'+bars(days,v,col,-1)+'</section>'}
+  const A=L.filter(D=>D.js.some(j=>inR(j,a,b))),n=A.length,es=A.filter(D=>D.essai||D.activ).length,ac=A.filter(D=>D.activ||['vie','examens','active'].includes(D.st)).length,pc=(x,y)=>y?Math.round(x/y*100):0;
+  const F=(l,x,m)=>'<div><span>'+l+'</span><b>'+x+(m==null?'':' <span class="muted" style="font-weight:500">('+m+' %)</span>')+'</b></div><span class="tr"><i style="width:'+pc(x,n)+'%"></i></span>';
+  h+='<section class="card fun" style="--app:'+col+'"><h2>De la visite à l\'achat</h2>'+F('Ont ouvert l\'application',n)+F('Ont commencé l\'essai',es,pc(es,n))+F('Sont activés',ac,pc(ac,n))+'<p class="muted small" style="margin-bottom:0">Parmi les appareils vus sur la période.'+(nb>1?' '+pc(k.ret,n)+' % sont revenus au moins deux jours différents.':'')+'</p></section>';
+  if(!STF.app){const rs=sids.map(s=>({s,k:kpis(L.filter(D=>D.app===s),a,b)})).filter(r=>r.k.act||r.k.es||r.k.ac).sort((x,y)=>y.k.act-x.k.act);
+    h+='<section class="card"><h2>Par application</h2><table class="tb" style="margin-top:6px"><thead><tr><th>Appli</th><th>Actifs</th><th>Essais</th><th>Activ.</th></tr></thead><tbody>'+rs.map(r=>'<tr data-act="stF" data-f="app" data-v="'+esc(r.s)+'"><td><span class="dot" style="--c:'+sApp(r.s).c+'"></span>'+esc(sApp(r.s).n)+'</td><td>'+r.k.act+'</td><td>'+r.k.es+'</td><td>'+r.k.ac+'</td></tr>').join('')+'</tbody></table></section>'}
+  const rep=(t,o,f)=>{const e=Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,6),s=Object.values(o).reduce((x,y)=>x+y,0);return e.length?'<section class="card fun" style="--app:'+col+'"><h2>'+t+'</h2>'+e.map(([q,v])=>'<div><span>'+esc(f?f(q):q)+'</span><b>'+v+'</b></div><span class="tr"><i style="width:'+pc(v,s)+'%"></i></span>').join('')+'</section>':''};
+  const cs={},cm={},ch={};A.forEach(D=>{const js=D.js.filter(j=>inR(j,a,b)),s=D.jours[js[js.length-1]].st;cs[s]=(cs[s]||0)+1;if(D.nom)cm[D.nom]=(cm[D.nom]||0)+1;js.forEach(j=>{const t=parseInt(D.jours[j].h,10);if(t>=0){const g=t<6?'Nuit (0 h à 6 h)':t<12?'Matin (6 h à 12 h)':t<18?'Après-midi (12 h à 18 h)':'Soir (18 h à minuit)';ch[g]=(ch[g]||0)+1}})});
+  return h+rep('Statut des comptes',cs,stLab)+rep('Moment de la première ouverture',ch)+rep('Téléphones',cm)}
+function stListe(L,a,b){const q=STF.q.trim().toLowerCase(),one=a===b;
+  let l=L.map(D=>{const js=D.js.filter(j=>inR(j,a,b));return js.length?{D,n:js.length,last:js[js.length-1],st:D.jours[js[js.length-1]].st,h:D.jours[js[js.length-1]].h,nom:devName(D)}:null}).filter(Boolean);
+  const by={};l.forEach(x=>by[x.st]=(by[x.st]||0)+1);const tot=l.length;if(STF.st&&!by[STF.st])STF.st='';
+  if(STF.st)l=l.filter(x=>x.st===STF.st);if(q)l=l.filter(x=>(x.nom+' '+x.D.nom+' '+devTel(x.D)).toLowerCase().includes(q));
+  l.sort((x,y)=>(y.last+y.h).localeCompare(x.last+x.h));
+  let h='<input id="stQ" type="search" style="margin-top:12px" aria-label="Chercher un appareil" placeholder="Chercher un appareil ou un client" value="'+esc(STF.q)+'" autocomplete="off"><div class="chips" style="margin-top:8px"><button class="chip '+(STF.st?'':'on')+'" data-act="stS" data-v="">Tous<small>'+tot+'</small></button>'+ST_ORDER.concat(Object.keys(by).filter(s=>!ST_ORDER.includes(s))).filter(s=>by[s]).map(s=>'<button class="chip '+(STF.st===s?'on':'')+'" data-act="stS" data-v="'+esc(s)+'"><span class="dot" style="--c:'+stCol(s)+'"></span>'+esc(stLab(s))+'<small>'+by[s]+'</small></button>').join('')+'</div>';
+  if(!l.length)return h+'<div class="card cm muted">Aucun appareil pour ces filtres.</div>';
+  return h+'<div class="card list">'+l.slice(0,STF.max).map(x=>'<button class="row-b" data-act="dev" data-k="'+esc(x.D.k)+'"><span class="dot" style="--c:'+sApp(x.D.app).c+';margin:0"></span><span class="g"><b>'+esc(x.nom)+'</b><small>'+esc([STF.app?'':sApp(x.D.app).n,one?(x.h?'ouvert vers '+x.h:''):dayFr(x.last)+(x.n>1?', '+x.n+' jours actifs':'')].filter(Boolean).join(' · '))+'</small></span>'+stTag(x.st)+'</button>').join('')+'</div>'+(l.length>STF.max?'<button class="btn block" data-act="stMore">Afficher la suite</button>':'')}
+function devSheet(k){const D=devs().find(x=>x.k===k);if(!D)return;const c=devClient(D),A=sApp(D.app),chg=[];let p='';D.js.forEach(j=>{const s=D.jours[j].st;if(s!==p){chg.push([j,s]);p=s}});
+  let h='<div class="card list"><div class="row-b">'+I('phone')+'<span class="g"><b>'+esc(D.nom||'Modèle non transmis')+'</b><small>'+esc(A.n)+'</small></span>'+stTag(D.st)+'</div>'+
+    (c?'<div class="row-b">'+I('user')+'<span class="g"><b>'+esc(c.client||'Client sans nom')+'</b><small>Reconnu par son identifiant d\'activation</small></span></div>':'')+
+    (D.id?'<div class="row-b">'+I('key')+'<span class="g"><small class="mono" style="word-break:break-all">'+esc(APPS[A.k]&&APPS[A.k].norm(D.id)?showId(A.k,APPS[A.k].norm(D.id)):D.id)+'</small></span><button class="ib" data-act="copy" data-t="'+esc(D.id)+'" aria-label="Copier l\'identifiant">'+I('clip')+'</button></div>':'')+
+    '<div class="row-b">'+I('cal')+'<span class="g"><b>'+pl(D.js.length,'jour actif','jours actifs')+'</b><small>Du '+dayC(D.js[0])+' au '+dayC(D.last)+(D.essai?'<br>Essai commencé le '+dayC(D.essai):'')+(D.activ?'<br>Activé le '+dayC(D.activ):'')+'</small></span></div></div>';
+  h+='<form class="card" data-form="devNom"><input type="hidden" name="d" value="'+esc(D.dev)+'"><input type="hidden" name="k" value="'+esc(k)+'"><label class="lab" style="margin-top:0" for="dN">Nom (visible seulement ici)</label><input id="dN" name="n" maxlength="40" value="'+esc(stNoms()[D.dev]||'')+'" placeholder="'+esc((c&&c.client)||'Ex : Awa Diop')+'"><label class="lab" for="dT">WhatsApp, pour pouvoir relancer</label><input id="dT" name="t" type="tel" maxlength="20" value="'+esc(stTels()[D.dev]||'')+'" placeholder="'+esc((c&&c.phone)||'77 123 45 67')+'"><button class="btn block">Enregistrer</button></form>';
+  h+='<div class="sec"><h2>Évolution du statut</h2></div><div class="card list">'+chg.reverse().map(([j,s])=>'<div class="row-b"><span class="g"><small>Depuis le '+dayFr(j)+'</small></span>'+stTag(s)+'</div>').join('')+'</div><div class="sec"><h2>Jours d\'ouverture</h2></div><div class="card small">'+D.js.slice(-90).reverse().map(j=>esc(dayFr(j)+(D.jours[j].h?' à '+D.jours[j].h:''))).join('<br>')+'</div>';
+  openSheet(devName(D),h,'d:'+k)}
+
+function viewReglages(){const G=SPACE==='games',B=(a,ic,t,s,x)=>'<button class="row-b" data-act="'+a+'"'+(x||'')+'>'+I(ic)+'<span class="g"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span></button>',
+  W=(a,ic,t,s,on)=>'<button class="row-b" data-act="'+a+'" role="switch" aria-checked="'+on+'">'+I(ic)+'<span class="g"><b>'+t+'</b><small>'+s+'</small></span><span class="sw '+(on?'on':'')+'"></span></button>',S=t=>'<div class="sec"><h2>'+t+'</h2></div>';
+  const bk=+(lsGet(BKEY)||0),th=lsGet(THEME)||'sombre',bio=NAT?NAT.bioState():'none';
+  let h=avis()+S('Sauvegarde')+'<div class="card list">'+B('backup','save','Tout sauvegarder','Clés, clients et réglages dans un fichier chiffré. '+(bk?'Dernière : '+dFr(bk)+'.':'Jamais faite.'))+B('import','up','Reprendre une sauvegarde','Ajoute les clients et les clés manquantes, sans rien effacer')+B('csv','down','Exporter la liste des codes','Tableau lisible dans Excel ou Sheets')+'</div>';
+  h+=S('Sécurité')+'<div class="card list">'+(bio==='none'?'':W(bio==='on'?'bioOff':'bioOn','empreinte','Ouvrir avec l\'empreinte','Le mot de passe reste utilisable à tout moment',bio==='on'))+(NAT?W('secure','nocam','Bloquer les captures d\'écran','Masque aussi l\'appli dans les applis récentes',NAT.secure()):'')+B('chpass','lock','Changer le mot de passe','10 caractères minimum')+B('keys','key','État des clés',Object.keys(APPS).filter(k=>keyState(k)==='ok').length+' clés installées sur '+Object.keys(APPS).length)+'</div>';
+  if(!G)h+=S('Statistiques')+'<div class="card list">'+B('cfg','chart','Connexion aux statistiques',stCfg().url?'Reliée'+(ST.ver?', script version '+ST.ver:''):'Non reliée')+(NAT?W('notif','bell','Notifications','Nouvel essai, activation et offres qui se terminent',NAT.notifOn()):'')+'</div>';
+  h+=S('Apparence')+'<div class="seg">'+[['sombre','Sombre'],['clair','Clair'],['auto','Automatique']].map(([k,l])=>'<button class="'+(th===k?'on':'')+'" data-act="theme" data-k="'+k+'">'+l+'</button>').join('')+'</div>';
+  h+=S('Espace')+'<div class="card list">'+B('space',G?'briefcase':'gamepad',G?'Revenir à Thousand Admin':'Passer à Thousand Games',G?'Les applis Thousand Labs':'Les jeux : clés, codes et clients séparés')+'</div>';
+  h+=S('Aide')+'<div class="card list">'+B('guide','book','Mode d\'emploi','Toutes les fonctions, pas à pas')+B('news','spark','Nouveautés','Version '+VERSION)+B('lien','globe','Dépôt GitHub officiel','ThousandLabs/Thousand-Admin',' data-t="https://github.com/ThousandLabs/Thousand-Admin"')+'</div>';
+  h+=S('Application')+'<div class="card">'+(NAT?'<div class="row"><span>Version installée <b>'+esc(NAT.version())+'</b></span><button class="btn sm" data-act="updCheck">Vérifier</button></div><p id="updS" class="small muted" style="margin-bottom:0">'+esc(updTxt())+'</p>':'<h3>Application Android</h3><p class="muted small">Ouverture par empreinte, partage direct depuis WhatsApp et notifications. Avant de l\'installer, faites une sauvegarde complète : vous la reprendrez dans l\'application.</p><button class="btn block" data-act="lien" data-t="https://github.com/ThousandLabs/Thousand-Admin/releases/latest">'+I('down')+'Télécharger l\'application</button>'+(PWA?'<button class="btn block" data-act="pwa">Installer la version web</button>':''))+'</div><p class="muted small cm">Gardez cet outil pour vous : il crée vos codes d\'activation.</p>';
+  return h}
+
+/* ---------- sauvegarde et reprise ---------- */
+const codesSinceBackup=()=>{const b=+(lsGet(BKEY)||0);return history_().filter(x=>x.at>b).length};
+const toB64=s=>b64(enc(s));
+function saveFile(name,mime,text,share){if(NAT){const r=NAT.save(name,mime,toB64(text),!!share);return r}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return 'ok'}
+async function backupText(){const data={history:history_(),noms:stNoms(),tels:stTels(),stats:stCfg(),relances:lsJ(RLD_K,{})};
+  return JSON.stringify({app:'thousand-admin-vault',at:Date.now(),vault:localVault(),data:await sealVault(data,PASS)})}
+/* Ajoute le contenu d'une sauvegarde à ce qui est déjà là : rien n'est effacé ni remplacé */
+function mergeData(d){let n=0;const h=history_(),vu=new Set(h.map(x=>x.at+x.app+x.id));
+  (Array.isArray(d.history)?d.history:[]).forEach(x=>{if(x&&APPS[x.app]&&x.id&&x.code&&!vu.has(x.at+x.app+x.id)){h.push(x);n++}});h.sort((a,b)=>b.at-a.at);saveHistory(h);
+  lsSet(STN_K,JSON.stringify(Object.assign({},d.noms,stNoms())));lsSet(STT_K,JSON.stringify(Object.assign({},d.tels,stTels())));lsSet(RLD_K,JSON.stringify(Object.assign({},d.relances,lsJ(RLD_K,{}))));
+  if(d.stats&&d.stats.url&&!stCfg().url)lsSet(STK,JSON.stringify({url:d.stats.url,cle:d.stats.cle}));return n}
+async function readPick(f){try{const o=JSON.parse(await f.text());if(o.app!=='thousand-admin-vault'||!o.vault||!o.vault.ct)throw 0;return o}catch(e){toast('Ce fichier n\'est pas une sauvegarde Thousand Admin','ko');return null}}
+async function afterOpen(){const imp=lsJ('ta_import',null);if(imp){try{const n=mergeData(await openVault(imp,PASS));toast('Sauvegarde reprise : '+pl(n,'code'),'ok')}catch(e){toast('Les clients de la sauvegarde n\'ont pas pu être lus','ko')}try{localStorage.removeItem('ta_import')}catch(e){}}
+  if(NAT)pushNative();render();takeShared();autoStats()}
+
+/* ---------- message client ---------- */
+function waText(l){l=l||last;const A=APPS[l.app],its=l.items,nom=l.client?' '+l.client:'',hi='Bonjour'+nom+',\n\n',S_=l.app==='scoreup';
+  if(l.xfer)return hi+'Votre transfert de licence *'+A.name+'* est validé. Voici le code d\'activation de votre nouveau téléphone ('+showId(l.app,its[0].id)+'), à copier en entier :\n\n'+its[0].code+'\n\nVotre ancien téléphone reste verrouillé.\n\nCordialement,\nThousand Labs';
+  if(l.exp)return hi+'Voici ton code *'+A.name+'*, offre Examens (à copier en entier) :\n\n'+its[0].code+'\n\nAccès complet jusqu\'au '+ymdFr(l.exp)+'. Tu peux passer à vie à tout moment pour 3 000 F. Il fonctionne uniquement sur ton téléphone. Bonnes révisions !';
+  if(its.length===1)return hi+'Voici '+(S_?'ton':'votre')+' code d\'activation *'+A.name+'* (à copier en entier) :\n\n'+its[0].code+'\n\nIl fonctionne uniquement sur '+(S_?'ton':'votre')+' téléphone. Bienvenue !\n\nThousand Labs';
+  return hi+'Voici vos '+its.length+' codes d\'activation *'+A.name+'*. Chaque code marche uniquement sur le téléphone dont l\'identifiant est indiqué (copiez-le en entier) :\n\n'+its.map((it,i)=>(i+1)+'. Téléphone '+showId(l.app,it.id)+' :\n'+it.code).join('\n\n')+'\n\nBienvenue !\n\nThousand Labs'}
+/* Texte partagé ou collé : choisit l'appli, la formule ou le transfert tout seul */
+function feed(text){text=String(text||'').trim();if(!text)return toast('Aucun texte à coller','ko');
+  const x=parseXfer(text),all=Object.keys(APPS);let app=null;
+  if(x.code&&x.sig){app=x.app||cur;XDRAFT=text;DRAFT=''}
+  else{const hit=all.filter(k=>findIds(k,text,true).ids.length);app=hit.includes(cur)?cur:hit.filter(inSpace)[0]||hit[0]||null;DRAFT=text;XDRAFT=''}
+  if(app){if(!inSpace(app)){SPACE=APPS[app].space||'labs';lsSet(SKEY,SPACE)}cur=app;lsSet(AKEY,cur)}
+  RES=false;if(SHEET)closeSheet();go('codes');DRAFT='';
+  if(XDRAFT){XDRAFT='';const b=$('#xferBox');if(b){b.open=true;b.scrollIntoView({block:'start'})}}else{liveIds();if(!app)toast('Aucun identifiant reconnu dans ce texte','ko')}}
+function takeShared(){if(!NAT||!KEYS)return;const t=NAT.shared();if(t)feed(t)}
 function liveIds(){const el=$('#idIn'),out=$('#idFound');if(!el||!out)return;const v=el.value,A=APPS[cur];
-  if(!v.trim()){out.className='small muted';out.textContent='Seuls les identifiants '+A.name+' sont gardés : le reste du message est ignoré.';return}
+  if(!v.trim()){out.className='small muted';out.textContent='L\'application concernée est reconnue toute seule.';return}
   const r=findIds(cur,v);let h;
-  if(r.ids.length)h='<span class="ok">🔎 '+r.ids.length+' identifiant'+(r.ids.length>1?'s':'')+' trouvé'+(r.ids.length>1?'s':'')+' :</span> <span class="mono">'+r.ids.map(id=>esc(showId(cur,id))).join(', ')+'</span>';
-  else{const o=otherApps(v);h=o.length===1?'↪️ Identifiant '+APPS[o[0]].name+' détecté : l\'onglet '+APPS[o[0]].name+' sera ouvert automatiquement.':'<span class="bad">Aucun identifiant '+A.name+' reconnu pour l\'instant.</span>'}
-  if(r.bad.length)h+='<br><span class="bad">⚠️ Illisible : '+r.bad.map(esc).join(', ')+'</span>';
-  out.className='small';out.innerHTML=h;
-  const info=parseMsg(v),f=el.form;if(!f)return;
+  if(r.ids.length)h='<span class="ok">'+pl(r.ids.length,'identifiant trouvé','identifiants trouvés')+' :</span> <span class="mono">'+r.ids.map(id=>esc(showId(cur,id))).join(', ')+'</span>';
+  else{const o=otherApps(v);h=o.length===1?'Identifiant '+APPS[o[0]].name+' détecté : le code sera créé pour cette application.':'<span class="bad">Aucun identifiant '+A.name+' reconnu pour l\'instant.</span>'}
+  if(r.bad.length)h+='<br><span class="bad">Illisible : '+r.bad.map(esc).join(', ')+'</span>';
+  const info=parseMsg(v),f=el.form;
   [['phone',info.phone],['note',info.note],['client',info.name]].forEach(([k,val])=>{const i=f.elements[k];if(i&&val&&!i.value)i.value=val});if(f.elements.formule&&info.formule)f.elements.formule.value=info.formule;
   const pd=digits(f.elements.phone&&f.elements.phone.value),hp=pd?history_().filter(y=>y.app===cur&&digits(y.phone)===pd):[];
-  if(hp.length)out.innerHTML+='<br><span class="bad">🕓 Ce numéro a déjà reçu '+hp.length+' code'+(hp.length>1?'s':'')+' '+A.name+' (dernier le '+new Date(hp[0].at).toLocaleDateString('fr-FR')+').</span>'}
-const FORMS={
-  stNom:fd=>{const d=String(fd.get('d')),n=String(fd.get('n')||'').trim().slice(0,40),o=stNoms();if(n)o[d]=n;else delete o[d];lsSet(STN_K,JSON.stringify(o));closeSheet();render();toast(n?'Surnom enregistré':'Surnom retiré')},
-  statsCfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').replace(/\s+/g,'');if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'URL doit commencer par https://script.google.com/');lsSet(STK,JSON.stringify({url,cle}));toast('Connexion enregistrée');if(url&&cle)statsLoad();else render()},
-  setup:async fd=>{const a=String(fd.get('p1')),b=String(fd.get('p2'));if(a!==b){toast('Les deux mots de passe sont différents');return}if(a.length<10){toast('10 caractères minimum');return}
-    if(!confirm('Créer un coffre vide ? Les codes déjà donnés aux clients ne pourront plus être recréés sans ta sauvegarde.'))return;
-    KEYS={};PASS=a;lsSet(VKEY,JSON.stringify(await sealVault(KEYS,PASS)));render();toast('✅ Coffre créé : crée maintenant tes clés')},
-  login:async fd=>{const p=fd.get('p');toast('Vérification…');try{KEYS=await openVault(localVault(),p);PASS=p;render()}catch(e){toast('❌ Mot de passe incorrect')}},
-  gen:async fd=>{const text=String(fd.get('id')||'');let app=cur,r=findIds(cur,text);
-    if(!r.ids.length){const o=otherApps(text);if(o.length===1){app=o[0];cur=app;lsSet(AKEY,cur);q='';
-      if(!KEYS[app]){last=null;render();toast('Ce message concerne '+APPS[app].name+' : crée d\'abord sa clé');return}r=findIds(app,text)}}
-    const A=APPS[app];
-    if(!r.ids.length){toast(r.bad.length?'❌ Identifiant illisible : '+r.bad[0]+' (demande-le à nouveau)':'❌ Aucun identifiant '+A.name+' trouvé (format '+A.idPh+')');return}
-    const info=parseMsg(text),n=r.ids.length;
-    const client=String(fd.get('client')||'').trim()||info.name||'',phone=String(fd.get('phone')||'').trim()||info.phone||'',note=String(fd.get('note')||'').trim()||info.note||'';
-    const h=history_(),items=[],now=Date.now();
-    const exam=app==='scoreup'&&String(fd.get('formule')||'vie')==='exam',exp=exam?examYmd():'';
-    if(exam&&n>1){toast('❌ L\'offre Examens est pour 1 personne : génère un code par message');return}
-    for(let i=0;i<n;i++){const id=r.ids[i],code=exam?await signExam(app,id,exp):await sign(app,id),prev=h.find(x=>x.app===app&&x.id===id);
-      items.push({id,code,dup:prev?prev.at:0});
-      h.unshift({at:now+i,app,id,code,client,phone,exp:exp||undefined,note:(exam?'Examens jusqu\'au '+ymdFr(exp)+(note?' · ':''):'')+note+(n>1?(note?' · ':'')+(i+1)+'/'+n:'')})}
-    saveHistory(h);
-    const warn=[];if(info.pack&&info.pack!==n)warn.push('Pack de '+info.pack+' annoncé, '+n+' identifiant'+(n>1?'s':'')+' trouvé'+(n>1?'s':'')+'.');
-    if(r.bad.length)warn.push('Illisible'+(r.bad.length>1?'s':'')+', à redemander : '+r.bad.join(', ')+'.');
-    const pd=digits(phone),old=pd?h.filter(y=>y.app===app&&digits(y.phone)===pd&&y.at<now):[];
-    if(old.length)warn.push('Ce numéro WhatsApp a déjà reçu '+old.length+' code'+(old.length>1?'s':'')+' '+A.name+' (dernier le '+new Date(old[0].at).toLocaleDateString('fr-FR')+'). S\'il dit avoir changé de téléphone, demande-lui plutôt d\'utiliser « Transférer ma licence ».');
-    r.ids.forEach(id=>{const tr=h.find(y=>y.app===app&&y.xferFrom===id);if(tr)warn.push('L\'identifiant '+showId(app,id)+' a déjà été transféré le '+new Date(tr.at).toLocaleDateString('fr-FR')+' : cet ancien téléphone ne devrait plus être activé.')});
-    if(info.upgrade&&!exam&&!r.ids.some(id=>h.some(y=>y.app===app&&y.id===id&&y.exp&&y.at<now)))warn.push('Passage à vie à 3 000 F annoncé, mais aucune offre Examens n\'a été trouvée pour cet identifiant dans ton historique : vérifie avant d\'accepter.');
-    last={app,client,phone,items,exp,warn:warn.join(' ')};render();
-    toast(n>1?n+' codes générés ✅':'Code généré ✅')},
-  xfer:async fd=>{const out=$('#xferRes'),bad=m=>{if(out)out.innerHTML='<span class="bad">❌ '+esc(m)+'</span>';toast('❌ '+m)};
-    const text=String(fd.get('msg')||''),x=parseXfer(text);let app=x.app||cur;
-    if(!XFER_APPS.includes(app))return bad('Appli non reconnue dans le message');
-    if(app!==cur){cur=app;lsSet(AKEY,cur);q=''}
-    const A=APPS[app];if(!KEYS[app])return bad('Crée d\'abord la clé '+A.name);
-    const old=A.norm(x.oldRaw)||(findIds(app,x.oldRaw,true).ids[0]||null);
-    if(!old)return bad('Ancien identifiant introuvable dans le message');
-    if(!x.code)return bad('Code de transfert introuvable dans le message');
-    if(!x.sig)return bad('Preuve de licence introuvable dans le message');
-    if(!(await licOk(app,old,x.sig)))return bad('Preuve de licence invalide : ce téléphone n\'avait pas de licence '+A.name+' authentique');
-    if((await xferCode(app,old,x.sig))!==x.code)return bad('Code de transfert incorrect : le transfert n\'a pas été fait dans l\'appli');
-    const h=history_(),done=h.find(y=>y.app===app&&y.xferFrom===old);
-    if(done)return bad('Cette licence a déjà été transférée le '+new Date(done.at).toLocaleDateString('fr-FR')+' vers '+showId(app,done.id)+' : refuse ce nouveau transfert');
-    const nids=findIds(app,x.rest+'\n'+String(fd.get('nid')||''),true).ids.filter(i=>i!==old);
-    if(!nids.length)return bad('Nouvel identifiant manquant : demande au client celui de son nouveau téléphone');
-    if(nids.length>1)return bad('Plusieurs nouveaux identifiants trouvés : un transfert ne vaut que pour un seul téléphone');
-    const nid=nids[0],src=h.find(y=>y.app===app&&y.id===old)||{},n=xferCount(h,app,old),now=Date.now();
-    const code=await sign(app,nid);
-    h.unshift({at:now,app,id:nid,code,client:src.client||'',phone:src.phone||'',note:'transfert depuis '+showId(app,old)+(n?' · '+(n+1)+'e transfert':''),xferFrom:old});saveHistory(h);
-    const warn=[];if(n)warn.push('Ce client a déjà transféré sa licence '+n+' fois avant celui-ci ('+(n+1)+'e transfert).');
-    if(!src.at)warn.push('L\'ancien identifiant n\'est pas dans ton historique (preuve vérifiée quand même) : vérifie qui est ce client.');
-    last={app,client:src.client||'',phone:src.phone||'',items:[{id:nid,code,dup:0}],warn:warn.join(' '),xfer:1};render();window.scrollTo(0,0);
-    toast('🔁 Transfert vérifié : nouveau code prêt')},
-  check:async fd=>{const id=APPS[cur].norm(fd.get('id')),r=$('#checkRes');if(!id){r.innerHTML='<span class="bad">❌ Identifiant invalide</span>';return}
-    const c=String(fd.get('code')).replace(/\s+/g,'').replace(/^[A-Z]+CODE:/,''),ex=cur==='scoreup'?parseExam(c):null;if(ex){r.innerHTML=(await verify(cur,id+'|E|'+ex.ymd,ex.sig))?'<span class="ok">✅ Code Examens valide pour cet appareil, jusqu\'au '+ymdFr(ex.ymd)+'</span>':'<span class="bad">❌ Code invalide pour cet appareil</span>';return}if(await verify(cur,id,c)){r.innerHTML='<span class="ok">✅ Code valide pour cet appareil</span>';return}
-    const hx=Array.from(new Uint8Array(await S.digest('SHA-256',enc(id+':'+c))),b=>b.toString(16).padStart(2,'0')).join('');
-    r.innerHTML=(LEGACY[cur]||[]).includes(hx)?'<span class="ok">✅ Ancien code de l\'équipe : toujours valable sur cet appareil</span>':'<span class="bad">❌ Code invalide pour cet appareil</span>'},
-  editRec:fd=>{const at=String(fd.get('at')),h=history_(),x=h.find(y=>String(y.at)===at);if(!x){closeSheet();toast('❌ Code introuvable');return}
-    const oc=x.client||'',op=x.phone||'',client=String(fd.get('client')||'').trim(),phone=String(fd.get('phone')||'').trim(),note=String(fd.get('note')||'').trim();
-    x.client=client;x.phone=phone;x.note=note;
-    /* Les autres codes du même appareil (ex. « nouveau code ») restés sans nom / sans numéro reçoivent aussi ces infos */
-    h.forEach(y=>{if(y!==x&&y.app===x.app&&y.id===x.id){if(client&&!y.client)y.client=client;if(phone&&!y.phone)y.phone=phone}});
-    saveHistory(h);
-    if(last&&last.app===x.app&&last.items.some(it=>it.id===x.id)&&(last.client===oc||!last.client)&&(last.phone===op||!last.phone)){last.client=client;last.phone=phone}
-    closeSheet();render();toast('Infos enregistrées ✅')},
-  chpass:async fd=>{const p=String(fd.get('p'));if(p.length<10){toast('10 caractères minimum');return}PASS=p;await saveKeys();toast('Mot de passe changé ✅ — refais une sauvegarde');render()}
-};
+  if(hp.length)h+='<br><span class="warnc">Ce numéro a déjà reçu '+pl(hp.length,'code')+' '+A.name+' (dernier le '+dFr(hp[0].at)+').</span>';
+  out.className='small';out.innerHTML=h}
 
-/* ---------- Statistiques des applis (collecte Google Sheets, sans serveur) ----------
-   Les applis envoient des signaux anonymes (visite du jour, essai, activation) à ton script Google ;
-   cet écran lit les chiffres avec ta clé de lecture, gardée seulement sur ce téléphone. */
-const STK='ta_stats_cfg',STD='ta_stats_last';
-let STATS_BUSY=false,STATS_ERR='';
-const ST_APPS=[['scoreup','ScoreUp','#7c5cff'],['grandline','Grand Line','#1e88e5'],['budgetflow','Budget Flow','#16a34a'],['nexustrack','Nexus Track','#5b4cf0'],['powerlog','Power Log','#f59e0b'],['tonedial','Tone Dial','#d4a017']];
-function stCfg(){try{return JSON.parse(lsGet(STK))||{}}catch(e){return{}}}
-function stLast(){try{return JSON.parse(lsGet(STD))}catch(e){return null}}
-const ICO_CHART='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
-function stBars(v,col){const mx=Math.max(1,...v);return '<div style="display:flex;align-items:flex-end;gap:2px;height:48px;margin-top:10px">'+v.map(n=>'<i style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(n?1:.25)+';height:'+Math.max(4,Math.round(n/mx*48))+'px" title="'+n+'"></i>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>il y a 30 j</span><span>aujourd\'hui</span></div>'}
-/* ---------- Détail par appareil (script version 2) ----------
-   Le script renvoie chaque signal (jour, heure, appli, événement, appareil, modèle, statut, identifiant d'activation).
-   Tous les filtres sont faits ici, sur ce téléphone : le script Google n'a plus besoin d'être modifié. */
-let ST_RAW=null;
-const STF_K='ta_stats_filtre',STN_K='ta_stats_noms';
-let STF=(()=>{try{return Object.assign({app:'scoreup',per:'auj',du:'',au:'',st:[],q:''},JSON.parse(lsGet(STF_K))||{})}catch(e){return{app:'scoreup',per:'auj',du:'',au:'',st:[],q:''}}})();
-const stSaveF=()=>lsSet(STF_K,JSON.stringify(Object.assign({},STF,{q:''})));
-const stNoms=()=>{try{return JSON.parse(lsGet(STN_K))||{}}catch(e){return{}}};
-const ST_LAB={essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
-const ST_COL={essai:'#f59e0b',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#16a34a',inconnu:'#94a3b8'};
-const ST_ORDER=['essai','examens','vie','acces2h','expire','transfere','active','inconnu'];
-const SV=(p,s=16)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-const IC_PHONE=SV('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',20),IC_CAL=SV('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),IC_FILTER=SV('<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>'),IC_NEXT=SV('<path d="m9 18 6-6-6-6"/>'),IC_USER=SV('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/>');
-const dayStr=t=>new Date(t).toISOString().slice(0,10);
-const dayFr=j=>{const d=new Date(j+'T12:00:00Z');return d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
-const dayFrLong=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-function stRange(){const today=dayStr(Date.now()),ago=n=>dayStr(Date.now()-n*864e5);
-  switch(STF.per){case'auj':return[today,today];case'hier':return[ago(1),ago(1)];case'7':return[ago(6),today];case'30':return[ago(29),today];case'tout':return['0000-00-00','9999-99-99'];
-    case'perso':{let a=STF.du||today,b=STF.au||a;if(a>b)[a,b]=[b,a];return[a,b]}}return[today,today]}
-/* Regroupe les signaux par appareil pour l'appli choisie */
-function stDevices(app){
-  const devs={};
-  (ST_RAW||[]).forEach(r=>{const[j,h,a,v,d,n,s,i]=r;if(a!==app)return;
-    const D=devs[d]||(devs[d]={dev:d,nom:'',id:'',jours:{},essai:'',activ:'',sts:[]});
-    if(n)D.nom=n;if(i)D.id=i;
-    if(v==='essai'&&(!D.essai||j<D.essai))D.essai=j;
-    if(v==='activation'&&(!D.activ||j<D.activ))D.activ=j;
-    if(v==='visite'){const J=D.jours[j]||(D.jours[j]={h:h||'',st:''});if(h&&(!J.h||h<J.h))J.h=h;if(s){J.st=s;D.sts.push([j,h,s])}}
-  });
-  /* Statut d'un jour sans statut envoyé (anciennes versions) : déduit des événements essai / activation */
-  Object.values(devs).forEach(D=>{Object.entries(D.jours).forEach(([j,J])=>{if(!J.st)J.st=D.activ&&D.activ<=j?'active':D.essai&&D.essai<=j?'essai':'inconnu'})});
-  return devs}
-function stClient(D){if(!D.id)return null;const x=history_().filter(y=>y.app==='scoreup'&&y.id===D.id&&y.client).sort((a,b)=>b.at-a.at)[0];return x?x.client:null}
-function stName(D){const nn=stNoms()[D.dev];return nn||stClient(D)||D.nom||('Appareil '+D.dev.slice(-4).toUpperCase())}
-function stDetail(){
-  const[a,b]=stRange(),app=STF.app,col=(ST_APPS.find(x=>x[0]===app)||[,,'#6f8cff'])[2],devs=stDevices(app),qq=(STF.q||'').trim().toLowerCase();
-  const one=a===b;
-  let list=Object.values(devs).map(D=>{const js=Object.keys(D.jours).filter(j=>j>=a&&j<=b).sort();if(!js.length)return null;const lj=js[js.length-1];
-    return{D,js,last:lj,st:D.jours[lj].st,h:one?D.jours[lj].h:'',name:stName(D)}}).filter(Boolean);
-  const byStAll={};list.forEach(x=>byStAll[x.st]=(byStAll[x.st]||0)+1);
-  if(STF.st.length)list=list.filter(x=>STF.st.includes(x.st));
-  if(qq)list=list.filter(x=>(x.name+' '+(x.D.nom||'')+' '+(stClient(x.D)||'')).toLowerCase().includes(qq));
-  list.sort((x,y)=>one?(y.h||'').localeCompare(x.h||''):(y.last.localeCompare(x.last)||y.js.length-x.js.length));
-  const per=[['auj','Aujourd\'hui'],['hier','Hier'],['7','7 jours'],['30','30 jours'],['tout','Tout'],['perso','Dates…']];
-  let h='<div class="card" style="border-left:4px solid '+col+'"><div class="row"><b>Activité des appareils</b><span class="tag">'+IC_FILTER+'</span></div>';
-  h+='<div class="chips" style="margin-top:10px">'+ST_APPS.map(([k,n,c])=>'<button class="chip '+(k===app?'on':'')+'" style="--c:'+c+'" data-act="stF" data-f="app" data-v="'+k+'"><i></i>'+n+'</button>').join('')+'</div>';
-  h+='<label>Période</label><div class="chips" style="margin-top:0">'+per.map(([k,l])=>'<button class="chip '+(STF.per===k?'on':'')+'" style="--c:'+col+'" data-act="stF" data-f="per" data-v="'+k+'">'+(k==='perso'?IC_CAL:'')+l+'</button>').join('')+'</div>';
-  if(STF.per==='perso')h+='<div class="row" style="margin-top:8px"><div style="flex:1"><label style="margin-top:0">Du</label><input type="date" id="stDu" value="'+esc(STF.du||dayStr(Date.now()))+'"></div><div style="flex:1"><label style="margin-top:0">Au</label><input type="date" id="stAu" value="'+esc(STF.au||STF.du||dayStr(Date.now()))+'"></div></div><p class="muted small">Même date dans les deux cases = un seul jour.</p>';
-  h+='<label>Statut</label><div class="chips" style="margin-top:0"><button class="chip '+(!STF.st.length?'on':'')+'" style="--c:'+col+'" data-act="stF" data-f="st" data-v="">Tous<small>'+Object.values(byStAll).reduce((s,n)=>s+n,0)+'</small></button>'+ST_ORDER.filter(k=>byStAll[k]||STF.st.includes(k)||['essai','examens','vie','expire'].includes(k)).map(k=>'<button class="chip '+(STF.st.includes(k)?'on':'')+'" style="--c:'+ST_COL[k]+'" data-act="stF" data-f="st" data-v="'+k+'"><i></i>'+ST_LAB[k]+'<small>'+(byStAll[k]||0)+'</small></button>').join('')+'</div>';
-  h+='<input id="stQ" placeholder="Chercher un appareil ou un client" value="'+esc(STF.q||'')+'" style="margin-top:12px" autocomplete="off">';
-  /* Barres par jour, touchables pour choisir un jour */
-  if(!one&&STF.per!=='tout'){const days=[];for(let t=Date.parse(a+'T12:00:00Z');dayStr(t)<=b&&days.length<62;t+=864e5)days.push(dayStr(t));
-    if(days.length>1&&days.length<=62){const cnt=days.map(j=>Object.values(devs).filter(D=>D.jours[j]&&(!STF.st.length||STF.st.includes(D.jours[j].st))).length),mx=Math.max(1,...cnt);
-      h+='<div style="display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:14px">'+days.map((j,k)=>'<button data-act="stDay" data-j="'+j+'" title="'+dayFr(j)+' : '+cnt[k]+'" style="flex:1;display:block;border-radius:3px 3px 0 0;background:'+col+';opacity:'+(cnt[k]?1:.25)+';height:'+Math.max(4,Math.round(cnt[k]/mx*64))+'px"></button>').join('')+'</div><div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>'+dayFr(days[0])+'</span><span>'+dayFr(days[days.length-1])+'</span></div><p class="muted small" style="margin:4px 0 0">Touchez une barre pour voir ce jour-là.</p>'}}
-  h+='</div>';
-  /* Résumé + liste */
-  const titre=one?dayFrLong(a):STF.per==='tout'?'Depuis le début':'Du '+dayFr(a)+' au '+dayFr(b);
-  h+='<div class="card list"><div class="item" style="border-top:0"><span><b>'+esc(titre)+'</b><small>'+list.length+' appareil(s)'+(STF.st.length?' · '+STF.st.map(k=>ST_LAB[k]).join(', '):'')+'</small></span></div>';
-  if(!list.length)h+='<div class="item"><span><small>Aucun appareil pour ces filtres.</small></span></div>';
-  list.slice(0,300).forEach(x=>{const cl=stClient(x.D);
-    h+='<button class="item" data-act="stDev" data-d="'+esc(x.D.dev)+'" style="--app:'+col+'">'+IC_PHONE+'<span style="flex:1;min-width:0"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.name)+'</b><small>'+esc([x.D.nom&&x.D.nom!==x.name?x.D.nom:'',cl&&cl!==x.name?'Client : '+cl:'',one?(x.h?'Première ouverture vers '+x.h:''):x.js.length+' jour(s) actif(s) · dernier : '+dayFr(x.last)].filter(Boolean).join(' · '))+'</small></span><span class="tag" style="color:'+ST_COL[x.st]+';border-color:'+ST_COL[x.st]+'">'+ST_LAB[x.st]+'</span>'+IC_NEXT+'</button>'});
-  if(list.length>300)h+='<div class="item"><span><small>Les 300 premiers sont affichés : affinez les filtres.</small></span></div>';
-  h+='</div>';
-  return h}
-function stDevSheet(dev){const devs=stDevices(STF.app),D=devs[dev];if(!D)return;const js=Object.keys(D.jours).sort().reverse(),cl=stClient(D),nn=stNoms()[dev]||'';
-  const chg=[];let prev='';js.slice().reverse().forEach(j=>{const s=D.jours[j].st;if(s!==prev){chg.push([j,s]);prev=s}});
-  let h='<div class="row"><b>'+esc(stName(D))+'</b><button class="btn sm" data-act="closeSheet">Fermer</button></div>';
-  h+='<div class="card list" style="margin-top:10px">'+
-    '<div class="item" style="border-top:0">'+IC_PHONE+'<span><b>'+esc(D.nom||'Modèle non transmis')+'</b><small>Modèle du téléphone'+(D.nom?'':' (l\'appli n\'était pas encore à jour)')+'</small></span></div>'+
-    (cl?'<div class="item">'+IC_USER+'<span><b>'+esc(cl)+'</b><small>Client relié par son code d\'activation</small></span></div>':'')+
-    (D.id?'<div class="item">'+SV('<path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>',20)+'<span><b class="mono" style="font-size:12px">'+esc(APPS.scoreup.show(D.id))+'</b><small>Identifiant d\'activation</small></span></div>':'')+
-    '<div class="item">'+IC_CAL+'<span><b>'+js.length+' jour(s) actif(s)</b><small>Premier : '+(js.length?dayFr(js[js.length-1]):'—')+' · dernier : '+(js.length?dayFr(js[0]):'—')+(D.essai?' · essai commencé le '+dayFr(D.essai):'')+(D.activ?' · activé le '+dayFr(D.activ):'')+'</small></span></div></div>';
-  h+='<form data-form="stNom"><input type="hidden" name="d" value="'+esc(dev)+'"><label>Surnom de l\'appareil (visible seulement ici)</label><div class="row"><input name="n" maxlength="40" value="'+esc(nn)+'" placeholder="'+esc(cl||D.nom||'Ex : Tecno de Awa')+'"><button class="btn pri" style="flex:none">Enregistrer</button></div></form>';
-  h+='<div class="group-title">Évolution du statut</div><div class="card list">'+chg.reverse().map(([j,s])=>'<div class="item"><span class="tag" style="color:'+ST_COL[s]+';border-color:'+ST_COL[s]+'">'+ST_LAB[s]+'</span><span><small>depuis le '+dayFr(j)+'</small></span></div>').join('')+'</div>';
-  h+='<div class="group-title">Jours d\'ouverture</div><div class="card list">'+js.slice(0,90).map(j=>'<div class="item"><span style="flex:1"><b>'+dayFr(j)+'</b><small>'+(D.jours[j].h?'Première ouverture vers '+D.jours[j].h:'')+'</small></span><span class="tag" style="color:'+ST_COL[D.jours[j].st]+';border-color:'+ST_COL[D.jours[j].st]+'">'+ST_LAB[D.jours[j].st]+'</span></div>').join('')+(js.length>90?'<div class="item"><small>… et '+(js.length-90)+' jour(s) plus anciens</small></div>':'')+'</div>';
-  openSheet(h)}
-function statsBody(){
-  const c=stCfg(),d=stLast();
-  let h='';
-  if(!c.url||!c.cle){
-    h+='<div class="card"><b>Mise en place (une seule fois, environ 5 minutes, sur ordinateur de préférence)</b><ol class="small" style="padding-left:18px;line-height:1.6">'+
-      '<li>Dans le navigateur (pas l\'appli Sheets), ouvre <b>script.google.com</b> et touche <b>Nouveau projet</b>. La feuille Google sera créée toute seule.</li>'+
-      '<li>Efface le code affiché, puis colle le code copié avec le bouton ci-dessous. Enregistre (icône disquette).</li>'+
-      '<li>En haut, choisis la fonction <b>installer</b> puis <b>Exécuter</b>. Google demande l\'autorisation : choisis ton compte, « Paramètres avancés », puis « Accéder au projet » et « Autoriser » (c\'est ton propre script).</li>'+
-      '<li>En bas, le journal affiche <b>Votre clé de lecture</b> : copie-la.</li>'+
-      '<li><b>Déployer › Nouveau déploiement</b> › type « Application Web ». Exécuter en tant que : <b>Moi</b>. Qui a accès : <b>Tout le monde</b>. Déployer, puis copie l\'<b>URL de l\'application Web</b> (elle finit par /exec).</li>'+
-      '<li>Colle l\'URL et la clé ci-dessous, puis envoie l\'URL à Claude pour qu\'il la branche dans les applis.</li></ol>'+
-      '<button class="btn block" data-act="statsCopy">Copier le code du script</button></div>';
-  }
-  const cfgForm='<form class="card" data-form="statsCfg"><b>Connexion à ta feuille</b><label>URL de l\'application Web (…/exec)</label><input name="url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><label>Clé de lecture</label><input name="cle" value="'+esc(c.cle||'')+'" autocomplete="off"><button class="btn gold block" style="margin-top:12px">Enregistrer et actualiser</button><p class="muted small">La clé reste sur ce téléphone. Sans elle, personne ne peut lire tes chiffres.</p></form>';
-  if(!c.url||!c.cle)h+=cfgForm;
-  if(c.url&&c.cle)h+='<button class="btn block" data-act="statsLoad"'+(STATS_BUSY?' disabled':'')+'>'+ICO_CHART+(STATS_BUSY?' Chargement…':' Actualiser les chiffres')+'</button>';
-  if(STATS_ERR)h+='<div class="card" style="border-color:var(--danger)"><b>Impossible de lire les chiffres</b><p class="muted small">'+esc(STATS_ERR)+'</p></div>';
-  if(d&&d.ok&&!(d.ver>=2))h+='<div class="card warn"><b>Une dernière mise à jour du script Google</b><p class="muted small">Pour voir chaque appareil, son modèle et son statut jour par jour, le script doit passer à la version 2. C\'est la dernière fois : ensuite, toutes les améliorations se feront ici, sans retoucher Google.</p><ol class="small" style="padding-left:18px;line-height:1.6"><li>Touchez « Copier le nouveau script » ci-dessous.</li><li>Sur <b>script.google.com</b>, ouvrez votre projet des statistiques, sélectionnez tout le code, collez, puis enregistrez (icône disquette).</li><li><b>Déployer › Gérer les déploiements</b>, touchez le crayon, choisissez <b>Version : Nouvelle version</b>, puis <b>Déployer</b>.</li><li>Revenez ici et touchez « Actualiser les chiffres ». L\'URL et la clé ne changent pas.</li></ol><button class="btn block" data-act="statsCopy">Copier le nouveau script</button></div>';
-  if(d&&d.ok&&d.ver>=2&&!ST_RAW&&!STATS_BUSY)h+='<p class="muted small">Touchez « Actualiser les chiffres » pour charger le détail par appareil.</p>';
-  if(d&&d.ok&&ST_RAW)h+=stDetail();
-  if(d&&d.ok){
-    const t=d.total||{};
-    h+='<div class="card"><b>Toutes les applis</b><div class="stats"><div><b>'+(t.aujourdhui||0)+'</b><small>aujourd\'hui</small></div><div><b>'+(t.sept||0)+'</b><small>7 jours</small></div><div><b>'+(t.trente||0)+'</b><small>30 jours</small></div></div><p class="muted small" style="margin-top:10px">'+(t.appareils||0)+' téléphone(s) différent(s) depuis le début. Mis à jour le '+new Date(d.maj).toLocaleString('fr-FR')+'.</p></div>';
-    ST_APPS.forEach(([k,n,col])=>{const a=(d.applis||{})[k];if(!a)return;
-      const conv=a.essais?Math.round(a.activations/a.essais*100):0;
-      h+='<div class="card" style="border-left:4px solid '+col+'"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+n+'</b><span class="tag">'+a.appareils+' appareil(s)</span></div>'+
-        '<div class="stats"><div><b style="color:'+col+'">'+a.aujourdhui+'</b><small>aujourd\'hui</small></div><div><b style="color:'+col+'">'+a.sept+'</b><small>7 jours</small></div><div><b style="color:'+col+'">'+a.trente+'</b><small>30 jours</small></div></div>'+
-        '<div class="stats"><div><b style="color:'+col+'">'+a.essais+'</b><small>essais</small></div><div><b style="color:'+col+'">'+a.activations+'</b><small>activations</small></div><div><b style="color:'+col+'">'+conv+' %</b><small>essai → achat</small></div></div>'+
-        stBars(a.parJour||[],col)+'</div>'});
-    h+='<p class="muted small">Chaque chiffre compte des téléphones différents (un identifiant tiré au hasard, sans nom ni numéro). Ne sont pas comptés : les téléphones qui bloquent les pisteurs, et ceux qui restent hors ligne (leurs signaux partent à la prochaine connexion). Un navigateur vidé compte comme un nouveau téléphone.</p>';
-  } else if(c.url&&c.cle&&!STATS_ERR) h+='<p class="muted small">Touche « Actualiser les chiffres ».</p>';
-  if(c.url&&c.cle)h+='<details class="more"><summary>Connexion à la feuille Google</summary>'+cfgForm+'</details>';
-  return h;
-}
-async function statsLoad(){
-  const c=stCfg();if(!c.url||!c.cle)return;STATS_BUSY=true;STATS_ERR='';render();
-  toast('Chargement des chiffres…');
-  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);const r=await fetch(c.url+(c.url.includes('?')?'&':'?')+'cle='+encodeURIComponent(c.cle)+'&jours=400&_='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(tm);const d=await r.json();
-    if(!d.ok)STATS_ERR=d.erreur==='cle'?'Clé de lecture incorrecte : recopie-la depuis le journal du script (fonction installer).':'Réponse inattendue du script.';
-    else{ST_RAW=Array.isArray(d.brut)?d.brut:null;delete d.brut;lsSet(STD,JSON.stringify(d));toast('Chiffres à jour')}
-  }catch(e){STATS_ERR='Pas de réponse du script. Vérifie la connexion, l\'URL (elle finit par /exec) et que le déploiement est ouvert à « Tout le monde ».'}
-  STATS_BUSY=false;render();
-}
-const ACT={
-  view:b=>{VIEW=b.dataset.k;lsSet('ta_view',VIEW);STATS_ERR='';render();window.scrollTo(0,0);if(VIEW==='stats'){const c=stCfg(),d=stLast();if(c.url&&c.cle&&(!d||!ST_RAW||Date.now()-new Date(d.maj)>5*60000))statsLoad()}},
-  stats:()=>ACT.view({dataset:{k:'stats'}}),
-  statsLoad:()=>statsLoad(),
-  stF:t=>{const f=t.dataset.f,v=t.dataset.v;if(f==='st'){STF.st=!v?[]:STF.st.includes(v)?STF.st.filter(x=>x!==v):STF.st.concat(v)}else{STF[f]=v;if(f==='per'&&v==='perso'&&!STF.du){STF.du=STF.au=dayStr(Date.now())}}stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)},
-  stDay:t=>{STF.per='perso';STF.du=STF.au=t.dataset.j;stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)},
-  stDev:t=>stDevSheet(t.dataset.d),
-  statsCopy:async()=>{try{const t=await (await fetch('stats/apps-script.gs',{cache:'no-store'})).text();await navigator.clipboard.writeText(t);toast('Code du script copié')}catch(e){toast('Copie impossible : ouvre thousandlabs.github.io/Thousand-Admin/stats/apps-script.gs')}},
-  tab:t=>{cur=t.dataset.k;lsSet(AKEY,cur);q='';render()},
-  space:()=>{SPACE=SPACE==='games'?'labs':'games';lsSet(SKEY,SPACE);cur=spaceApps()[0];lsSet(AKEY,cur);q='';last=null;render();window.scrollTo(0,0);toast(SPACE==='games'?'🎮 Espace Thousand Games':'Espace Thousand Admin')},
-  logout:()=>{KEYS=null;PASS=null;last=null;render()},
-  copy:t=>copyText(t.dataset.t),
-  newKey:async()=>{const A=APPS[cur];if(KEYS[cur]&&!confirm('Remplacer la clé '+A.name+' ? Les codes faits avec l\'ancienne clé cesseront de marcher quand '+A.name+' sera mise à jour.'))return;
-    try{const k=await newKey();KEYS[cur]=k;await saveKeys();render();toast('✅ Nouvelle clé '+A.name+' créée sur ce téléphone')}catch(e){toast('❌ Création impossible sur ce navigateur')}},
-  copyPub:()=>{const m=pubMsg();if(m==='THOUSAND-PUB {}'){toast('Aucune nouvelle clé pour l\'instant');return}copyText(m)},
-  regen:async t=>{const h=history_(),x=h.find(y=>String(y.at)===t.dataset.at);if(!x||!KEYS[x.app])return;
-    const code=x.exp?await signExam(x.app,x.id,x.exp):await sign(x.app,x.id),now=Date.now();h.unshift({at:now,app:x.app,id:x.id,code,client:x.client,phone:x.phone,exp:x.exp,note:(x.note?x.note+' · ':'')+'nouveau code'});saveHistory(h);
-    cur=x.app;lsSet(AKEY,cur);last={app:x.app,client:x.client,phone:x.phone,items:[{id:x.id,code,dup:0}],exp:x.exp||'',warn:''};render();window.scrollTo(0,0);toast('🔄 Nouveau code prêt : envoie-le au client')},
-  edit:t=>{const x=history_().find(y=>String(y.at)===t.dataset.at);if(!x)return;const A=APPS[x.app]||APPS[cur];
-    openSheet('<div class="row"><b>✍️ Modifier les infos</b><button class="btn sm" data-act="closeSheet">✕</button></div><p class="muted small cm">'+esc(A.name)+' · '+esc(showId(x.app,x.id))+' · '+new Date(x.at).toLocaleDateString('fr-FR')+'<br>Le code ne change pas : seules les infos de l\'historique sont modifiées.</p><form data-form="editRec"><input type="hidden" name="at" value="'+x.at+'"><label>Nom du client</label><input name="client" maxlength="40" placeholder="Ex : Awa Diop" value="'+esc(x.client||'')+'"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67" value="'+esc(x.phone||'')+'"><label>Note (pack, prix…)</label><input name="note" maxlength="120" placeholder="Ex : pack 5, payé Wave" value="'+esc(x.note||'')+'"><button class="btn pri block">Enregistrer</button></form>');
-    const i=document.querySelector('form[data-form=editRec] [name=client]');if(i)setTimeout(()=>i.focus(),50)},
-  closeSheet:()=>closeSheet(),
-  scanId:()=>{const A=APPS[cur];openSheet('<div class="row"><b>📷 Scanner l\'identifiant</b><button class="btn sm" data-act="closeSheet">✕</button></div><p class="muted small cm">'+A.hint+'</p><div class="scanbox"><video id="scanV"></video><i></i></div><p id="scanS" class="small cm">Ouverture de la caméra…</p>');
-    startScan($('#scanV'),$('#scanS'),t=>{t=String(t).trim();let id=null;for(const [k,a] of Object.entries(APPS)){if(t.startsWith(a.qid)){if(k!==cur){$('#scanS').textContent='⚠️ Ce QR est pour '+a.name+', pas '+A.name;return}id=A.norm(t.slice(a.qid.length))}}
-      if(!id)id=A.norm(t);if(id){closeSheet();const i=document.querySelector('form[data-form=gen] [name=id]');if(i){const sv=showId(cur,id);if(!i.value.includes(sv))i.value=(i.value.trim()?i.value.trim()+'\n':'')+sv;liveIds()}try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}toast('Identifiant scanné ✅')}})},
-  showCodeQR:t=>{if(!last)return;const A=APPS[cur],it=last.items[+t.dataset.i||0];if(!it)return;openSheet('<div class="row"><b>🔳 Code de '+esc(last.items.length>1?showId(cur,it.id):(last.client||showId(cur,it.id)))+'</b><button class="btn sm" data-act="closeSheet">✕</button></div><p class="muted small cm">'+A.scanHint+' L\'appli s\'active toute seule.</p><div id="qrBox"></div>');$('#qrBox').appendChild(QR.canvas(A.qcode+it.code,640,'M'))},
-  copyMsg:()=>{if(last)copyText(waText())},
-  sendWa:()=>{if(!last)return;const txt=waText();
-    window.open(last.phone?'https://wa.me/'+waPhone(last.phone)+'?text='+encodeURIComponent(txt):'https://wa.me/?text='+encodeURIComponent(txt),'_blank')},
-  del:t=>{if(!confirm('Retirer ce code de l\'historique ? (Il reste valable sur le téléphone du client.)'))return;saveHistory(history_().filter(x=>String(x.at)!==t.dataset.at));render()},
-  csv:()=>{const h=history_();const rows=[['Date','Appli','Client','WhatsApp','Identifiant','Note','Code']].concat(h.map(x=>[new Date(x.at).toLocaleString('fr-FR'),APPS[x.app]?APPS[x.app].name:x.app,x.client,x.phone,showId(x.app,x.id),x.note,x.code]));
-    const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='thousand-codes-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)},
-  backupVault:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'thousand-admin-vault',at:Date.now(),vault:localVault()})],{type:'application/json'}));a.download='thousand-admin-cles-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);lsSet(BKEY,String(Date.now()));render();toast('Sauvegarde téléchargée 💾 : garde-la à deux endroits hors du téléphone (WhatsApp à toi-même + clé USB ou ordinateur)')}
+const FORMS={
+  setup:async fd=>{const a=String(fd.get('p1')),b=String(fd.get('p2'));if(a!==b)return toast('Les deux mots de passe sont différents','ko');if(a.length<10)return toast('10 caractères minimum','ko');
+    if(!confirm('Créer un coffre vide ? Sans votre sauvegarde, les codes déjà donnés ne pourront plus être recréés.'))return;
+    KEYS={};PASS=a;lsSet(VKEY,JSON.stringify(await sealVault(KEYS,PASS)));render();toast('Coffre créé : créez maintenant vos clés','ok')},
+  login:async fd=>tryOpen(String(fd.get('p'))),
+  gen:async fd=>{const text=String(fd.get('id')||'');let app=cur,r=findIds(cur,text);
+    if(!r.ids.length){const o=otherApps(text);if(o.length===1){app=o[0];if(!KEYS[app]){cur=app;lsSet(AKEY,cur);RES=false;render();return toast('Créez d\'abord la clé '+APPS[app].name,'ko')}r=findIds(app,text)}}
+    const A=APPS[app];
+    if(!r.ids.length)return toast(r.bad.length?'Identifiant illisible : '+r.bad[0]+'. Redemandez-le.':'Aucun identifiant '+A.name+' trouvé (format '+A.idPh+')','ko');
+    const info=parseMsg(text),n=r.ids.length,client=String(fd.get('client')||'').trim()||info.name||'',phone=String(fd.get('phone')||'').trim()||info.phone||'',note=String(fd.get('note')||'').trim()||info.note||'';
+    const h=history_(),items=[],now=Date.now(),exam=app==='scoreup'&&String(fd.get('formule')||info.formule||'vie')==='exam',exp=exam?examYmd():'';
+    if(exam&&n>1)return toast('L\'offre Examens est pour 1 personne : créez un code par message','ko');
+    for(let i=0;i<n;i++){const id=r.ids[i],code=exam?await signExam(app,id,exp):await sign(app,id),prev=h.find(x=>x.app===app&&x.id===id);items.push({id,code,dup:prev?prev.at:0});
+      h.unshift({at:now+i,app,id,code,client,phone,exp:exp||undefined,note:(exam?'Examens jusqu\'au '+ymdFr(exp)+(note?' · ':''):'')+note+(n>1?(note?' · ':'')+(i+1)+'/'+n:'')})}
+    if(!saveHistory(h))return;
+    const warn=[];if(info.pack&&info.pack!==n)warn.push('Pack de '+info.pack+' annoncé, '+pl(n,'identifiant trouvé','identifiants trouvés')+'.');
+    if(r.bad.length)warn.push('Illisible, à redemander : '+r.bad.join(', ')+'.');
+    const pd=digits(phone),old=pd?h.filter(y=>y.app===app&&digits(y.phone)===pd&&y.at<now):[];
+    if(old.length)warn.push('Ce numéro a déjà reçu '+pl(old.length,'code')+' '+A.name+' (dernier le '+dFr(old[0].at)+'). S\'il change de téléphone, demandez-lui plutôt « Transférer ma licence ».');
+    r.ids.forEach(id=>{const tr=h.find(y=>y.app===app&&y.xferFrom===id);if(tr)warn.push('L\'identifiant '+showId(app,id)+' a déjà été transféré le '+dFr(tr.at)+' : cet ancien téléphone ne devrait plus être activé.')});
+    if(info.upgrade&&!exam&&!r.ids.some(id=>h.some(y=>y.app===app&&y.id===id&&y.exp&&y.at<now)))warn.push('Passage à vie à 3 000 F annoncé, mais aucune offre Examens trouvée pour cet identifiant : vérifiez avant d\'accepter.');
+    cur=app;lsSet(AKEY,cur);last={app,client,phone,items,exp,warn:warn.join(' ')};RES=true;render();scrollTo(0,0);toast(n>1?n+' codes créés':'Code créé','ok')},
+  xfer:async fd=>{const out=$('#xferRes'),bad=m=>{if(out)out.innerHTML='<span class="bad">'+esc(m)+'</span>';toast(m,'ko')};
+    const x=parseXfer(String(fd.get('msg')||'')),app=x.app||cur;if(!XFER_APPS.includes(app))return bad('Application non reconnue dans le message');
+    const A=APPS[app];if(!KEYS[app])return bad('Créez d\'abord la clé '+A.name);
+    const old=A.norm(x.oldRaw)||(findIds(app,x.oldRaw,true).ids[0]||null);
+    if(!old)return bad('Ancien identifiant introuvable dans le message');if(!x.code)return bad('Code de transfert introuvable dans le message');if(!x.sig)return bad('Preuve de licence introuvable dans le message');
+    if(!(await licOk(app,old,x.sig)))return bad('Preuve de licence invalide : ce téléphone n\'avait pas de licence '+A.name+' authentique');
+    if((await xferCode(app,old,x.sig))!==x.code)return bad('Code de transfert incorrect : le transfert n\'a pas été fait dans l\'application');
+    const h=history_(),done=h.find(y=>y.app===app&&y.xferFrom===old);if(done)return bad('Licence déjà transférée le '+dFr(done.at)+' vers '+showId(app,done.id)+' : refusez ce nouveau transfert');
+    const nids=findIds(app,x.rest+'\n'+String(fd.get('nid')||''),true).ids.filter(i=>i!==old);
+    if(!nids.length)return bad('Nouvel identifiant manquant : demandez celui du nouveau téléphone');if(nids.length>1)return bad('Plusieurs nouveaux identifiants trouvés : un transfert ne vaut que pour un téléphone');
+    const nid=nids[0],src=h.find(y=>y.app===app&&y.id===old)||{},n=xferCount(h,app,old),now=Date.now(),code=await sign(app,nid);
+    h.unshift({at:now,app,id:nid,code,client:src.client||'',phone:src.phone||'',note:'transfert depuis '+showId(app,old)+(n?' · '+(n+1)+'e transfert':''),xferFrom:old});if(!saveHistory(h))return;
+    const warn=[];if(n)warn.push('Ce client a déjà transféré sa licence '+n+' fois avant celle-ci.');if(!src.at)warn.push('L\'ancien identifiant n\'est pas dans votre historique (la preuve est valable quand même) : vérifiez qui est ce client.');
+    cur=app;lsSet(AKEY,cur);last={app,client:src.client||'',phone:src.phone||'',items:[{id:nid,code,dup:0}],warn:warn.join(' '),xfer:1};RES=true;render();scrollTo(0,0);toast('Transfert vérifié : nouveau code prêt','ok')},
+  check:async fd=>{const id=APPS[cur].norm(fd.get('id')),r=$('#checkRes'),say=(ok,m)=>r.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+esc(m)+'</span>';if(!id)return say(0,'Identifiant invalide');
+    const c=String(fd.get('code')).replace(/\s+/g,'').replace(/^[A-Z]+CODE:/,''),ex=cur==='scoreup'?parseExam(c):null;
+    if(ex){const ok=await verify(cur,id+'|E|'+ex.ymd,ex.sig);return say(ok,ok?'Code Examens valable pour cet appareil, jusqu\'au '+ymdFr(ex.ymd):'Ce code ne correspond pas à cet appareil')}
+    if(await verify(cur,id,c))return say(1,'Code valable pour cet appareil');const ok=await licOk(cur,id,c);say(ok,ok?'Ancien code de l\'équipe : toujours valable sur cet appareil':'Ce code ne correspond pas à cet appareil')},
+  editRec:fd=>{const at=String(fd.get('at')),h=history_(),x=h.find(y=>String(y.at)===at);if(!x){closeSheet();return toast('Code introuvable','ko')}
+    const oc=x.client||'',op=x.phone||'',client=String(fd.get('client')||'').trim(),phone=String(fd.get('phone')||'').trim();x.client=client;x.phone=phone;x.note=String(fd.get('note')||'').trim();
+    h.forEach(y=>{if(y!==x&&y.app===x.app&&y.id===x.id){if(client&&!y.client)y.client=client;if(phone&&!y.phone)y.phone=phone}});if(!saveHistory(h))return;
+    if(last&&last.app===x.app&&last.items.some(it=>it.id===x.id)&&(last.client===oc||!last.client)&&(last.phone===op||!last.phone)){last.client=client;last.phone=phone}
+    render();const p=people().find(p=>p.items.some(y=>y.at===x.at));if(p)clientSheet(p.k);else closeSheet();toast('Infos enregistrées','ok')},
+  devNom:fd=>{const d=String(fd.get('d')),put=(K,o,v)=>{if(v)o[d]=v;else delete o[d];lsSet(K,JSON.stringify(o))};put(STN_K,stNoms(),String(fd.get('n')||'').trim());put(STT_K,stTels(),String(fd.get('t')||'').trim());closeSheet();render();pushNative();toast('Enregistré','ok')},
+  cfg:fd=>{const url=String(fd.get('url')||'').trim(),cle=String(fd.get('cle')||'').replace(/\s+/g,'');if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('L\'adresse doit commencer par https://script.google.com/','ko');
+    lsSet(STK,JSON.stringify({url,cle}));ST={rows:[],n:0,ver:0,maj:0};DEVS=null;closeSheet();render();pushNative();statsLoad(true)},
+  chpass:async fd=>{const o=String(fd.get('o')),p=String(fd.get('p'));if(o!==PASS)return toast('Mot de passe actuel incorrect','ko');if(p.length<10)return toast('10 caractères minimum','ko');PASS=p;await saveKeys();if(NAT&&NAT.bioState()==='on')NAT.bioOff();closeSheet();render();toast('Mot de passe changé : refaites une sauvegarde'+(NAT?' et réactivez l\'empreinte':''),'ok')},
+  impPass:async fd=>{if(!IMP)return;let k,d=null;try{k=await openVault(IMP.vault,String(fd.get('p')));if(IMP.data)d=await openVault(IMP.data,String(fd.get('p')))}catch(e){return toast('Mot de passe de la sauvegarde incorrect','ko')}
+    let nk=0;Object.keys(APPS).forEach(a=>{if(k[a]&&!KEYS[a]){KEYS[a]=k[a];nk++}});if(nk)await saveKeys();const n=d?mergeData(d):0;IMP=null;closeSheet();render();statsLoad();toast('Repris : '+pl(n,'code')+', '+pl(nk,'clé'),'ok')}
 };
+let IMP=null;
+async function tryOpen(p){try{KEYS=await openVault(localVault(),p);PASS=p}catch(e){KEYS=null;toast('Mot de passe incorrect','ko');return false}await afterOpen();return true}
+
+const ACT={
+  view:b=>{if(b.dataset.k==='codes')RES=false;go(b.dataset.k)},vue:b=>{STF.vue=b.dataset.v;saveF();go('stats')},
+  statsLoad:()=>{if(!stCfg().url)return ACT.cfg();statsLoad(true)},
+  stF:b=>{STF[b.dataset.f]=b.dataset.v;STF.st='';STF.max=60;if(STF.per==='perso'&&!STF.du)STF.du=STF.au=dayStr(Date.now());saveF();keep(render)},stS:b=>{STF.st=b.dataset.v;keep(render)},stMore:()=>{STF.max+=100;keep(render)},
+  bar:b=>{const p=b.parentNode;p.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');p.nextElementSibling.querySelector('[data-cap]').textContent=b.dataset.t},
+  dev:b=>devSheet(b.dataset.k),client:b=>clientSheet(b.dataset.k),recGo:b=>{const p=people().find(p=>p.items.some(x=>String(x.at)===b.dataset.k));if(p)clientSheet(p.k)},
+  relWa:b=>{const r=relances().find(x=>x.k===b.dataset.k);if(r)openWa(r.tel,relMsg(r))},relOk:b=>{const d=lsJ(RLD_K,{});d[b.dataset.k]=Date.now();lsSet(RLD_K,JSON.stringify(d));pushNative();keep(render);toast('Relance retirée de la liste','ok')},relReset:()=>{lsSet(RLD_K,'{}');render()},
+  tab:b=>{const i=$('#idIn');DRAFT=i?i.value:'';cur=b.dataset.k;lsSet(AKEY,cur);RES=false;keep(render);DRAFT='';liveIds()},
+  cfApp:b=>{CF.app=b.dataset.k;CF.max=60;keep(render)},cfMore:()=>{CF.max+=100;keep(render)},
+  waTo:b=>openWa(b.dataset.t,''),callTo:b=>openUrl('tel:+'+waPhone(b.dataset.t)),
+  resend:b=>{const x=history_().find(y=>String(y.at)===b.dataset.at);if(x)openWa(x.phone,waText({app:x.app,client:x.client,items:[{id:x.id,code:x.code}],exp:x.exp,xfer:x.xferFrom?1:0}))},
+  space:()=>{SPACE=SPACE==='games'?'labs':'games';lsSet(SKEY,SPACE);cur=spaceApps()[0];lsSet(AKEY,cur);CF={q:'',app:'',max:60};last=null;RES=false;go('accueil')},
+  logout:()=>{KEYS=null;PASS=null;last=null;RES=false;closeSheet();render()},
+  copy:b=>copyText(b.dataset.t),theme:b=>{lsSet(THEME,b.dataset.k);keep(render)},lien:b=>openUrl(b.dataset.t),
+  newKey:async()=>{const A=APPS[cur];if(KEYS[cur]&&!confirm('Remplacer la clé '+A.name+' ? Les codes faits avec l\'ancienne clé cesseront de marcher quand '+A.name+' sera mise à jour.'))return;
+    try{KEYS[cur]=await newKey();await saveKeys();render();toast('Clé '+A.name+' créée','ok')}catch(e){toast('Création impossible sur cet appareil','ko')}},
+  copyPub:()=>{const m=pubMsg();if(m==='THOUSAND-PUB {}')return toast('Aucune nouvelle clé pour l\'instant');copyText(m,'Clés publiques copiées')},
+  keys:()=>openSheet('État des clés','<div class="card list">'+Object.keys(APPS).map(k=>{const s=keyState(k);return '<div class="row-b"><span class="dot" style="--c:'+APPS[k].color+';margin:0"></span><span class="g"><b>'+APPS[k].name+'</b><small>'+({ok:'Installée dans l\'application',pending:'Créée, application pas encore à jour',none:'Pas encore créée',retired:'Ancienne clé, à remplacer'})[s]+'</small></span>'+I(s==='ok'?'check':'alert')+'</div>'}).join('')+'</div><button class="btn block" data-act="copyPub">'+I('clip')+'Copier les clés publiques</button>'),
+  regen:async b=>{const h=history_(),x=h.find(y=>String(y.at)===b.dataset.at);if(!x||!KEYS[x.app])return;if(!confirm('Refaire ce code avec la clé actuelle ?'))return;
+    const code=x.exp?await signExam(x.app,x.id,x.exp):await sign(x.app,x.id);h.unshift({at:Date.now(),app:x.app,id:x.id,code,client:x.client,phone:x.phone,exp:x.exp,note:(x.note?x.note+' · ':'')+'nouveau code'});if(!saveHistory(h))return;
+    cur=x.app;lsSet(AKEY,cur);last={app:x.app,client:x.client,phone:x.phone,items:[{id:x.id,code,dup:0}],exp:x.exp||'',warn:''};closeSheet();RES=true;go('codes');toast('Nouveau code prêt','ok')},
+  edit:b=>{const x=history_().find(y=>String(y.at)===b.dataset.at);if(!x)return;
+    openSheet('Modifier les infos','<p class="muted small">'+esc(APPS[x.app].name+' · '+showId(x.app,x.id))+'<br>Le code ne change pas.</p><form data-form="editRec"><input type="hidden" name="at" value="'+x.at+'"><label class="lab" for="eC">Nom du client</label><input id="eC" name="client" maxlength="40" value="'+esc(x.client||'')+'"><label class="lab" for="eP">WhatsApp</label><input id="eP" name="phone" type="tel" inputmode="tel" maxlength="20" value="'+esc(x.phone||'')+'"><label class="lab" for="eN">Note</label><input id="eN" name="note" maxlength="120" value="'+esc(x.note||'')+'"><button class="btn pri block">Enregistrer</button></form>')},
+  del:b=>{if(!confirm('Retirer ce code de l\'historique ? Il reste valable sur le téléphone du client.'))return;saveHistory(history_().filter(x=>String(x.at)!==b.dataset.at));const k=SHEET&&SHEET.startsWith('c:')?SHEET.slice(2):'';closeSheet();render();if(k)clientSheet(k)},
+  closeSheet:()=>closeSheet(),
+  paste:async()=>{let t='';try{t=NAT?NAT.clip():await navigator.clipboard.readText()}catch(e){if(VIEW!=='codes')go('codes');const i=$('#idIn');if(i)i.focus();return toast('Appuyez longuement dans la case, puis Coller')}feed(t)},
+  scanId:()=>scan(),scanAny:()=>scan(),
+  showCodeQR:b=>{const A=APPS[last.app],it=last.items[+b.dataset.i||0];openSheet('QR du code','<p class="muted small">'+esc(A.scanHint)+'</p><div id="qrBox"></div>');$('#qrBox').appendChild(QR.canvas(A.qcode+it.code,640,'M'))},
+  copyMsg:()=>copyText(waText(),'Message copié'),sendWa:()=>openWa(last.phone,waText()),
+  csv:()=>{const c=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v)&&!/^\+?[\d ]+$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},rows=[['Date','Appli','Client','WhatsApp','Identifiant','Note','Code']].concat(history_().map(x=>[new Date(x.at).toLocaleString('fr-FR'),APPS[x.app]?APPS[x.app].name:x.app,x.client,x.phone,APPS[x.app]?showId(x.app,x.id):x.id,x.note,x.code]));
+    saveFile('thousand-codes-'+dayStr(Date.now())+'.csv','text/csv','\ufeff'+rows.map(r=>r.map(c).join(';')).join('\n'));toast(NAT?'Enregistré dans Téléchargements':'Liste exportée','ok')},
+  backup:async()=>{const r=saveFile('thousand-admin-'+dayStr(Date.now())+'.json','application/json',await backupText(),true);if(r!=='ok')return toast('La sauvegarde n\'a pas pu être enregistrée','ko');lsSet(BKEY,String(Date.now()));if(SHEET)closeSheet();keep(render);toast(NAT?'Enregistrée dans Téléchargements. Envoyez-la aussi hors du téléphone.':'Sauvegarde téléchargée : gardez-la à deux endroits','ok')},
+  import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{if(!i.files[0])return;IMP=await readPick(i.files[0]);if(IMP)openSheet('Reprendre la sauvegarde','<p class="muted small">Fichier du '+dFr(IMP.at||Date.now())+(IMP.data?'.':', ancien format : il ne contient que les clés.')+' Rien de ce qui est déjà ici ne sera effacé.</p><form data-form="impPass"><label class="lab" for="iP">Mot de passe de cette sauvegarde</label><input id="iP" type="password" name="p" required><button class="btn pri block">Reprendre</button></form>')};i.click()},
+  chpass:()=>openSheet('Changer le mot de passe','<form data-form="chpass"><label class="lab" for="cO">Mot de passe actuel</label><input id="cO" type="password" name="o" required autocomplete="current-password"><label class="lab" for="cP">Nouveau mot de passe</label><input id="cP" type="password" name="p" minlength="10" required autocomplete="new-password"><button class="btn pri block">Changer</button></form>'),
+  cfg:()=>{const c=stCfg();openSheet('Connexion aux statistiques','<form data-form="cfg"><label class="lab" for="sU">Adresse du script (finit par /exec)</label><input id="sU" name="url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><label class="lab" for="sC">Clé de lecture</label><input id="sC" name="cle" type="password" value="'+esc(c.cle||'')+'" autocomplete="off"><button class="btn pri block">Enregistrer et actualiser</button></form><p class="muted small">La clé reste sur cet appareil et dans vos sauvegardes chiffrées.'+(ST.ver?' Script version '+ST.ver+(ST.ver<3?' : il fonctionne, mais la version 3 est plus rapide et accepte d\'avance vos futures applis.':', rien à faire.'):'')+'</p>'+(ST.ver>=3?'':'<button class="btn block" data-act="statsCopy">'+I('clip')+'Copier le script version 3</button>'))},
+  statsCopy:async()=>{try{const r=await fetch('stats/apps-script.gs',{cache:'no-store'});if(!r.ok)throw 0;copyText(await r.text(),'Script copié')}catch(e){toast('Copie impossible hors ligne','ko')}},
+  guide:()=>openSheet('Mode d\'emploi',GUIDE),news:()=>openSheet('Nouveautés',NEWS),
+  bioOpen:()=>NAT.bioOpen(),bioOn:()=>NAT.bioOn(PASS),bioOff:()=>{NAT.bioOff();keep(render);toast('Empreinte désactivée','ok')},
+  secure:()=>{NAT.setSecure(!NAT.secure());keep(render)},notif:()=>{NAT.setNotif(!NAT.notifOn());pushNative();setTimeout(()=>keep(render),150)},
+  updCheck:()=>NAT.updCheck(),updGo:()=>NAT.updGo(),pwa:()=>{if(PWA){PWA.prompt();PWA=null;render()}}
+};
+const keep=f=>{const y=scrollY,cs=[...document.querySelectorAll('.chips')].map(c=>c.scrollLeft);f();document.querySelectorAll('.chips').forEach((c,i)=>{if(cs[i]!=null)c.scrollLeft=cs[i]});scrollTo(0,y)};
+function scan(){openSheet('Scanner un identifiant','<p class="muted small">Le client affiche le QR de son identifiant sur l\'écran d\'activation.</p><div class="scanbox"><video id="scanV"></video><i></i></div><p id="scanS" class="small cm">Ouverture de la caméra…</p>');
+  startScan($('#scanV'),$('#scanS'),t=>{t=String(t).trim();for(const[k,a]of Object.entries(APPS))if(t.startsWith(a.qid)){const id=a.norm(t.slice(a.qid.length));if(id){closeSheet();return feed(showId(k,id))}}
+    if(Object.keys(APPS).some(k=>findIds(k,t,true).ids.length)){closeSheet();return feed(t)}$('#scanS').textContent='Ce QR ne contient pas d\'identifiant Thousand Labs.'})}
+
+/* ---------- lien avec l'application Android ---------- */
+let UPD=null,PWA=null;
+const updTxt=()=>!UPD?'Les mises à jour sont vérifiées à chaque ouverture.':({verif:'Vérification…',ajour:'Vous avez la dernière version.',dispo:'Version '+UPD.version+' disponible.',charge:'Téléchargement : '+(UPD.p||0)+' %',installe:'Confirmez l\'installation dans la fenêtre d\'Android.',erreur:UPD.msg||'Échec de la mise à jour.'})[UPD.etat]||'';
+/* Ce dont les notifications ont besoin : l'adresse des statistiques et les dates de fin, rien d'autre */
+function pushNative(){if(!NAT||!KEYS)return;const c=stCfg();NAT.setStats(c.url||'',c.cle||'');
+  NAT.setRelances(JSON.stringify(history_().filter(x=>x.exp&&APPS[x.app]).map(x=>({k:x.app+x.id+x.exp,d:x.exp,t:(x.client||'Un client')+' : offre Examens '+APPS[x.app].name})).slice(0,200)))}
+window.taNative=(type,o)=>{
+  if(type==='partage')return takeShared();
+  if(type==='bio'){if(o.pass)return tryOpen(o.pass);if(o.actif){toast('Empreinte activée','ok');return keep(render)}if(o.msg)toast(o.msg,'ko');return}
+  if(type==='maj'){UPD=o;const s=$('#updS');if(s)s.textContent=updTxt();if(o.etat==='dispo')softRender();if(o.etat==='erreur'||o.etat==='charge'&&!(o.p%25))toast(updTxt(),o.etat==='erreur'?'ko':'')}
+  if(type==='reprise')autoStats();if(type==='rendu'&&KEYS)keep(render)};
+window.taRetour=()=>{if(SHEET){closeSheet();return true}if(KEYS&&VIEW!=='accueil'){go('accueil');return true}return false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA=e});
+
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();FORMS[f.dataset.form]&&FORMS[f.dataset.form](new FormData(f),f)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&ACT[t.dataset.act]){e.preventDefault();ACT[t.dataset.act](t)}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
-document.addEventListener('input',e=>{if(e.target.id==='idIn'||(e.target.name==='phone'&&e.target.form&&e.target.form.dataset.form==='gen')){liveIds();return}if(e.target.id==='q'){q=e.target.value;const pos=e.target.selectionStart;render();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='stDu'||t.id==='stAu'){STF[t.id==='stDu'?'du':'au']=t.value;if(t.id==='stDu'&&(!STF.au||STF.au<t.value))STF.au=t.value;stSaveF();const y=window.scrollY;render();window.scrollTo(0,y)}});
-document.addEventListener('input',e=>{if(e.target.id!=='stQ')return;STF.q=e.target.value;const pos=e.target.selectionStart,y=window.scrollY;render();window.scrollTo(0,y);const n=$('#stQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
-document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset.file||!t.files||!t.files[0])return;const txt=await t.files[0].text();t.value='';
-  if(t.dataset.file==='vault'){try{const o=JSON.parse(txt);if(o.app!=='thousand-admin-vault'||!o.vault)throw 0;lsSet(VKEY,JSON.stringify(o.vault));render();toast('✅ Clés restaurées : entre le mot de passe de cette sauvegarde')}catch(_){toast('❌ Fichier de sauvegarde invalide')}}});
-if(!(window.crypto&&crypto.subtle))document.addEventListener('DOMContentLoaded',()=>toast('⚠️ Ouvre Thousand Admin depuis son lien https'));
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SHEET)closeSheet()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='idIn'||(t.name==='phone'&&t.form&&t.form.dataset.form==='gen'))return liveIds();
+  if(t.id==='q'||t.id==='stQ'){if(t.id==='q'){CF.q=t.value;CF.max=60}else STF.q=t.value;const p=t.selectionStart,id=t.id;keep(render);const n=document.getElementById(id);n.focus();try{n.setSelectionRange(p,p)}catch(_){}}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='stDu'||t.id==='stAu'){STF[t.id==='stDu'?'du':'au']=t.value;if(t.id==='stDu'&&(!STF.au||STF.au<t.value))STF.au=t.value;saveF();return keep(render)}
+  if(t.dataset.file==='vault'&&t.files&&t.files[0]){const o=await readPick(t.files[0]);if(!o)return;lsSet(VKEY,JSON.stringify(o.vault));if(o.data)lsSet('ta_import',JSON.stringify(o.data));lsSet(BKEY,String(Date.now()));render();toast('Entrez le mot de passe de cette sauvegarde','ok')}});
+if(!NAT&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+kvGet('stats').then(s=>{if(s&&Array.isArray(s.rows)&&!ST.rows.length){ST=s;DEVS=null;softRender()}if(KEYS)autoStats()});
 render();
+if(!(window.crypto&&crypto.subtle))toast('Ouvrez Thousand Admin depuis son lien https','ko');
+if(NAT&&localVault()&&NAT.bioState()==='on')setTimeout(()=>NAT.bioOpen(),250);
 </script>
 </body>
 </html>

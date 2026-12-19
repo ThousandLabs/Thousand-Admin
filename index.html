@@ -250,7 +250,7 @@ const ICONS={alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
 
 /* ---------- mode d'emploi et nouveautés : à tenir à jour à chaque changement visible ---------- */
-const VERSION='3.0';
+const VERSION='3.1';
 const NAT=window.TAN||null; /* pont vers l'application Android (absent dans la version web) */
 const GUIDE='<div class="guide">'+
 '<h3>Créer un code</h3><ol><li>Copiez le message WhatsApp du client, puis touchez <b>Coller un message client</b> sur l\'accueil.</li><li>L\'application concernée, l\'identifiant, le numéro et le pack sont reconnus tout seuls. Vérifiez, puis touchez <b>Créer le code</b>.</li><li>Touchez <b>Envoyer sur WhatsApp</b> : le message est déjà rédigé, vous n\'avez plus qu\'à l\'envoyer.</li></ol><p>Un pack de plusieurs téléphones donne un code par identifiant, dans un seul message.</p>'+
@@ -261,7 +261,7 @@ const GUIDE='<div class="guide">'+
 '<h3>Relances</h3><p>Vous y trouvez les offres Examens et les essais gratuits qui se terminent. Un essai est anonyme : pour pouvoir écrire à la personne, ajoutez d\'abord son numéro à l\'appareil. Rien n\'est envoyé sans vous.</p>'+
 '<h3>Sauvegarde et changement de téléphone</h3><ol><li>Réglages, <b>Tout sauvegarder</b>. Le fichier est chiffré avec votre mot de passe.</li><li>Gardez-le hors du téléphone : envoyez-le-vous sur WhatsApp et copiez-le sur un ordinateur.</li><li>Sur le nouvel appareil, touchez <b>Choisir ma sauvegarde</b>, puis entrez le même mot de passe.</li></ol><p>Sans sauvegarde ni mot de passe, personne ne peut retrouver vos clés.</p>'+
 '<h3>Empreinte et notifications (application Android)</h3><p>Tout s\'active dans Réglages. Les notifications sont vérifiées environ toutes les heures ; Android peut les retarder pour économiser la batterie.</p></div>';
-const NEWS='<div class="guide"><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
+const NEWS='<div class="guide"><h3>Version 3.1, décembre 2026</h3><ul><li>Modèle du téléphone, statut du compte et client reconnu pour toutes les applis : Grand Line, Budget Flow, Nexus Track, Power Log et Tone Dial, comme pour ScoreUp.</li><li>Nouveau statut « Essai pas commencé » : l\'application a été ouverte, mais l\'essai n\'a pas été lancé.</li></ul><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
 
 /* ---------- outils d'interface ---------- */
 const SP=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
@@ -364,9 +364,9 @@ function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanS
 const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites';
 const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:72},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
 const sApp=a=>SAPP[a]||{n:a.charAt(0).toUpperCase()+a.slice(1),k:'',c:'#8fa0c8',h:0};
-const ST_LAB={essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
-const ST_COL={essai:'#f5b83d',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};
-const ST_ORDER=['essai','examens','vie','active','acces2h','expire','transfere','inconnu'];
+const ST_LAB={nouveau:'Essai pas commencé',essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
+const ST_COL={nouveau:'#8fa0c8',essai:'#f5b83d',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};
+const ST_ORDER=['nouveau','essai','examens','vie','active','acces2h','expire','transfere','inconnu'];
 const stLab=s=>ST_LAB[s]||s,stCol=s=>ST_COL[s]||'#94a3b8';
 const stTag=s=>'<span class="tag" style="--c:'+stCol(s)+'"><i></i>'+esc(stLab(s))+'</span>';
 const stCfg=()=>lsJ(STK,{}),stNoms=()=>lsJ(STN_K,{}),stTels=()=>lsJ(STT_K,{});
@@ -404,7 +404,7 @@ function devs(){if(DEVS)return DEVS;const m={};
     if(v==='essai'&&(!D.essai||j<D.essai)){D.essai=j;D.essaiH=h}
     if(v==='activation'&&(!D.activ||j<D.activ)){D.activ=j;D.activH=h}
     const J=D.jours[j]||(D.jours[j]={h:h||'',st:''});if(h&&(!J.h||h<J.h))J.h=h;if(v==='visite'&&s)J.st=s});
-  Object.values(m).forEach(D=>{const js=Object.keys(D.jours).sort();let p='';D.js=js;D.last=js[js.length-1];js.forEach(j=>{const J=D.jours[j];if(!J.st)J.st=D.activ&&D.activ<=j?(p||'active'):p||(D.essai&&D.essai<=j?'essai':'inconnu');p=J.st==='essai'||J.st==='inconnu'?'':J.st});D.st=D.jours[D.last].st});
+  Object.values(m).forEach(D=>{const js=Object.keys(D.jours).sort();let p='';D.js=js;D.last=js[js.length-1];js.forEach(j=>{const J=D.jours[j];if(!J.st)J.st=D.activ&&D.activ<=j?(p||'active'):p||(D.essai&&D.essai<=j?'essai':'inconnu');p=J.st==='essai'||J.st==='inconnu'||J.st==='nouveau'?'':J.st});D.st=D.jours[D.last].st});
   return DEVS=Object.values(m)}
 const devClient=D=>{const k=sApp(D.app).k,id=D.id&&k&&APPS[k]?APPS[k].norm(D.id):null;return id?history_().filter(y=>y.app===k&&y.id===id).sort((a,b)=>(b.client?1:0)-(a.client?1:0)||b.at-a.at)[0]||null:null};
 const devName=D=>{const n=stNoms()[D.dev],c=n?null:devClient(D);return n||(c&&c.client)||D.nom||'Appareil '+D.dev.slice(-4).toUpperCase()};

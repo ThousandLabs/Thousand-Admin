@@ -11,7 +11,7 @@ Une seule page (`index.html`) sert au site et à l'APK.
 | Applis vendues (nom, couleur, format d'identifiant, QR) | `const APPS=` et `ID_PREFIX` |
 | Clés publiques installées dans les applis | `const PUB =` |
 | Lecture d'un message client | `function findIds`, `function parseMsg`, `function feed` |
-| Coffre, signature des codes, offre Examens | `/* ---------- crypto` |
+| Coffre, signature des codes, offre Examens, accès découverte (`type:'dec'`) | `/* ---------- crypto` |
 | Transfert de licence | `function parseXfer`, `xfer:async` |
 | Icônes au trait | `const ICONS=` |
 | Mode d'emploi et nouveautés | `const GUIDE=`, `const NEWS=`, `const VERSION=` |

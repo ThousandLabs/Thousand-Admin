@@ -175,12 +175,14 @@ async function openVault(v,pass){const k=await aesKey(pass,unb64(v.salt),v.iter,
 async function sealVault(keys,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=210000;const k=await aesKey(pass,salt,iter,'encrypt');const ct=await S.encrypt({name:'AES-GCM',iv},k,enc(JSON.stringify(keys)));return {v:1,iter,salt:b64(salt),iv:b64(iv),ct:b64(ct)}}
 async function sign(app,id){const k=await S.importKey('jwk',KEYS[app],{name:'ECDSA',namedCurve:'P-256'},false,['sign']);return b64u(await S.sign({name:'ECDSA',hash:'SHA-256'},k,enc(id)))}
 /* Offre Examens ScoreUp : code « E » + date de fin AAAAMMJJ + « . » + signature de « identifiant|E|AAAAMMJJ » */
-const EXAM_DAYS=30;
+/* Accès découverte (offert) : même format avec « D ». Dans l'historique, type:'dec' le distingue de l'offre payée. */
+const EXAM_DAYS=30,DEC_DAYS=5;
 const ymdOf=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
 const ymdFr=y=>y.slice(6,8)+'/'+y.slice(4,6)+'/'+y.slice(0,4);
-const examYmd=()=>{const d=new Date();d.setDate(d.getDate()+EXAM_DAYS);return ymdOf(d)};
-async function signExam(app,id,ymd){return 'E'+ymd+'.'+(await sign(app,id+'|E|'+ymd))}
-const parseExam=c=>{const m=/^E(\d{8})\.([A-Za-z0-9_-]+)$/.exec(String(c||''));return m?{ymd:m[1],sig:m[2]}:null};
+const examYmd=(n=EXAM_DAYS)=>{const d=new Date();d.setDate(d.getDate()+n);return ymdOf(d)};
+async function signExam(app,id,ymd,L='E'){return L+ymd+'.'+(await sign(app,id+'|'+L+'|'+ymd))}
+const offreLab=x=>x.type==='dec'?'Accès découverte':'Offre Examens';
+const parseExam=c=>{const m=/^([ED])(\d{8})\.([A-Za-z0-9_-]+)$/.exec(String(c||''));return m?{k:m[1],ymd:m[2],sig:m[3]}:null};
 const pubOf=app=>KEYS&&KEYS[app]?{kty:'EC',crv:'P-256',x:KEYS[app].x,y:KEYS[app].y}:PUB[app];
 /* État de la clé : none (aucune), ok (installée dans l'appli), pending (nouvelle, appli pas encore mise à jour), retired (ancienne, à remplacer) */
 const keyState=app=>!KEYS||!KEYS[app]?'none':RETIRED.includes(KEYS[app].x)?'retired':(PUB[app]&&KEYS[app].x===PUB[app].x)?'ok':'pending';
@@ -250,18 +252,19 @@ const ICONS={alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
 
 /* ---------- mode d'emploi et nouveautés : à tenir à jour à chaque changement visible ---------- */
-const VERSION='3.1';
+const VERSION='3.2';
 const NAT=window.TAN||null; /* pont vers l'application Android (absent dans la version web) */
 const GUIDE='<div class="guide">'+
 '<h3>Créer un code</h3><ol><li>Copiez le message WhatsApp du client, puis touchez <b>Coller un message client</b> sur l\'accueil.</li><li>L\'application concernée, l\'identifiant, le numéro et le pack sont reconnus tout seuls. Vérifiez, puis touchez <b>Créer le code</b>.</li><li>Touchez <b>Envoyer sur WhatsApp</b> : le message est déjà rédigé, vous n\'avez plus qu\'à l\'envoyer.</li></ol><p>Un pack de plusieurs téléphones donne un code par identifiant, dans un seul message.</p>'+
 '<h3>Directement depuis WhatsApp (application Android)</h3><p>Dans WhatsApp, appuyez longuement sur le message du client, touchez <b>Partager</b> si WhatsApp le propose, puis <b>Thousand Admin</b>. Sinon, copiez le message et utilisez <b>Coller un message client</b>.</p>'+
 '<h3>Le client change de téléphone</h3><p>Collez son message de transfert : la preuve de licence est contrôlée, et une licence déjà transférée est refusée.</p>'+
+'<h3>Offrir un accès découverte (ScoreUp)</h3><ol><li>Demandez à la personne l\'identifiant affiché sur l\'écran d\'activation de ScoreUp.</li><li>Collez-le dans Codes, puis choisissez la formule <b>Découverte, 5 jours</b>.</li><li>Envoyez le message proposé. Le code ne marche que sur ce téléphone et s\'arrête tout seul à la date indiquée.</li></ol><p>À la fin, ScoreUp propose les prix habituels. Vous êtes prévenu si ce téléphone ou ce numéro a déjà eu un accès découverte. Un accès offert n\'est pas compté comme un achat dans les statistiques.</p>'+
 '<h3>Clients</h3><p>Tous les codes d\'une même personne sont réunis dans une fiche, d\'après son numéro ou son nom. Vous pouvez lui écrire, renvoyer un code, corriger ses infos ou voir si elle utilise l\'application.</p>'+
 '<h3>Statistiques</h3><ul><li>Elles s\'actualisent toutes seules quand l\'application est ouverte. Les derniers chiffres restent visibles sans connexion.</li><li>Chaque période est comparée à la précédente.</li><li>Dans <b>Appareils</b>, touchez un téléphone pour voir son historique, lui donner un nom et noter son WhatsApp.</li><li>Chaque chiffre compte des appareils différents. Un téléphone qui bloque les pisteurs n\'est pas compté, et un navigateur vidé compte comme un nouvel appareil.</li></ul>'+
-'<h3>Relances</h3><p>Vous y trouvez les offres Examens et les essais gratuits qui se terminent. Un essai est anonyme : pour pouvoir écrire à la personne, ajoutez d\'abord son numéro à l\'appareil. Rien n\'est envoyé sans vous.</p>'+
+'<h3>Relances</h3><p>Vous y trouvez les offres Examens, les accès découverte et les essais gratuits qui se terminent. Un essai est anonyme : pour pouvoir écrire à la personne, ajoutez d\'abord son numéro à l\'appareil. Rien n\'est envoyé sans vous.</p>'+
 '<h3>Sauvegarde et changement de téléphone</h3><ol><li>Réglages, <b>Tout sauvegarder</b>. Le fichier est chiffré avec votre mot de passe.</li><li>Gardez-le hors du téléphone : envoyez-le-vous sur WhatsApp et copiez-le sur un ordinateur.</li><li>Sur le nouvel appareil, touchez <b>Choisir ma sauvegarde</b>, puis entrez le même mot de passe.</li></ol><p>Sans sauvegarde ni mot de passe, personne ne peut retrouver vos clés.</p>'+
 '<h3>Empreinte et notifications (application Android)</h3><p>Tout s\'active dans Réglages. Les notifications sont vérifiées environ toutes les heures ; Android peut les retarder pour économiser la batterie.</p></div>';
-const NEWS='<div class="guide"><h3>Version 3.1, décembre 2026</h3><ul><li>Modèle du téléphone, statut du compte et client reconnu pour toutes les applis : Grand Line, Budget Flow, Nexus Track, Power Log et Tone Dial, comme pour ScoreUp.</li><li>Nouveau statut « Essai pas commencé » : l\'application a été ouverte, mais l\'essai n\'a pas été lancé.</li></ul><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
+const NEWS='<div class="guide"><h3>Version 3.2, décembre 2026</h3><ul><li>ScoreUp : nouvelle formule « Découverte, 5 jours », offerte, pour faire revenir une personne dont l\'essai est terminé. Alerte si elle en a déjà eu une, message prêt à envoyer, relance et statut à part.</li></ul><h3>Version 3.1, décembre 2026</h3><ul><li>Modèle du téléphone, statut du compte et client reconnu pour toutes les applis : Grand Line, Budget Flow, Nexus Track, Power Log et Tone Dial, comme pour ScoreUp.</li><li>Nouveau statut « Essai pas commencé » : l\'application a été ouverte, mais l\'essai n\'a pas été lancé.</li></ul><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
 
 /* ---------- outils d'interface ---------- */
 const SP=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
@@ -364,9 +367,9 @@ function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanS
 const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites';
 const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:72},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
 const sApp=a=>SAPP[a]||{n:a.charAt(0).toUpperCase()+a.slice(1),k:'',c:'#8fa0c8',h:0};
-const ST_LAB={nouveau:'Essai pas commencé',essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
-const ST_COL={nouveau:'#8fa0c8',essai:'#f5b83d',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};
-const ST_ORDER=['nouveau','essai','examens','vie','active','acces2h','expire','transfere','inconnu'];
+const ST_LAB={nouveau:'Essai pas commencé',essai:'Essai gratuit',examens:'Offre Examens',decouverte:'Accès découverte',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
+const ST_COL={nouveau:'#8fa0c8',essai:'#f5b83d',examens:'#38bdf8',decouverte:'#f472b6',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};
+const ST_ORDER=['nouveau','essai','decouverte','examens','vie','active','acces2h','expire','transfere','inconnu'];
 const stLab=s=>ST_LAB[s]||s,stCol=s=>ST_COL[s]||'#94a3b8';
 const stTag=s=>'<span class="tag" style="--c:'+stCol(s)+'"><i></i>'+esc(stLab(s))+'</span>';
 const stCfg=()=>lsJ(STK,{}),stNoms=()=>lsJ(STN_K,{}),stTels=()=>lsJ(STT_K,{});
@@ -423,15 +426,16 @@ function bars(days,vals,col,sel){const mx=Math.max(1,...vals);return '<div class
 function relances(){const t=dayStr(Date.now()),out=[],done=lsJ(RLD_K,{}),h=history_(),vu={};
   h.forEach(x=>{if(!x.exp||!APPS[x.app])return;const k=x.app+x.id;if(vu[k])return;vu[k]=1;if(h.some(y=>y.app===x.app&&y.id===x.id&&!y.exp&&y.at>x.at))return;
     const e=x.exp.slice(0,4)+'-'+x.exp.slice(4,6)+'-'+x.exp.slice(6,8),j=Math.round((Date.parse(e)-Date.parse(t))/864e5);
-    if(j>=-7&&j<=7)out.push({k:'x'+k+x.exp,j,fin:e,type:'exam',app:x.app,nom:x.client||showId(x.app,x.id),tel:x.phone||''})});
-  devs().forEach(D=>{const A=sApp(D.app);if(!D.essai||!A.h||D.activ||['vie','examens','active','transfere'].includes(D.st))return;
+    if(j>=-7&&j<=7)out.push({k:'x'+k+x.exp,j,fin:e,type:x.type==='dec'?'dec':'exam',app:x.app,nom:x.client||showId(x.app,x.id),tel:x.phone||''})});
+  devs().forEach(D=>{const A=sApp(D.app);if(!D.essai||!A.h||D.activ||['vie','examens','decouverte','active','transfere'].includes(D.st))return;
     const f=Date.parse(D.essai+'T'+(D.essaiH||'12:00')+':00Z')+A.h*36e5,j=Math.round((Date.parse(dayStr(f))-Date.parse(t))/864e5);
     if(j>=-3&&j<=1)out.push({k:'e'+D.k,j,fin:dayStr(f),type:'essai',app:A.k,sid:D.app,nom:devName(D),tel:devTel(D),dk:D.k})});
   return out.filter(r=>!done[r.k]).sort((a,b)=>(b.tel?1:0)-(a.tel?1:0)||Math.abs(a.j)-Math.abs(b.j))}
 const quand=j=>j===0?'aujourd\'hui':j===1?'demain':j===-1?'hier':j>1?'dans '+j+' jours':'il y a '+-j+' jours';
-const relTxt=r=>(r.type==='exam'?'Offre Examens ':'Essai ')+(r.j<0?'terminé'+(r.type==='exam'?'e ':' '):'se termine ')+quand(r.j);
+const relTxt=r=>(r.type==='exam'?'Offre Examens ':r.type==='dec'?'Accès découverte ':'Essai ')+(r.j<0?'terminé'+(r.type==='exam'?'e ':' '):'se termine ')+quand(r.j);
 function relMsg(r){const n=r.tel&&!/^(Appareil|[0-9A-F]{4}-)/.test(r.nom)?' '+r.nom:'',A=r.app&&APPS[r.app]?APPS[r.app].name:sApp(r.sid).n;
   if(r.type==='exam')return 'Bonjour'+n+',\n\nTon offre Examens *ScoreUp* '+(r.j<0?'s\'est terminée ':'se termine ')+quand(r.j)+'. Si tu veux garder l\'accès, le passage à vie coûte 3 000 F : tout ce que tu as déjà fait est conservé.\n\nBonnes révisions,\nL\'équipe Thousand Labs';
+  if(r.type==='dec')return 'Bonjour'+n+',\n\nTon accès découverte à *ScoreUp* '+(r.j<0?'s\'est terminé ':'se termine ')+quand(r.j)+'. Qu\'en as-tu pensé ? Si tu veux continuer, il y a deux formules : 1 mois à 2 000 F, ou à vie à 5 000 F. Tout ce que tu as déjà fait est conservé.\n\nL\'équipe Thousand Labs';
   if(r.app==='scoreup')return 'Bonjour'+n+',\n\nTon essai gratuit de *ScoreUp* '+(r.j<0?'s\'est terminé ':'se termine ')+quand(r.j)+'. Qu\'en as-tu pensé ? Si tu veux continuer, envoie-nous simplement ton identifiant depuis l\'appli.\n\nL\'équipe Thousand Labs';
   return 'Bonjour'+n+',\n\nVotre essai gratuit de *'+A+'* '+(r.j<0?'s\'est terminé ':'se termine ')+quand(r.j)+'. Qu\'en avez-vous pensé ? Pour continuer, il suffit de nous envoyer votre code appareil depuis l\'application.\n\nCordialement,\nL\'équipe Thousand Labs'}
 const relRow=(r,i)=>'<div class="row-b"><span class="g"><b>'+esc(r.nom)+'</b><small>'+esc((APPS[r.app]?APPS[r.app].name:sApp(r.sid).n)+' · '+relTxt(r))+'</small></span>'+(r.tel?'<button class="btn sm pri" data-act="relWa" data-k="'+esc(r.k)+'">'+I('chat')+'Écrire</button>':r.dk?'<button class="btn sm" data-act="dev" data-k="'+esc(r.dk)+'" aria-label="Ajouter un numéro">'+I('plus')+'Numéro</button>':'')+'<button class="ib" data-act="relOk" data-k="'+esc(r.k)+'" aria-label="Marquer comme traité">'+I('check')+'</button></div>';
@@ -502,14 +506,14 @@ function viewCodes(){
   h+='<form class="card" data-form="gen"><label class="lab" style="margin-top:0" for="idIn">Message du client ou identifiant</label><textarea name="id" id="idIn" required rows="4" placeholder="Collez le message entier, ou tapez '+A.idPh+'" autocomplete="off" spellcheck="false">'+esc(DRAFT)+'</textarea><p id="idFound" class="small muted" style="margin:6px 0 0">L\'application concernée est reconnue toute seule.</p>'+
     '<div class="btns"><button type="button" class="btn sm" data-act="paste">'+I('clip')+'Coller</button><button type="button" class="btn sm" data-act="scanId">'+I('camera')+'Scanner</button></div>'+
     '<details class="more"><summary>Nom, WhatsApp et note</summary><label class="lab" for="fC">Nom du client</label><input id="fC" name="client" maxlength="40" placeholder="Ex : Awa Diop"><label class="lab" for="fP">WhatsApp</label><input id="fP" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67"><label class="lab" for="fN">Note (pack, prix…)</label><input id="fN" name="note" maxlength="80" placeholder="Ex : pack 5, payé Wave"></details>'+
-    (cur==='scoreup'?'<label class="lab" for="fmIn">Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F), jusqu\'au '+ymdFr(examYmd())+'</option></select>':'')+
+    (cur==='scoreup'?'<label class="lab" for="fmIn">Formule</label><select name="formule" id="fmIn"><option value="vie">À vie (5 000 F · 9 000 F pour 2 · 21 000 F pour 5)</option><option value="exam">Examens, 1 mois (2 000 F), jusqu\'au '+ymdFr(examYmd())+'</option><option value="dec">Découverte, '+DEC_DAYS+' jours (offert), jusqu\'au '+ymdFr(examYmd(DEC_DAYS))+'</option></select>':'')+
     '<button class="btn pri block">Créer le code</button></form>';
   if(XFER_APPS.includes(cur))h+='<details class="card" id="xferBox"><summary>'+I('swap')+'<span><h3>Transfert de licence</h3><small class="muted">Le client change de téléphone</small></span></summary><form data-form="xfer"><p class="muted small">Le client a touché « Transférer ma licence » dans '+A.name+' : son ancien téléphone est verrouillé. Collez son message, avec l\'identifiant du nouveau téléphone.</p><label class="lab" for="xM">Message de transfert</label><textarea id="xM" name="msg" required rows="5" autocomplete="off" spellcheck="false">'+esc(XDRAFT)+'</textarea><label class="lab" for="xN">Nouvel identifiant, s\'il n\'est pas dans le message</label><input id="xN" name="nid" class="mono" placeholder="'+A.idPh+'" autocomplete="off"><button class="btn pri block">Vérifier et créer le nouveau code</button><p id="xferRes" class="small"></p></form></details>';
   h+='<details class="card"><summary>'+I('search')+'<span><h3>Vérifier un code</h3><small class="muted">Savoir s\'il correspond à un téléphone</small></span></summary><form data-form="check"><label class="lab" for="kI">Identifiant</label><input id="kI" name="id" class="mono" required placeholder="'+A.idPh+'"><label class="lab" for="kC">Code</label><textarea id="kC" name="code" class="mono" required></textarea><button class="btn block">Vérifier</button><p id="checkRes" class="small"></p></form></details>';
   return h}
 let DRAFT='',XDRAFT='';
 function resCard(){const A=APPS[last.app],n=last.items.length;
-  return '<section class="card" style="border-color:var(--gold)"><div class="row"><h2>'+(n>1?n+' codes prêts'+(last.client?' · '+esc(last.client):''):'Code prêt'+(last.client?' pour '+esc(last.client):''))+'</h2>'+appTag(last.app)+'</div>'+(last.exp?'<p class="small muted" style="margin:4px 0 0">Offre Examens, jusqu\'au '+ymdFr(last.exp)+'</p>':'')+
+  return '<section class="card" style="border-color:var(--gold)"><div class="row"><h2>'+(n>1?n+' codes prêts'+(last.client?' · '+esc(last.client):''):'Code prêt'+(last.client?' pour '+esc(last.client):''))+'</h2>'+appTag(last.app)+'</div>'+(last.exp?'<p class="small muted" style="margin:4px 0 0">'+offreLab(last)+', jusqu\'au '+ymdFr(last.exp)+'</p>':'')+
     last.items.map((it,i)=>'<p class="small mono muted" style="margin:12px 0 0">'+(n>1?(i+1)+'. ':'')+esc(showId(last.app,it.id))+'</p><div class="codebox">'+esc(it.code)+'</div>'+(it.dup?'<p class="small muted">Cet appareil avait déjà reçu un code le '+dFr(it.dup)+'.</p>':'')+
       '<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copy" data-t="'+esc(it.code)+'">'+I('clip')+'Copier le code</button><button class="btn sm" data-act="showCodeQR" data-i="'+i+'">'+I('qr')+'QR</button></div>').join('')+
     (last.warn?'<p class="small warnc">'+esc(last.warn)+'</p>':'')+
@@ -527,7 +531,7 @@ function clientSheet(k){const p=people().find(x=>x.k===k);if(!p)return closeShee
   const dv=devs().filter(D=>{const c=devClient(D);return c&&p.items.some(x=>x.app===c.app&&x.id===c.id)});
   let h=(p.tel?'<div class="btns" style="margin-top:4px"><button class="btn pri" data-act="waTo" data-t="'+esc(p.tel)+'">'+I('chat')+'WhatsApp</button><button class="btn" data-act="callTo" data-t="'+esc(p.tel)+'">'+I('phone')+esc(p.tel)+'</button></div>':'<p class="muted small">Pas de numéro enregistré. Touchez le crayon d\'un code pour l\'ajouter.</p>');
   if(dv.length)h+='<div class="sec"><h2>Utilisation</h2></div><div class="card list">'+dv.map(D=>'<button class="row-b" data-act="dev" data-k="'+esc(D.k)+'">'+I('phone')+'<span class="g"><b>'+esc(D.nom||'Appareil')+'</b><small>'+esc(sApp(D.app).n)+' · ouvert '+pl(D.js.length,'jour')+' · dernier : '+dayFr(D.last)+'</small></span>'+stTag(D.st)+'</button>').join('')+'</div>';
-  h+='<div class="sec"><h2>'+pl(p.items.length,'code')+'</h2></div>'+p.items.map(x=>'<div class="card" style="margin-top:8px"><div class="row">'+appTag(x.app)+'<small class="muted">'+dFr(x.at)+'</small></div><p class="mono small" style="margin:10px 0 0;word-break:break-all">'+esc(showId(x.app,x.id))+'</p>'+(x.exp?'<p class="small muted" style="margin:4px 0 0">Offre Examens jusqu\'au '+ymdFr(x.exp)+'</p>':'')+(x.note?'<p class="small" style="margin:4px 0 0">'+esc(x.note)+'</p>':'')+
+  h+='<div class="sec"><h2>'+pl(p.items.length,'code')+'</h2></div>'+p.items.map(x=>'<div class="card" style="margin-top:8px"><div class="row">'+appTag(x.app)+'<small class="muted">'+dFr(x.at)+'</small></div><p class="mono small" style="margin:10px 0 0;word-break:break-all">'+esc(showId(x.app,x.id))+'</p>'+(x.exp?'<p class="small muted" style="margin:4px 0 0">'+offreLab(x)+' jusqu\'au '+ymdFr(x.exp)+'</p>':'')+(x.note?'<p class="small" style="margin:4px 0 0">'+esc(x.note)+'</p>':'')+
     '<div class="btns"><button class="btn sm" data-act="resend" data-at="'+x.at+'">'+I('chat')+'Renvoyer</button><button class="ib" data-act="copy" data-t="'+esc(x.code)+'" aria-label="Copier le code">'+I('clip')+'</button><button class="ib" data-act="edit" data-at="'+x.at+'" aria-label="Modifier les infos">'+I('edit')+'</button>'+(KEYS[x.app]?'<button class="ib" data-act="regen" data-at="'+x.at+'" aria-label="Refaire le code avec la clé actuelle">'+I('repeat')+'</button>':'')+'<button class="ib red" data-act="del" data-at="'+x.at+'" aria-label="Supprimer de l\'historique">'+I('trash')+'</button></div></div>').join('');
   openSheet(pName(p),h,'c:'+k)}
 
@@ -606,6 +610,7 @@ async function afterOpen(){const imp=lsJ('ta_import',null);if(imp){try{const n=m
 /* ---------- message client ---------- */
 function waText(l){l=l||last;const A=APPS[l.app],its=l.items,nom=l.client?' '+l.client:'',hi='Bonjour'+nom+',\n\n',S_=l.app==='scoreup';
   if(l.xfer)return hi+'Votre transfert de licence *'+A.name+'* est validé. Voici le code d\'activation de votre nouveau téléphone ('+showId(l.app,its[0].id)+'), à copier en entier :\n\n'+its[0].code+'\n\nVotre ancien téléphone reste verrouillé.\n\nCordialement,\nThousand Labs';
+  if(l.exp&&l.type==='dec')return hi+'Nous t\'offrons un accès complet à *ScoreUp* jusqu\'au '+ymdFr(l.exp)+'. Voici ton code (à copier en entier) :\n\n'+its[0].code+'\n\nOuvre ScoreUp : https://thousandlabs.github.io/ScoreUp/\nSi une mise à jour est proposée, accepte-la, puis colle le code dans « J\'ai déjà un code ». Si le code est refusé, ferme ScoreUp, rouvre-le et touche « Mettre à jour ».\n\nLe code fonctionne uniquement sur ton téléphone. Dis-nous ensuite ce que tu en penses !\n\nL\'équipe Thousand Labs';
   if(l.exp)return hi+'Voici ton code *'+A.name+'*, offre Examens (à copier en entier) :\n\n'+its[0].code+'\n\nAccès complet jusqu\'au '+ymdFr(l.exp)+'. Tu peux passer à vie à tout moment pour 3 000 F. Il fonctionne uniquement sur ton téléphone. Bonnes révisions !';
   if(its.length===1)return hi+'Voici '+(S_?'ton':'votre')+' code d\'activation *'+A.name+'* (à copier en entier) :\n\n'+its[0].code+'\n\nIl fonctionne uniquement sur '+(S_?'ton':'votre')+' téléphone. Bienvenue !\n\nThousand Labs';
   return hi+'Voici vos '+its.length+' codes d\'activation *'+A.name+'*. Chaque code marche uniquement sur le téléphone dont l\'identifiant est indiqué (copiez-le en entier) :\n\n'+its.map((it,i)=>(i+1)+'. Téléphone '+showId(l.app,it.id)+' :\n'+it.code).join('\n\n')+'\n\nBienvenue !\n\nThousand Labs'}
@@ -640,18 +645,22 @@ const FORMS={
     const A=APPS[app];
     if(!r.ids.length)return toast(r.bad.length?'Identifiant illisible : '+r.bad[0]+'. Redemandez-le.':'Aucun identifiant '+A.name+' trouvé (format '+A.idPh+')','ko');
     const info=parseMsg(text),n=r.ids.length,client=String(fd.get('client')||'').trim()||info.name||'',phone=String(fd.get('phone')||'').trim()||info.phone||'',note=String(fd.get('note')||'').trim()||info.note||'';
-    const h=history_(),items=[],now=Date.now(),exam=app==='scoreup'&&String(fd.get('formule')||info.formule||'vie')==='exam',exp=exam?examYmd():'';
-    if(exam&&n>1)return toast('L\'offre Examens est pour 1 personne : créez un code par message','ko');
-    for(let i=0;i<n;i++){const id=r.ids[i],code=exam?await signExam(app,id,exp):await sign(app,id),prev=h.find(x=>x.app===app&&x.id===id);items.push({id,code,dup:prev?prev.at:0});
-      h.unshift({at:now+i,app,id,code,client,phone,exp:exp||undefined,note:(exam?'Examens jusqu\'au '+ymdFr(exp)+(note?' · ':''):'')+note+(n>1?(note?' · ':'')+(i+1)+'/'+n:'')})}
+    const h=history_(),items=[],now=Date.now(),fm=String(fd.get('formule')||info.formule||'vie'),dec=app==='scoreup'&&fm==='dec',exam=app==='scoreup'&&fm==='exam'||dec,exp=exam?examYmd(dec?DEC_DAYS:EXAM_DAYS):'',type=dec?'dec':undefined;
+    if(exam&&n>1)return toast((dec?'L\'accès découverte':'L\'offre Examens')+' est pour 1 personne : créez un code par message','ko');
+    if(dec){const pd0=digits(phone),id0=r.ids[0],de=h.find(y=>y.app===app&&y.type==='dec'&&(y.id===id0||pd0&&digits(y.phone)===pd0)),av=h.find(y=>y.app===app&&y.id===id0);
+      if(av&&!av.exp)return toast('Ce téléphone a déjà un accès à vie','ko');
+      if(av&&av.type!=='dec'&&av.exp>=ymdOf(new Date()))return toast('Ce téléphone a une offre Examens en cours, jusqu\'au '+ymdFr(av.exp),'ko');
+      if(de&&!confirm((de.id===id0?'Ce téléphone':'Ce numéro')+' a déjà reçu un accès découverte le '+dFr(de.at)+'. En offrir un autre ?'))return}
+    for(let i=0;i<n;i++){const id=r.ids[i],code=exam?await signExam(app,id,exp,dec?'D':'E'):await sign(app,id),prev=h.find(x=>x.app===app&&x.id===id);items.push({id,code,dup:prev?prev.at:0});
+      h.unshift({at:now+i,app,id,code,client,phone,exp:exp||undefined,type,note:(exam?(dec?'Découverte':'Examens')+' jusqu\'au '+ymdFr(exp)+(note?' · ':''):'')+note+(n>1?(note?' · ':'')+(i+1)+'/'+n:'')})}
     if(!saveHistory(h))return;
     const warn=[];if(info.pack&&info.pack!==n)warn.push('Pack de '+info.pack+' annoncé, '+pl(n,'identifiant trouvé','identifiants trouvés')+'.');
     if(r.bad.length)warn.push('Illisible, à redemander : '+r.bad.join(', ')+'.');
     const pd=digits(phone),old=pd?h.filter(y=>y.app===app&&digits(y.phone)===pd&&y.at<now):[];
-    if(old.length)warn.push('Ce numéro a déjà reçu '+pl(old.length,'code')+' '+A.name+' (dernier le '+dFr(old[0].at)+'). S\'il change de téléphone, demandez-lui plutôt « Transférer ma licence ».');
+    if(old.length&&!dec)warn.push('Ce numéro a déjà reçu '+pl(old.length,'code')+' '+A.name+' (dernier le '+dFr(old[0].at)+'). S\'il change de téléphone, demandez-lui plutôt « Transférer ma licence ».');
     r.ids.forEach(id=>{const tr=h.find(y=>y.app===app&&y.xferFrom===id);if(tr)warn.push('L\'identifiant '+showId(app,id)+' a déjà été transféré le '+dFr(tr.at)+' : cet ancien téléphone ne devrait plus être activé.')});
-    if(info.upgrade&&!exam&&!r.ids.some(id=>h.some(y=>y.app===app&&y.id===id&&y.exp&&y.at<now)))warn.push('Passage à vie à 3 000 F annoncé, mais aucune offre Examens trouvée pour cet identifiant : vérifiez avant d\'accepter.');
-    cur=app;lsSet(AKEY,cur);last={app,client,phone,items,exp,warn:warn.join(' ')};RES=true;render();scrollTo(0,0);toast(n>1?n+' codes créés':'Code créé','ok')},
+    if(info.upgrade&&!exam&&!r.ids.some(id=>h.some(y=>y.app===app&&y.id===id&&y.exp&&y.type!=='dec'&&y.at<now)))warn.push('Passage à vie à 3 000 F annoncé, mais aucune offre Examens trouvée pour cet identifiant : vérifiez avant d\'accepter.');
+    cur=app;lsSet(AKEY,cur);last={app,client,phone,items,exp,type,warn:warn.join(' ')};RES=true;render();scrollTo(0,0);toast(n>1?n+' codes créés':'Code créé','ok')},
   xfer:async fd=>{const out=$('#xferRes'),bad=m=>{if(out)out.innerHTML='<span class="bad">'+esc(m)+'</span>';toast(m,'ko')};
     const x=parseXfer(String(fd.get('msg')||'')),app=x.app||cur;if(!XFER_APPS.includes(app))return bad('Application non reconnue dans le message');
     const A=APPS[app];if(!KEYS[app])return bad('Créez d\'abord la clé '+A.name);
@@ -668,7 +677,7 @@ const FORMS={
     cur=app;lsSet(AKEY,cur);last={app,client:src.client||'',phone:src.phone||'',items:[{id:nid,code,dup:0}],warn:warn.join(' '),xfer:1};RES=true;render();scrollTo(0,0);toast('Transfert vérifié : nouveau code prêt','ok')},
   check:async fd=>{const id=APPS[cur].norm(fd.get('id')),r=$('#checkRes'),say=(ok,m)=>r.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+esc(m)+'</span>';if(!id)return say(0,'Identifiant invalide');
     const c=String(fd.get('code')).replace(/\s+/g,'').replace(/^[A-Z]+CODE:/,''),ex=cur==='scoreup'?parseExam(c):null;
-    if(ex){const ok=await verify(cur,id+'|E|'+ex.ymd,ex.sig);return say(ok,ok?'Code Examens valable pour cet appareil, jusqu\'au '+ymdFr(ex.ymd):'Ce code ne correspond pas à cet appareil')}
+    if(ex){const ok=await verify(cur,id+'|'+ex.k+'|'+ex.ymd,ex.sig);return say(ok,ok?'Code '+(ex.k==='D'?'découverte':'Examens')+' valable pour cet appareil, jusqu\'au '+ymdFr(ex.ymd):'Ce code ne correspond pas à cet appareil')}
     if(await verify(cur,id,c))return say(1,'Code valable pour cet appareil');const ok=await licOk(cur,id,c);say(ok,ok?'Ancien code de l\'équipe : toujours valable sur cet appareil':'Ce code ne correspond pas à cet appareil')},
   editRec:fd=>{const at=String(fd.get('at')),h=history_(),x=h.find(y=>String(y.at)===at);if(!x){closeSheet();return toast('Code introuvable','ko')}
     const oc=x.client||'',op=x.phone||'',client=String(fd.get('client')||'').trim(),phone=String(fd.get('phone')||'').trim();x.client=client;x.phone=phone;x.note=String(fd.get('note')||'').trim();
@@ -695,7 +704,7 @@ const ACT={
   tab:b=>{const i=$('#idIn');DRAFT=i?i.value:'';cur=b.dataset.k;lsSet(AKEY,cur);RES=false;keep(render);DRAFT='';liveIds()},
   cfApp:b=>{CF.app=b.dataset.k;CF.max=60;keep(render)},cfMore:()=>{CF.max+=100;keep(render)},
   waTo:b=>openWa(b.dataset.t,''),callTo:b=>openUrl('tel:+'+waPhone(b.dataset.t)),
-  resend:b=>{const x=history_().find(y=>String(y.at)===b.dataset.at);if(x)openWa(x.phone,waText({app:x.app,client:x.client,items:[{id:x.id,code:x.code}],exp:x.exp,xfer:x.xferFrom?1:0}))},
+  resend:b=>{const x=history_().find(y=>String(y.at)===b.dataset.at);if(x)openWa(x.phone,waText({app:x.app,client:x.client,items:[{id:x.id,code:x.code}],exp:x.exp,type:x.type,xfer:x.xferFrom?1:0}))},
   space:()=>{SPACE=SPACE==='games'?'labs':'games';lsSet(SKEY,SPACE);cur=spaceApps()[0];lsSet(AKEY,cur);CF={q:'',app:'',max:60};last=null;RES=false;go('accueil')},
   logout:()=>{KEYS=null;PASS=null;last=null;RES=false;closeSheet();render()},
   copy:b=>copyText(b.dataset.t),theme:b=>{lsSet(THEME,b.dataset.k);keep(render)},lien:b=>openUrl(b.dataset.t),
@@ -704,8 +713,8 @@ const ACT={
   copyPub:()=>{const m=pubMsg();if(m==='THOUSAND-PUB {}')return toast('Aucune nouvelle clé pour l\'instant');copyText(m,'Clés publiques copiées')},
   keys:()=>openSheet('État des clés','<div class="card list">'+Object.keys(APPS).map(k=>{const s=keyState(k);return '<div class="row-b"><span class="dot" style="--c:'+APPS[k].color+';margin:0"></span><span class="g"><b>'+APPS[k].name+'</b><small>'+({ok:'Installée dans l\'application',pending:'Créée, application pas encore à jour',none:'Pas encore créée',retired:'Ancienne clé, à remplacer'})[s]+'</small></span>'+I(s==='ok'?'check':'alert')+'</div>'}).join('')+'</div><button class="btn block" data-act="copyPub">'+I('clip')+'Copier les clés publiques</button>'),
   regen:async b=>{const h=history_(),x=h.find(y=>String(y.at)===b.dataset.at);if(!x||!KEYS[x.app])return;if(!confirm('Refaire ce code avec la clé actuelle ?'))return;
-    const code=x.exp?await signExam(x.app,x.id,x.exp):await sign(x.app,x.id);h.unshift({at:Date.now(),app:x.app,id:x.id,code,client:x.client,phone:x.phone,exp:x.exp,note:(x.note?x.note+' · ':'')+'nouveau code'});if(!saveHistory(h))return;
-    cur=x.app;lsSet(AKEY,cur);last={app:x.app,client:x.client,phone:x.phone,items:[{id:x.id,code,dup:0}],exp:x.exp||'',warn:''};closeSheet();RES=true;go('codes');toast('Nouveau code prêt','ok')},
+    const code=x.exp?await signExam(x.app,x.id,x.exp,x.type==='dec'?'D':'E'):await sign(x.app,x.id);h.unshift({at:Date.now(),app:x.app,id:x.id,code,client:x.client,phone:x.phone,exp:x.exp,type:x.type,note:(x.note?x.note+' · ':'')+'nouveau code'});if(!saveHistory(h))return;
+    cur=x.app;lsSet(AKEY,cur);last={app:x.app,client:x.client,phone:x.phone,items:[{id:x.id,code,dup:0}],exp:x.exp||'',type:x.type,warn:''};closeSheet();RES=true;go('codes');toast('Nouveau code prêt','ok')},
   edit:b=>{const x=history_().find(y=>String(y.at)===b.dataset.at);if(!x)return;
     openSheet('Modifier les infos','<p class="muted small">'+esc(APPS[x.app].name+' · '+showId(x.app,x.id))+'<br>Le code ne change pas.</p><form data-form="editRec"><input type="hidden" name="at" value="'+x.at+'"><label class="lab" for="eC">Nom du client</label><input id="eC" name="client" maxlength="40" value="'+esc(x.client||'')+'"><label class="lab" for="eP">WhatsApp</label><input id="eP" name="phone" type="tel" inputmode="tel" maxlength="20" value="'+esc(x.phone||'')+'"><label class="lab" for="eN">Note</label><input id="eN" name="note" maxlength="120" value="'+esc(x.note||'')+'"><button class="btn pri block">Enregistrer</button></form>')},
   del:b=>{if(!confirm('Retirer ce code de l\'historique ? Il reste valable sur le téléphone du client.'))return;saveHistory(history_().filter(x=>String(x.at)!==b.dataset.at));const k=SHEET&&SHEET.startsWith('c:')?SHEET.slice(2):'';closeSheet();render();if(k)clientSheet(k)},
@@ -736,7 +745,7 @@ let UPD=null,PWA=null;
 const updTxt=()=>!UPD?'Les mises à jour sont vérifiées à chaque ouverture.':({verif:'Vérification…',ajour:'Vous avez la dernière version.',dispo:'Version '+UPD.version+' disponible.',charge:'Téléchargement : '+(UPD.p||0)+' %',installe:'Confirmez l\'installation dans la fenêtre d\'Android.',erreur:UPD.msg||'Échec de la mise à jour.'})[UPD.etat]||'';
 /* Ce dont les notifications ont besoin : l'adresse des statistiques et les dates de fin, rien d'autre */
 function pushNative(){if(!NAT||!KEYS)return;const c=stCfg();NAT.setStats(c.url||'',c.cle||'');
-  NAT.setRelances(JSON.stringify(history_().filter(x=>x.exp&&APPS[x.app]).map(x=>({k:x.app+x.id+x.exp,d:x.exp,t:(x.client||'Un client')+' : offre Examens '+APPS[x.app].name})).slice(0,200)))}
+  NAT.setRelances(JSON.stringify(history_().filter(x=>x.exp&&APPS[x.app]).map(x=>({k:x.app+x.id+x.exp,d:x.exp,t:(x.client||'Un client')+' : '+offreLab(x).toLowerCase().replace('examens','Examens')+' '+APPS[x.app].name})).slice(0,200)))}
 window.taNative=(type,o)=>{
   if(type==='partage')return takeShared();
   if(type==='bio'){if(o.pass)return tryOpen(o.pass);if(o.actif){toast('Empreinte activée','ok');return keep(render)}if(o.msg)toast(o.msg,'ko');return}

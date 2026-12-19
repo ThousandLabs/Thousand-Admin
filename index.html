@@ -252,7 +252,7 @@ const ICONS={alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
 
 /* ---------- mode d'emploi et nouveautés : à tenir à jour à chaque changement visible ---------- */
-const VERSION='3.2';
+const VERSION='3.3';
 const NAT=window.TAN||null; /* pont vers l'application Android (absent dans la version web) */
 const GUIDE='<div class="guide">'+
 '<h3>Créer un code</h3><ol><li>Copiez le message WhatsApp du client, puis touchez <b>Coller un message client</b> sur l\'accueil.</li><li>L\'application concernée, l\'identifiant, le numéro et le pack sont reconnus tout seuls. Vérifiez, puis touchez <b>Créer le code</b>.</li><li>Touchez <b>Envoyer sur WhatsApp</b> : le message est déjà rédigé, vous n\'avez plus qu\'à l\'envoyer.</li></ol><p>Un pack de plusieurs téléphones donne un code par identifiant, dans un seul message.</p>'+
@@ -264,7 +264,7 @@ const GUIDE='<div class="guide">'+
 '<h3>Relances</h3><p>Vous y trouvez les offres Examens, les accès découverte et les essais gratuits qui se terminent. Un essai est anonyme : pour pouvoir écrire à la personne, ajoutez d\'abord son numéro à l\'appareil. Rien n\'est envoyé sans vous.</p>'+
 '<h3>Sauvegarde et changement de téléphone</h3><ol><li>Réglages, <b>Tout sauvegarder</b>. Le fichier est chiffré avec votre mot de passe.</li><li>Gardez-le hors du téléphone : envoyez-le-vous sur WhatsApp et copiez-le sur un ordinateur.</li><li>Sur le nouvel appareil, touchez <b>Choisir ma sauvegarde</b>, puis entrez le même mot de passe.</li></ol><p>Sans sauvegarde ni mot de passe, personne ne peut retrouver vos clés.</p>'+
 '<h3>Empreinte et notifications (application Android)</h3><p>Tout s\'active dans Réglages. Les notifications sont vérifiées environ toutes les heures ; Android peut les retarder pour économiser la batterie.</p></div>';
-const NEWS='<div class="guide"><h3>Version 3.2, décembre 2026</h3><ul><li>ScoreUp : nouvelle formule « Découverte, 5 jours », offerte, pour faire revenir une personne dont l\'essai est terminé. Alerte si elle en a déjà eu une, message prêt à envoyer, relance et statut à part.</li></ul><h3>Version 3.1, décembre 2026</h3><ul><li>Modèle du téléphone, statut du compte et client reconnu pour toutes les applis : Grand Line, Budget Flow, Nexus Track, Power Log et Tone Dial, comme pour ScoreUp.</li><li>Nouveau statut « Essai pas commencé » : l\'application a été ouverte, mais l\'essai n\'a pas été lancé.</li></ul><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
+const NEWS='<div class="guide"><h3>Version 3.3, décembre 2026</h3><ul><li>Application Android : une nouvelle version est proposée dès l\'ouverture, avec un bouton pour l\'installer, aussi dans Réglages.</li></ul><h3>Version 3.2, décembre 2026</h3><ul><li>ScoreUp : nouvelle formule « Découverte, 5 jours », offerte, pour faire revenir une personne dont l\'essai est terminé. Alerte si elle en a déjà eu une, message prêt à envoyer, relance et statut à part.</li></ul><h3>Version 3.1, décembre 2026</h3><ul><li>Modèle du téléphone, statut du compte et client reconnu pour toutes les applis : Grand Line, Budget Flow, Nexus Track, Power Log et Tone Dial, comme pour ScoreUp.</li><li>Nouveau statut « Essai pas commencé » : l\'application a été ouverte, mais l\'essai n\'a pas été lancé.</li></ul><h3>Version 3.0, décembre 2026</h3><ul><li>Nouvel accueil : activité du jour, relances et derniers événements.</li><li>Fiches clients : tous les codes d\'une personne au même endroit.</li><li>Statistiques : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l\'achat, vue de toutes les applis ensemble, chiffres gardés hors ligne.</li><li>Relances : offres Examens et essais qui se terminent, avec un message prêt à envoyer.</li><li>Un message collé ouvre tout seul la bonne application.</li><li>Sauvegarde complète : clés, clients et réglages dans un seul fichier chiffré.</li><li>Thème clair, sombre ou automatique, et mode d\'emploi intégré.</li><li>Application Android : empreinte, partage depuis WhatsApp, notifications et mises à jour intégrées.</li></ul></div>';
 
 /* ---------- outils d'interface ---------- */
 const SP=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
@@ -477,7 +477,7 @@ function viewLogin(){const bio=NAT&&NAT.bioState()==='on';return '<main class="c
 function avis(){let h='';
   if(needBackup()||codesSinceBackup()>=5)h+='<button class="note" data-act="backup">'+I('save')+'<span><b>'+(needBackup()?'Sauvegardez vos clés':'Pensez à sauvegarder')+'</b><small>'+(needBackup()?'Cet appareil en garde la seule copie.':pl(codesSinceBackup(),'nouveau code','nouveaux codes')+' depuis la dernière sauvegarde.')+' Touchez pour enregistrer le fichier chiffré.</small></span></button>';
   if(NAT&&NAT.bioState()==='ready'&&!lsGet('ta_bio_non'))h+='<button class="note" data-act="bioOn">'+I('empreinte')+'<span><b>Ouvrir avec l\'empreinte</b><small>Plus besoin de taper le mot de passe à chaque ouverture. Touchez pour l\'activer.</small></span></button>';
-  if(UPD&&UPD.etat==='dispo')h+='<button class="note" data-act="updGo">'+I('down')+'<span><b>Version '+esc(UPD.version)+' disponible</b><small>Touchez pour l\'installer. Vos données sont gardées.</small></span></button>';
+  if(majPrete())h+='<button class="note" data-act="updGo">'+I('down')+'<span><b>Version '+esc(UPD.version)+' disponible</b><small>Touchez pour l\'installer. Vos données sont gardées.</small></span></button>';
   return h}
 function viewAccueil(){
   const G=SPACE==='games',t=dayStr(Date.now()),hs=history_().filter(x=>APPS[x.app]&&inSpace(x.app)),cfg=stCfg(),L=devs();let h=avis();
@@ -588,7 +588,7 @@ function viewReglages(){const G=SPACE==='games',B=(a,ic,t,s,x)=>'<button class="
   h+=S('Apparence')+'<div class="seg">'+[['sombre','Sombre'],['clair','Clair'],['auto','Automatique']].map(([k,l])=>'<button class="'+(th===k?'on':'')+'" data-act="theme" data-k="'+k+'">'+l+'</button>').join('')+'</div>';
   h+=S('Espace')+'<div class="card list">'+B('space',G?'briefcase':'gamepad',G?'Revenir à Thousand Admin':'Passer à Thousand Games',G?'Les applis Thousand Labs':'Les jeux : clés, codes et clients séparés')+'</div>';
   h+=S('Aide')+'<div class="card list">'+B('guide','book','Mode d\'emploi','Toutes les fonctions, pas à pas')+B('news','spark','Nouveautés','Version '+VERSION)+B('lien','globe','Dépôt GitHub officiel','ThousandLabs/Thousand-Admin',' data-t="https://github.com/ThousandLabs/Thousand-Admin"')+'</div>';
-  h+=S('Application')+'<div class="card">'+(NAT?'<div class="row"><span>Version installée <b>'+esc(NAT.version())+'</b></span><button class="btn sm" data-act="updCheck">Vérifier</button></div><p id="updS" class="small muted" style="margin-bottom:0">'+esc(updTxt())+'</p>':'<h3>Application Android</h3><p class="muted small">Ouverture par empreinte, partage direct depuis WhatsApp et notifications. Avant de l\'installer, faites une sauvegarde complète : vous la reprendrez dans l\'application.</p><button class="btn block" data-act="lien" data-t="https://github.com/ThousandLabs/Thousand-Admin/releases/latest">'+I('down')+'Télécharger l\'application</button>'+(PWA?'<button class="btn block" data-act="pwa">Installer la version web</button>':''))+'</div><p class="muted small cm">Gardez cet outil pour vous : il crée vos codes d\'activation.</p>';
+  h+=S('Application')+'<div class="card">'+(NAT?'<div class="row"><span>Version installée <b>'+esc(NAT.version())+'</b></span><button class="btn sm" data-act="updCheck">Vérifier</button></div><p id="updS" class="small muted" style="margin-bottom:0">'+esc(updTxt())+'</p>'+(majPrete()?'<button class="btn pri block" data-act="updGo">'+I('down')+'Installer la version '+esc(UPD.version)+'</button>':''):'<h3>Application Android</h3><p class="muted small">Ouverture par empreinte, partage direct depuis WhatsApp et notifications. Avant de l\'installer, faites une sauvegarde complète : vous la reprendrez dans l\'application.</p><button class="btn block" data-act="lien" data-t="https://github.com/ThousandLabs/Thousand-Admin/releases/latest">'+I('down')+'Télécharger l\'application</button>'+(PWA?'<button class="btn block" data-act="pwa">Installer la version web</button>':''))+'</div><p class="muted small cm">Gardez cet outil pour vous : il crée vos codes d\'activation.</p>';
   return h}
 
 /* ---------- sauvegarde et reprise ---------- */
@@ -605,7 +605,7 @@ function mergeData(d){let n=0;const h=history_(),vu=new Set(h.map(x=>x.at+x.app+
   if(d.stats&&d.stats.url&&!stCfg().url)lsSet(STK,JSON.stringify({url:d.stats.url,cle:d.stats.cle}));return n}
 async function readPick(f){try{const o=JSON.parse(await f.text());if(o.app!=='thousand-admin-vault'||!o.vault||!o.vault.ct)throw 0;return o}catch(e){toast('Ce fichier n\'est pas une sauvegarde Thousand Admin','ko');return null}}
 async function afterOpen(){const imp=lsJ('ta_import',null);if(imp){try{const n=mergeData(await openVault(imp,PASS));toast('Sauvegarde reprise : '+pl(n,'code'),'ok')}catch(e){toast('Les clients de la sauvegarde n\'ont pas pu être lus','ko')}try{localStorage.removeItem('ta_import')}catch(e){}}
-  if(NAT)pushNative();render();takeShared();autoStats()}
+  if(NAT)pushNative();render();takeShared();autoStats();setTimeout(majProposer,600)}
 
 /* ---------- message client ---------- */
 function waText(l){l=l||last;const A=APPS[l.app],its=l.items,nom=l.client?' '+l.client:'',hi='Bonjour'+nom+',\n\n',S_=l.app==='scoreup';
@@ -733,7 +733,7 @@ const ACT={
   guide:()=>openSheet('Mode d\'emploi',GUIDE),news:()=>openSheet('Nouveautés',NEWS),
   bioOpen:()=>NAT.bioOpen(),bioOn:()=>NAT.bioOn(PASS),bioOff:()=>{NAT.bioOff();keep(render);toast('Empreinte désactivée','ok')},
   secure:()=>{NAT.setSecure(!NAT.secure());keep(render)},notif:()=>{NAT.setNotif(!NAT.notifOn());pushNative();setTimeout(()=>keep(render),150)},
-  updCheck:()=>NAT.updCheck(),updGo:()=>NAT.updGo(),pwa:()=>{if(PWA){PWA.prompt();PWA=null;render()}}
+  updCheck:()=>NAT.updCheck(),updGo:()=>{closeSheet();NAT.updGo()},pwa:()=>{if(PWA){PWA.prompt();PWA=null;render()}}
 };
 const keep=f=>{const y=scrollY,cs=[...document.querySelectorAll('.chips')].map(c=>c.scrollLeft);f();document.querySelectorAll('.chips').forEach((c,i)=>{if(cs[i]!=null)c.scrollLeft=cs[i]});scrollTo(0,y)};
 function scan(){openSheet('Scanner un identifiant','<p class="muted small">Le client affiche le QR de son identifiant sur l\'écran d\'activation.</p><div class="scanbox"><video id="scanV"></video><i></i></div><p id="scanS" class="small cm">Ouverture de la caméra…</p>');
@@ -743,13 +743,18 @@ function scan(){openSheet('Scanner un identifiant','<p class="muted small">Le cl
 /* ---------- lien avec l'application Android ---------- */
 let UPD=null,PWA=null;
 const updTxt=()=>!UPD?'Les mises à jour sont vérifiées à chaque ouverture.':({verif:'Vérification…',ajour:'Vous avez la dernière version.',dispo:'Version '+UPD.version+' disponible.',charge:'Téléchargement : '+(UPD.p||0)+' %',installe:'Confirmez l\'installation dans la fenêtre d\'Android.',erreur:UPD.msg||'Échec de la mise à jour.'})[UPD.etat]||'';
+/* Nouvelle version : proposée une fois dans une fenêtre, puis rappelée sur l'accueil et dans les réglages */
+const majPrete=()=>!!UPD&&(UPD.etat==='dispo'||UPD.etat==='erreur'&&UPD.version!=='3.0');
+function majProposer(){if(!NAT||!KEYS||SHEET||!UPD||UPD.etat!=='dispo'||lsGet('ta_maj_vue')===UPD.version)return;
+  const f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;lsSet('ta_maj_vue',UPD.version);
+  openSheet('Nouvelle version','<p>La version <b>'+esc(UPD.version)+'</b> de Thousand Admin est prête (vous avez la '+esc(NAT.version())+'). Vos clés, vos clients et vos réglages sont gardés.</p><button class="btn pri block" data-act="updGo">'+I('down')+'Installer</button><button class="btn block" data-act="closeSheet">Plus tard</button>')}
 /* Ce dont les notifications ont besoin : l'adresse des statistiques et les dates de fin, rien d'autre */
 function pushNative(){if(!NAT||!KEYS)return;const c=stCfg();NAT.setStats(c.url||'',c.cle||'');
   NAT.setRelances(JSON.stringify(history_().filter(x=>x.exp&&APPS[x.app]).map(x=>({k:x.app+x.id+x.exp,d:x.exp,t:(x.client||'Un client')+' : '+offreLab(x).toLowerCase().replace('examens','Examens')+' '+APPS[x.app].name})).slice(0,200)))}
 window.taNative=(type,o)=>{
   if(type==='partage')return takeShared();
   if(type==='bio'){if(o.pass)return tryOpen(o.pass);if(o.actif){toast('Empreinte activée','ok');return keep(render)}if(o.msg)toast(o.msg,'ko');return}
-  if(type==='maj'){UPD=o;const s=$('#updS');if(s)s.textContent=updTxt();if(o.etat==='dispo')softRender();if(o.etat==='erreur'||o.etat==='charge'&&!(o.p%25))toast(updTxt(),o.etat==='erreur'?'ko':'')}
+  if(type==='maj'){UPD=o;const s=$('#updS');if(s)s.textContent=updTxt();if(o.etat==='dispo'){softRender();majProposer()}if(KEYS&&!SHEET&&VIEW==='reglages'&&o.etat!=='charge')keep(render);if(o.etat==='erreur'||o.etat==='charge'&&!(o.p%25))toast(updTxt(),o.etat==='erreur'?'ko':'')}
   if(type==='reprise')autoStats();if(type==='rendu'&&KEYS)keep(render)};
 window.taRetour=()=>{if(SHEET){closeSheet();return true}if(KEYS&&VIEW!=='accueil'){go('accueil');return true}return false};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA=e});
@@ -767,6 +772,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 kvGet('stats').then(s=>{if(s&&Array.isArray(s.rows)&&!ST.rows.length){ST=s;DEVS=null;softRender()}if(KEYS)autoStats()});
 render();
 if(!(window.crypto&&crypto.subtle))toast('Ouvrez Thousand Admin depuis son lien https','ko');
+if(NAT&&NAT.updAuto)NAT.updAuto();
 if(NAT&&localVault()&&NAT.bioState()==='on')setTimeout(()=>NAT.bioOpen(),250);
 </script>
 </body>

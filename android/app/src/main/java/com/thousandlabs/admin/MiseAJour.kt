@@ -31,6 +31,12 @@ object MiseAJour {
         if (System.currentTimeMillis() - Reglages.nombre("maj") > 30 * 60_000) verifier(a, true)
     }
 
+    /** La page vient de se charger : une réponse arrivée avant elle était perdue, on la redonne ou on vérifie. */
+    fun page(a: MainActivity) {
+        ecran = WeakReference(a)
+        if (lien.isNotEmpty() && version > BuildConfig.VERSION_CODE) dire("dispo") else verifier(a, true)
+    }
+
     fun verifier(a: MainActivity, discret: Boolean) {
         ecran = WeakReference(a)
         if (occupe) return

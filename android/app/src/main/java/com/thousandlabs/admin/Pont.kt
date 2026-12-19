@@ -62,5 +62,6 @@ class Pont(private val a: MainActivity) {
     @JavascriptInterface fun setRelances(json: String) = Reglages.texte("relances", json)
 
     @JavascriptInterface fun updCheck() = MiseAJour.verifier(a, false)
+    @JavascriptInterface fun updAuto() = MiseAJour.page(a)
     @JavascriptInterface fun updGo() = MiseAJour.installer(a)
 }

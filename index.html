@@ -362,7 +362,7 @@ function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanS
    Les lignes reçues sont gardées sur l'appareil (IndexedDB) : les derniers chiffres restent visibles hors ligne
    et, avec la version 3 du script, seules les nouvelles lignes sont téléchargées. */
 const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites';
-const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:48},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
+const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:72},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
 const sApp=a=>SAPP[a]||{n:a.charAt(0).toUpperCase()+a.slice(1),k:'',c:'#8fa0c8',h:0};
 const ST_LAB={essai:'Essai gratuit',examens:'Offre Examens',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
 const ST_COL={essai:'#f5b83d',examens:'#38bdf8',vie:'#22c55e',acces2h:'#a78bfa',expire:'#ef4444',transfere:'#94a3b8',active:'#22c55e',inconnu:'#94a3b8'};

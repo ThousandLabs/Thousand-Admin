@@ -44,7 +44,7 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
     }
-    sourceSets["main"].assets.srcDir(copierPage)
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("page").get().asFile)
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -53,6 +53,8 @@ android {
     buildFeatures { buildConfig = true }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
+
+tasks.named("preBuild") { dependsOn(copierPage) }
 
 dependencies {
     implementation("androidx.webkit:webkit:1.12.1")

@@ -40,6 +40,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease -PbuildNumber=${{ github.run_number }} --stacktrace
+          unzip -l app/build/outputs/apk/release/*.apk | grep -q 'assets/index.html' || { echo "::error::La page n'est pas dans l'APK"; exit 1; }
 
       - name: Autoriser le téléphone virtuel
         if: startsWith(github.ref, 'refs/heads/test/')

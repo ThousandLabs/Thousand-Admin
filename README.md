@@ -9,7 +9,7 @@ Outil interne de Thousand Labs : codes d'activation, clients, statistiques et re
 
 - **Codes** : collez le message WhatsApp du client, l'application et les identifiants sont reconnus, le message de réponse est prêt. Packs, offre Examens, accès découverte ScoreUp (5 jours, offert) et transferts de licence vérifiés.
 - **Clients** : une fiche par personne, avec tous ses codes et son utilisation.
-- **Statistiques** : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l'achat, détail par appareil, lecture hors ligne.
+- **Statistiques** : actualisation automatique, comparaison avec la période précédente, parcours de la visite à l'achat, détail par appareil, visites et clics du site Thousand Labs (onglet Site), lecture hors ligne.
 - **Relances** : offres Examens, accès découverte et essais qui se terminent, avec un message proposé. Rien n'est envoyé automatiquement.
 - **Android** : empreinte, partage d'un message vers l'application, notifications, captures d'écran bloquées, mises à jour intégrées.
 

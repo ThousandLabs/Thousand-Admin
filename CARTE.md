@@ -18,6 +18,7 @@ Une seule page (`index.html`) sert au site et à l'APK.
 | Applis suivies, durée d'essai | `const SAPP=` (`h` = heures d'essai) |
 | Lecture du script Google | `async function statsLoad` |
 | Calculs par appareil | `function devs()`, `function kpis` |
+| Onglet Site (lignes `site`, envoyées par `mesure.js` du dépôt ThousandLabs.github.io) | `function stSite`, `function siteK` |
 | Relances et leurs messages | `function relances`, `function relMsg` |
 | Écrans | `viewAccueil`, `viewCodes`, `viewClients`, `viewStats`, `viewReglages` |
 | Fiches (client, appareil) | `clientSheet`, `devSheet` |

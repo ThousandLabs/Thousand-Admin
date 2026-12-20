@@ -252,7 +252,7 @@ const ICONS={alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
 
 /* ---------- mode d'emploi et nouveautés : à tenir à jour à chaque changement visible ---------- */
-const VERSION='3.4';
+const VERSION='3.5';
 const NAT=window.TAN||null; /* pont vers l'application Android (absent dans la version web) */
 const GUIDE='<div class="guide">'+
 '<h3>Créer un code</h3><ol><li>Copiez le message WhatsApp du client, puis touchez <b>Coller un message client</b> sur l\'accueil.</li><li>L\'application concernée, l\'identifiant, le numéro et le pack sont reconnus tout seuls. Vérifiez, puis touchez <b>Créer le code</b>.</li><li>Touchez <b>Envoyer sur WhatsApp</b> : le message est déjà rédigé, vous n\'avez plus qu\'à l\'envoyer.</li></ol><p>Un pack de plusieurs téléphones donne un code par identifiant, dans un seul message.</p>'+
@@ -364,7 +364,7 @@ function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanS
    Les applis envoient des signaux anonymes ; le script ne fait que les ranger. Tous les calculs sont ici.
    Les lignes reçues sont gardées sur l'appareil (IndexedDB) : les derniers chiffres restent visibles hors ligne
    et, avec la version 3 du script, seules les nouvelles lignes sont téléchargées. */
-const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites';
+const STK='ta_stats_cfg',STF_K='ta_stats_filtre2',STN_K='ta_stats_noms',STT_K='ta_stats_tel',RLD_K='ta_relances_faites',STM_K='ta_stats_masques';
 const SAPP={scoreup:{n:'ScoreUp',k:'scoreup',c:'#7c8cff',h:120},grandline:{n:'Grand Line',k:'grandline',c:'#2ba3c4',h:72},budgetflow:{n:'Budget Flow',k:'budget',c:'#14b8a6',h:48},nexustrack:{n:'Nexus Track',k:'nexus',c:'#a78bfa',h:48},powerlog:{n:'Power Log',k:'power',c:'#fb923c',h:48},tonedial:{n:'Tone Dial',k:'tonedial',c:'#f2b544',h:72},newworld:{n:'New World',k:'newworld',c:'#c084fc',h:0}};
 const sApp=a=>SAPP[a]||{n:a.charAt(0).toUpperCase()+a.slice(1),k:'',c:'#8fa0c8',h:0};
 const ST_LAB={nouveau:'Essai pas commencé',essai:'Essai gratuit',examens:'Offre Examens',decouverte:'Accès découverte',vie:'Accès à vie',acces2h:'Accès 2 h',expire:'Expiré',transfere:'Licence transférée',active:'Activé',inconnu:'Non précisé'};
@@ -372,7 +372,7 @@ const ST_COL={nouveau:'#8fa0c8',essai:'#f5b83d',examens:'#38bdf8',decouverte:'#f
 const ST_ORDER=['nouveau','essai','decouverte','examens','vie','active','acces2h','expire','transfere','inconnu'];
 const stLab=s=>ST_LAB[s]||s,stCol=s=>ST_COL[s]||'#94a3b8';
 const stTag=s=>'<span class="tag" style="--c:'+stCol(s)+'"><i></i>'+esc(stLab(s))+'</span>';
-const stCfg=()=>lsJ(STK,{}),stNoms=()=>lsJ(STN_K,{}),stTels=()=>lsJ(STT_K,{});
+const stCfg=()=>lsJ(STK,{}),stNoms=()=>lsJ(STN_K,{}),stTels=()=>lsJ(STT_K,{}),stMasq=()=>lsJ(STM_K,{});
 let ST={rows:[],n:0,ver:0,maj:0},DEVS=null,STATS_BUSY=false,STATS_ERR='';
 let STF=Object.assign({vue:'ens',app:'',per:'7',du:'',au:''},lsJ(STF_K,{}),{st:'',q:'',max:60});
 const saveF=()=>lsSet(STF_K,JSON.stringify({vue:STF.vue,app:STF.app,per:STF.per,du:STF.du,au:STF.au}));
@@ -401,7 +401,9 @@ const autoStats=()=>{if(KEYS&&!document.hidden&&Date.now()-ST.maj>5*60000)statsL
 document.addEventListener('visibilitychange',autoStats);addEventListener('online',autoStats);setInterval(autoStats,60000);
 
 /* Regroupe les signaux par appareil et par appli */
-function devs(){if(DEVS)return DEVS;const m={};
+/* Appareils masqués (onglet « Masqués ») : retirés de tous les chiffres, sans rien effacer dans la feuille Google */
+function devs(){const x=stMasq();return devsAll().filter(D=>!x[D.dev])}
+function devsAll(){if(DEVS)return DEVS;const m={};
   ST.rows.forEach(r=>{const[j,h,a,v,d,n,s,i]=r;if(!j||!a||!d||a==='site')return;const k=a+':'+d,D=m[k]||(m[k]={k,app:a,dev:d,nom:'',id:'',jours:{},essai:'',essaiH:'',activ:'',activH:'',first:j});
     if(n)D.nom=n;if(i)D.id=i;if(j<D.first)D.first=j;
     if(v==='essai'&&(!D.essai||j<D.essai)){D.essai=j;D.essaiH=h}
@@ -536,9 +538,10 @@ function clientSheet(k){const p=people().find(x=>x.k===k);if(!p)return closeShee
   openSheet(pName(p),h,'c:'+k)}
 
 function viewStats(){const c=stCfg();
-  let h='<div class="seg" role="group" aria-label="Vue">'+[['ens','Ensemble'],['site','Site'],['dev','Appareils'],['rel','Relances']].map(([k,l])=>'<button class="'+(STF.vue===k?'on':'')+'" data-act="vue" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
+  let h='<div class="seg" role="group" aria-label="Vue">'+[['ens','Ensemble'],['site','Site'],['dev','Appareils'],['rel','Relances'],['masq','Masqués']].map(([k,l])=>'<button class="'+(STF.vue===k?'on':'')+'" data-act="vue" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
   if(STF.vue==='rel'){const R=relances();h+=R.length?'<p class="muted small" style="margin:14px 2px 0">Offres Examens qui finissent à 7 jours près, et essais gratuits sur le point de finir ou terminés depuis 3 jours au plus. Le message est proposé, vous l\'envoyez vous-même.</p><div class="card list">'+R.map(relRow).join('')+'</div>':'<div class="card cm muted">Personne à relancer pour le moment.</div>';
     return h+(Object.keys(lsJ(RLD_K,{})).length?'<button class="btn block" data-act="relReset">Remontrer les relances déjà traitées</button>':'')}
+  if(STF.vue==='masq')return h+stMasques();
   if(!c.url||!c.cle)return h+'<div class="card"><h2>Statistiques non reliées</h2><button class="btn pri block" data-act="cfg">Relier les statistiques</button></div>';
   const all=devs(),sids=[...new Set(Object.keys(SAPP).filter(k=>SAPP[k].k!=='newworld').concat(all.map(D=>D.app)))];if(STF.app&&!sids.includes(STF.app))STF.app='';
   if(STF.vue!=='site')h+='<div class="chips" role="group" aria-label="Application"><button class="chip '+(STF.app?'':'on')+'" data-act="stF" data-f="app" data-v="">Toutes</button>'+sids.map(k=>'<button class="chip '+(STF.app===k?'on':'')+'" data-act="stF" data-f="app" data-v="'+esc(k)+'"><span class="dot" style="--c:'+sApp(k).c+'"></span>'+esc(sApp(k).n)+'</button>').join('')+'</div>';
@@ -564,7 +567,7 @@ function stEnsemble(L,a,b,col,sids){
   return h+rep('Statut des comptes',cs,stLab)+rep('Moment de la première ouverture',ch)+rep('Téléphones',cm)}
 /* Site thousandlabs.github.io : lignes « site » envoyées par mesure.js. Détail (colonne 9) : « Page / Origine » pour une visite,
    « Appli / Bouton » pour un clic, nom de l'île pour la carte. */
-const siteRows=()=>ST.rows.filter(r=>r[2]==='site'&&r[0]&&r[4]);
+const siteRows=()=>{const x=stMasq();return ST.rows.filter(r=>r[2]==='site'&&r[0]&&r[4]&&!x[r[4]])};
 const SITE_APPS=['ScoreUp','Grand Line','Budget Flow','Nexus Track','Power Log','Tone Dial'];
 function siteK(a,b){const R=siteRows().filter(r=>inR(r[0],a,b)),V=R.filter(r=>r[3]==='visite'),C=R.filter(r=>r[3]==='clic'),I=R.filter(r=>r[3]==='ile'),vis=new Set(R.map(r=>r[4])),prem={};
   R.forEach(r=>{if(!prem[r[4]]||r[0]<prem[r[4]])prem[r[4]]=r[0]});
@@ -591,13 +594,21 @@ function stListe(L,a,b){const q=STF.q.trim().toLowerCase(),one=a===b;
   let h='<input id="stQ" type="search" style="margin-top:12px" aria-label="Chercher un appareil" placeholder="Chercher un appareil ou un client" value="'+esc(STF.q)+'" autocomplete="off"><div class="chips" style="margin-top:8px"><button class="chip '+(STF.st?'':'on')+'" data-act="stS" data-v="">Tous<small>'+tot+'</small></button>'+ST_ORDER.concat(Object.keys(by).filter(s=>!ST_ORDER.includes(s))).filter(s=>by[s]).map(s=>'<button class="chip '+(STF.st===s?'on':'')+'" data-act="stS" data-v="'+esc(s)+'"><span class="dot" style="--c:'+stCol(s)+'"></span>'+esc(stLab(s))+'<small>'+by[s]+'</small></button>').join('')+'</div>';
   if(!l.length)return h+'<div class="card cm muted">Aucun appareil pour ces filtres.</div>';
   return h+'<div class="card list">'+l.slice(0,STF.max).map(x=>'<button class="row-b" data-act="dev" data-k="'+esc(x.D.k)+'"><span class="dot" style="--c:'+sApp(x.D.app).c+';margin:0"></span><span class="g"><b>'+esc(x.nom)+'</b><small>'+esc([STF.app?'':sApp(x.D.app).n,one?(x.h?'ouvert vers '+x.h:''):dayFr(x.last)+(x.n>1?', '+x.n+' jours actifs':'')].filter(Boolean).join(' · '))+'</small></span>'+stTag(x.st)+'</button>').join('')+'</div>'+(l.length>STF.max?'<button class="btn block" data-act="stMore">Afficher la suite</button>':'')}
-function devSheet(k){const D=devs().find(x=>x.k===k);if(!D)return;const c=devClient(D),A=sApp(D.app),chg=[];let p='';D.js.forEach(j=>{const s=D.jours[j].st;if(s!==p){chg.push([j,s]);p=s}});
+function stMasques(){const x=stMasq(),ids=Object.keys(x).sort((a,b)=>x[b]-x[a]);
+  let h='<p class="muted small" style="margin:14px 2px 0">Un appareil masqué n\'est plus compté nulle part (Ensemble, Site, Appareils, Relances), pour toutes les applis. Rien n\'est effacé : « Réafficher » le remet dans les chiffres. Pour masquer un appareil, ouvrez sa fiche dans « Appareils ».</p>';
+  if(!ids.length)return h+'<div class="card cm muted">Aucun appareil masqué.</div>';
+  const all=devsAll();
+  return h+'<div class="card list">'+ids.map(d=>{const L=all.filter(D=>D.dev===d).sort((a,b)=>(b.last||'').localeCompare(a.last||'')),D=L[0],
+    nom=D?devName(D):(stNoms()[d]||'Appareil '+d.slice(-4).toUpperCase()),inf=[L.map(D=>sApp(D.app).n).join(', '),D?'vu le '+dayFr(D.last):''].filter(Boolean).join(' · ');
+    return '<div class="row-b">'+(D?'<button class="g" style="all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column" data-act="dev" data-k="'+esc(D.k)+'">':'<span class="g">')+'<b>'+esc(nom)+'</b><small>'+esc(inf||'Masqué le '+dFr(x[d]))+'</small>'+(D?'</button>':'</span>')+'<button class="btn" style="margin:0;padding:8px 12px;min-height:40px" data-act="devShow" data-d="'+esc(d)+'">Réafficher</button></div>'}).join('')+'</div>'}
+function devSheet(k){const D=devsAll().find(x=>x.k===k);if(!D)return;const c=devClient(D),A=sApp(D.app),chg=[];let p='';D.js.forEach(j=>{const s=D.jours[j].st;if(s!==p){chg.push([j,s]);p=s}});
   let h='<div class="card list"><div class="row-b">'+I('phone')+'<span class="g"><b>'+esc(D.nom||'Modèle non transmis')+'</b><small>'+esc(A.n)+'</small></span>'+stTag(D.st)+'</div>'+
     (c?'<div class="row-b">'+I('user')+'<span class="g"><b>'+esc(c.client||'Client sans nom')+'</b><small>Reconnu par son identifiant d\'activation</small></span></div>':'')+
     (D.id?'<div class="row-b">'+I('key')+'<span class="g"><small class="mono" style="word-break:break-all">'+esc(APPS[A.k]&&APPS[A.k].norm(D.id)?showId(A.k,APPS[A.k].norm(D.id)):D.id)+'</small></span><button class="ib" data-act="copy" data-t="'+esc(D.id)+'" aria-label="Copier l\'identifiant">'+I('clip')+'</button></div>':'')+
     '<div class="row-b">'+I('cal')+'<span class="g"><b>'+pl(D.js.length,'jour actif','jours actifs')+'</b><small>Du '+dayC(D.js[0])+' au '+dayC(D.last)+(D.essai?'<br>Essai commencé le '+dayC(D.essai):'')+(D.activ?'<br>Activé le '+dayC(D.activ):'')+'</small></span></div></div>';
   h+='<form class="card" data-form="devNom"><input type="hidden" name="d" value="'+esc(D.dev)+'"><input type="hidden" name="k" value="'+esc(k)+'"><label class="lab" style="margin-top:0" for="dN">Nom (visible seulement ici)</label><input id="dN" name="n" maxlength="40" value="'+esc(stNoms()[D.dev]||'')+'" placeholder="'+esc((c&&c.client)||'Ex : Awa Diop')+'"><label class="lab" for="dT">WhatsApp, pour pouvoir relancer</label><input id="dT" name="t" type="tel" maxlength="20" value="'+esc(stTels()[D.dev]||'')+'" placeholder="'+esc((c&&c.phone)||'77 123 45 67')+'"><button class="btn block">Enregistrer</button></form>';
   h+='<div class="sec"><h2>Évolution du statut</h2></div><div class="card list">'+chg.reverse().map(([j,s])=>'<div class="row-b"><span class="g"><small>Depuis le '+dayFr(j)+'</small></span>'+stTag(s)+'</div>').join('')+'</div><div class="sec"><h2>Jours d\'ouverture</h2></div><div class="card small">'+D.js.slice(-90).reverse().map(j=>esc(dayFr(j)+(D.jours[j].h?' à '+D.jours[j].h:''))).join('<br>')+'</div>';
+  const mq=!!stMasq()[D.dev];h+='<button class="btn block" data-act="'+(mq?'devShow':'devHide')+'" data-d="'+esc(D.dev)+'">'+(mq?'Réafficher cet appareil':'Masquer cet appareil')+'</button><p class="muted small" style="margin:6px 2px 0">'+(mq?'Cet appareil est masqué : il n\'est compté nulle part dans les statistiques.':'Utile pour vos propres téléphones et ordinateurs : l\'appareil n\'est plus compté, dans toutes les applis et sur le site. Il reste visible dans l\'onglet « Masqués ».')+'</p>';
   openSheet(devName(D),h,'d:'+k)}
 
 function viewReglages(){const G=SPACE==='games',B=(a,ic,t,s,x)=>'<button class="row-b" data-act="'+a+'"'+(x||'')+'>'+I(ic)+'<span class="g"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span></button>',
@@ -617,12 +628,12 @@ const codesSinceBackup=()=>{const b=+(lsGet(BKEY)||0);return history_().filter(x
 const toB64=s=>b64(enc(s));
 function saveFile(name,mime,text,share){if(NAT){const r=NAT.save(name,mime,toB64(text),!!share);return r}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return 'ok'}
-async function backupText(){const data={history:history_(),noms:stNoms(),tels:stTels(),stats:stCfg(),relances:lsJ(RLD_K,{})};
+async function backupText(){const data={history:history_(),noms:stNoms(),tels:stTels(),stats:stCfg(),relances:lsJ(RLD_K,{}),masques:stMasq()};
   return JSON.stringify({app:'thousand-admin-vault',at:Date.now(),vault:localVault(),data:await sealVault(data,PASS)})}
 /* Ajoute le contenu d'une sauvegarde à ce qui est déjà là : rien n'est effacé ni remplacé */
 function mergeData(d){let n=0;const h=history_(),vu=new Set(h.map(x=>x.at+x.app+x.id));
   (Array.isArray(d.history)?d.history:[]).forEach(x=>{if(x&&APPS[x.app]&&x.id&&x.code&&!vu.has(x.at+x.app+x.id)){h.push(x);n++}});h.sort((a,b)=>b.at-a.at);saveHistory(h);
-  lsSet(STN_K,JSON.stringify(Object.assign({},d.noms,stNoms())));lsSet(STT_K,JSON.stringify(Object.assign({},d.tels,stTels())));lsSet(RLD_K,JSON.stringify(Object.assign({},d.relances,lsJ(RLD_K,{}))));
+  lsSet(STN_K,JSON.stringify(Object.assign({},d.noms,stNoms())));lsSet(STT_K,JSON.stringify(Object.assign({},d.tels,stTels())));lsSet(RLD_K,JSON.stringify(Object.assign({},d.relances,lsJ(RLD_K,{}))));lsSet(STM_K,JSON.stringify(Object.assign({},d.masques,stMasq())));
   if(d.stats&&d.stats.url&&!stCfg().url)lsSet(STK,JSON.stringify({url:d.stats.url,cle:d.stats.cle}));return n}
 async function readPick(f){try{const o=JSON.parse(await f.text());if(o.app!=='thousand-admin-vault'||!o.vault||!o.vault.ct)throw 0;return o}catch(e){toast('Ce fichier n\'est pas une sauvegarde Thousand Admin','ko');return null}}
 async function afterOpen(){const imp=lsJ('ta_import',null);if(imp){try{const n=mergeData(await openVault(imp,PASS));toast('Sauvegarde reprise : '+pl(n,'code'),'ok')}catch(e){toast('Les clients de la sauvegarde n\'ont pas pu être lus','ko')}try{localStorage.removeItem('ta_import')}catch(e){}}
@@ -720,7 +731,7 @@ const ACT={
   statsLoad:()=>{if(!stCfg().url)return ACT.cfg();statsLoad(true)},
   stF:b=>{STF[b.dataset.f]=b.dataset.v;STF.st='';STF.max=60;if(STF.per==='perso'&&!STF.du)STF.du=STF.au=dayStr(Date.now());saveF();keep(render)},stS:b=>{STF.st=b.dataset.v;keep(render)},stMore:()=>{STF.max+=100;keep(render)},
   bar:b=>{const p=b.parentNode;p.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');p.nextElementSibling.querySelector('[data-cap]').textContent=b.dataset.t},
-  dev:b=>devSheet(b.dataset.k),client:b=>clientSheet(b.dataset.k),recGo:b=>{const p=people().find(p=>p.items.some(x=>String(x.at)===b.dataset.k));if(p)clientSheet(p.k)},
+  dev:b=>devSheet(b.dataset.k),devHide:b=>{const x=stMasq();x[b.dataset.d]=Date.now();lsSet(STM_K,JSON.stringify(x));closeSheet();keep(render);toast('Appareil masqué','ok')},devShow:b=>{const x=stMasq();delete x[b.dataset.d];lsSet(STM_K,JSON.stringify(x));closeSheet();keep(render);toast('Appareil réaffiché','ok')},client:b=>clientSheet(b.dataset.k),recGo:b=>{const p=people().find(p=>p.items.some(x=>String(x.at)===b.dataset.k));if(p)clientSheet(p.k)},
   relWa:b=>{const r=relances().find(x=>x.k===b.dataset.k);if(r)openWa(r.tel,relMsg(r))},relOk:b=>{const d=lsJ(RLD_K,{});d[b.dataset.k]=Date.now();lsSet(RLD_K,JSON.stringify(d));pushNative();keep(render);toast('Relance retirée de la liste','ok')},relReset:()=>{lsSet(RLD_K,'{}');render()},
   tab:b=>{const i=$('#idIn');DRAFT=i?i.value:'';cur=b.dataset.k;lsSet(AKEY,cur);RES=false;keep(render);DRAFT='';liveIds()},
   cfApp:b=>{CF.app=b.dataset.k;CF.max=60;keep(render)},cfMore:()=>{CF.max+=100;keep(render)},
